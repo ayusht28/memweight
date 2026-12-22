@@ -112,3 +112,18 @@ def test_shipped_correction_model():
     model = load_model()
     assert model["embedder"] == "all-MiniLM-L6-v2" and len(model["weights"]) == 7 + 2 * 384
     assert 0 < model["threshold"] < 1
+
+
+def test_user_can_confirm_a_suggestion(svc):
+    from fastapi.testclient import TestClient
+
+    from memweight.api import create_app
+
+    client = TestClient(create_app(svc, clock=lambda: NOW))
+    old = svc.add_memory("I drive a red hatchback to work.", now=NOW - DAY).memory
+    body = client.post("/api/memories", json={"text": "I drive a blue estate to work."}).json()
+    assert body["replaced"] == [] and body["similar"] == [{"id": old.id, "text": old.text}]
+    url = f"/api/memories/{body['memory']['id']}/replaces/{old.id}"
+    assert client.post(url, json={}).status_code == 200
+    assert client.post(url, json={}).status_code == 404
+    assert "red" not in sent(svc, "full_history") + sent(svc, "memweight")

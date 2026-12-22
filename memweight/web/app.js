@@ -255,6 +255,26 @@ function savedText(saved) {
   return notes.join(" ");
 }
 
+// The message about a saved fact, with one-click buttons if it may update an older one.
+function savedNote(saved) {
+  const box = el("div");
+  box.append(el("p", savedText(saved)));
+  if (!saved.similar.length) return box;
+  box.append(el("p", "Is this newer than one of these? Choose it so the old one is no longer sent.", "muted"));
+  for (const old of saved.similar) {
+    const row = el("div", undefined, "buttons");
+    row.append(el("span", old.text), button("Replaces this", "quiet", async () => {
+      await api(`/api/memories/${saved.memory.id}/replaces/${old.id}`, "POST");
+      box.replaceChildren(el("p", `Saved: ${saved.memory.text} It replaces: ${old.text}`));
+      $("compare").replaceChildren();
+      await refresh();
+      return "Updated. The old fact is kept as history and is never sent.";
+    }));
+    box.append(row);
+  }
+  return box;
+}
+
 function contextItems(result) {
   if (!result.items.length) return el("p", "Nothing from memory was selected.", "muted");
   const list = el("ul");
@@ -290,7 +310,7 @@ $("add-form").addEventListener("submit", (event) => {
       text: $("add-text").value,
       importance: importance === "" ? null : Number(importance),
     });
-    $("add-result").textContent = savedText(saved);
+    $("add-result").replaceChildren(savedNote(saved));
     $("add-form").reset();
     await refresh();
     return saved.quarantined ? "" : "Fact added.";
@@ -317,7 +337,7 @@ $("chat-form").addEventListener("submit", (event) => {
     else if (!llmOn) reply = el("p", "No reply: no language model is turned on. Memory still works.");
     else reply = el("p", "No reply: the language model did not answer.");
     const saved = data.saved.length
-      ? data.saved.map((s) => el("p", savedText(s)))
+      ? data.saved.map(savedNote)
       : [el("p", "No new facts were saved from this message.", "muted")];
     const sent = `Memory sent with this message: ${plural(data.context.tokens, "token")}, ${count(data.context.tokens_saved)} saved.`;
     $("chat-result").replaceChildren(

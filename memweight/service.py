@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass, replace
 
 from memweight.config import Config
 from memweight.context import STRATEGIES, Selection, select
-from memweight.corrections import find_replaced
+from memweight.corrections import find_replaced, suggest_replaced
 from memweight.embeddings import Embedder, cosine_scores
 from memweight.explain import why
 from memweight.forgetting import decide
@@ -29,6 +29,7 @@ class AddResult:
     quarantined: bool
     reasons: list[str]
     replaced: tuple[str, ...] = ()  # older facts this one took over from
+    similar: tuple[tuple[int, str], ...] = ()  # (id, text) the user may mark as outdated
 
 
 @dataclass(frozen=True)
@@ -94,7 +95,12 @@ class MemoryService:
             reasons=result.reasons,
         )
         replaced = () if result.poisoned else self._replace_older(memory)
-        return AddResult(memory, kinds, result.poisoned, list(result.reasons), replaced)
+        similar: tuple[tuple[int, str], ...] = ()
+        if not result.poisoned and not replaced:
+            older = [m for m in self.store.list_memories() if m.id != memory.id]
+            similar = tuple(
+                (m.id, m.text) for m in suggest_replaced(memory.text, memory.embedding, older))
+        return AddResult(memory, kinds, result.poisoned, list(result.reasons), replaced, similar)
 
     def _replace_older(self, new: Memory) -> tuple[str, ...]:
         """Mark facts that `new` corrects as inactive and take their text out of the log."""
@@ -287,6 +293,17 @@ class MemoryService:
             self.store.set_replaced_by(old.id, result.memory.id)
             self._scrub_history([current])
             return replace(result, replaced=(*result.replaced, old.text))
+
+    def mark_replaced(self, old_id: int, new_id: int) -> bool:
+        """The user confirms that memory `new_id` makes `old_id` out of date."""
+        with self._lock:
+            old, new = self.store.get_memory(old_id), self.store.get_memory(new_id)
+            if (old is None or new is None or old_id == new_id
+                    or old.status != "active" or new.status != "active"):
+                return False
+            self.store.set_replaced_by(old_id, new_id)
+            self._scrub_history([old])
+            return True
 
     def explain(self, strategy: str, memory_id: int | None, relevance: float, *, now: float) -> str:
         memory = None if memory_id is None else self.store.get_memory(memory_id)

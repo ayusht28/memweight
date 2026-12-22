@@ -133,6 +133,7 @@ def create_app(
             "quarantined": result.quarantined,
             "reasons": result.reasons,
             "replaced": list(result.replaced),
+            "similar": [{"id": i, "text": text} for i, text in result.similar],
         }
 
     def context_json(result: ContextResult, now: float) -> dict:
@@ -220,6 +221,12 @@ def create_app(
         if result is None:
             raise HTTPException(404, "memory not found")
         return added_json(result, now)
+
+    @app.post("/api/memories/{memory_id}/replaces/{old_id}")
+    def replaces(memory_id: MemoryId, old_id: MemoryId) -> dict:
+        if not svc.mark_replaced(old_id, memory_id):
+            raise HTTPException(404, "both memories must exist, differ and be in use")
+        return {"replaced": True}
 
     @app.post("/api/context")
     def context(body: ContextIn) -> dict:

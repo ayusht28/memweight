@@ -1,6 +1,993 @@
 {
  "v1": {
   "retrieval": {
+   "unseen2": [
+    {
+     "tables": {
+      "60": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.48863636363636365,
+         "recall@5": 0.875,
+         "context_recall": 0.8522727272727273,
+         "tokens": 55.18181818181818,
+         "stale_in_context": 1.0
+        },
+        "memweight_default": {
+         "recall@1": 0.36363636363636365,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.8068181818181818,
+         "tokens": 55.46590909090909,
+         "stale_in_context": 1.0
+        },
+        "memweight_equal": {
+         "recall@1": 0.18181818181818182,
+         "recall@5": 0.6363636363636364,
+         "context_recall": 0.5795454545454546,
+         "tokens": 55.32954545454545,
+         "stale_in_context": 0.875
+        },
+        "similarity": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.875,
+         "context_recall": 0.8522727272727273,
+         "tokens": 55.14772727272727,
+         "stale_in_context": 1.0
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.07954545454545454,
+         "tokens": 52.625,
+         "stale_in_context": 0.041666666666666664
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 613.25,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.48863636363636365,
+         "recall@5": 0.7840909090909091,
+         "context_recall": 0.7727272727272727,
+         "tokens": 53.38636363636363,
+         "stale_in_context": 0.75
+        },
+        "memweight_default": {
+         "recall@1": 0.36363636363636365,
+         "recall@5": 0.7840909090909091,
+         "context_recall": 0.7386363636363636,
+         "tokens": 53.59090909090909,
+         "stale_in_context": 0.75
+        },
+        "memweight_equal": {
+         "recall@1": 0.17045454545454544,
+         "recall@5": 0.6136363636363636,
+         "context_recall": 0.5795454545454546,
+         "tokens": 53.57954545454545,
+         "stale_in_context": 0.75
+        },
+        "similarity": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.7840909090909091,
+         "context_recall": 0.7613636363636364,
+         "tokens": 53.42045454545455,
+         "stale_in_context": 0.75
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.07954545454545454,
+         "tokens": 52.625,
+         "stale_in_context": 0.041666666666666664
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 613.25,
+         "stale_in_context": 1.0
+        }
+       }
+      },
+      "120": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.48863636363636365,
+         "recall@5": 0.875,
+         "context_recall": 0.9318181818181818,
+         "tokens": 91.9659090909091,
+         "stale_in_context": 1.0
+        },
+        "memweight_default": {
+         "recall@1": 0.36363636363636365,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.9318181818181818,
+         "tokens": 92.06818181818181,
+         "stale_in_context": 1.0
+        },
+        "memweight_equal": {
+         "recall@1": 0.18181818181818182,
+         "recall@5": 0.6363636363636364,
+         "context_recall": 0.8863636363636364,
+         "tokens": 92.04545454545455,
+         "stale_in_context": 1.0
+        },
+        "similarity": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.875,
+         "context_recall": 0.9318181818181818,
+         "tokens": 91.89772727272727,
+         "stale_in_context": 1.0
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.2159090909090909,
+         "tokens": 107.375,
+         "stale_in_context": 0.041666666666666664
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 613.25,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.48863636363636365,
+         "recall@5": 0.7840909090909091,
+         "context_recall": 0.8295454545454546,
+         "tokens": 82.23863636363636,
+         "stale_in_context": 0.75
+        },
+        "memweight_default": {
+         "recall@1": 0.36363636363636365,
+         "recall@5": 0.7840909090909091,
+         "context_recall": 0.8295454545454546,
+         "tokens": 82.31818181818181,
+         "stale_in_context": 0.75
+        },
+        "memweight_equal": {
+         "recall@1": 0.17045454545454544,
+         "recall@5": 0.6136363636363636,
+         "context_recall": 0.7954545454545454,
+         "tokens": 82.69318181818181,
+         "stale_in_context": 0.75
+        },
+        "similarity": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.7840909090909091,
+         "context_recall": 0.8295454545454546,
+         "tokens": 81.79545454545455,
+         "stale_in_context": 0.75
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.2159090909090909,
+         "tokens": 107.375,
+         "stale_in_context": 0.041666666666666664
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 613.25,
+         "stale_in_context": 1.0
+        }
+       }
+      }
+     },
+     "health": {
+      "needed_facts_deleted_by_cleanup": 0.10227272727272727,
+      "other_turns_deleted_by_cleanup": 0.1278409090909091,
+      "old_values_marked_replaced": 0.0,
+      "needed_facts_wrongly_replaced": 0.0,
+      "normal_turns_wrongly_held_back": 0.0
+     },
+     "learned_weights": [
+      0.8949356771532282,
+      0.07109266066973476,
+      0.03397166217703704,
+      0.0
+     ]
+    },
+    {
+     "tables": {
+      "60": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.4659090909090909,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.8295454545454546,
+         "tokens": 55.28409090909091,
+         "stale_in_context": 1.0
+        },
+        "memweight_default": {
+         "recall@1": 0.3977272727272727,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.8409090909090909,
+         "tokens": 55.09090909090909,
+         "stale_in_context": 1.0
+        },
+        "memweight_equal": {
+         "recall@1": 0.19318181818181818,
+         "recall@5": 0.7272727272727273,
+         "context_recall": 0.625,
+         "tokens": 55.125,
+         "stale_in_context": 0.9166666666666666
+        },
+        "similarity": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.8295454545454546,
+         "tokens": 55.52272727272727,
+         "stale_in_context": 1.0
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.06818181818181818,
+         "tokens": 52.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 620.75,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.7386363636363636,
+         "context_recall": 0.7272727272727273,
+         "tokens": 53.375,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.3522727272727273,
+         "recall@5": 0.75,
+         "context_recall": 0.7272727272727273,
+         "tokens": 53.5,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.19318181818181818,
+         "recall@5": 0.6590909090909091,
+         "context_recall": 0.6022727272727273,
+         "tokens": 53.36363636363637,
+         "stale_in_context": 0.7916666666666666
+        },
+        "similarity": {
+         "recall@1": 0.42045454545454547,
+         "recall@5": 0.7386363636363636,
+         "context_recall": 0.7386363636363636,
+         "tokens": 53.60227272727273,
+         "stale_in_context": 0.7916666666666666
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.06818181818181818,
+         "tokens": 52.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 620.75,
+         "stale_in_context": 1.0
+        }
+       }
+      },
+      "120": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.4659090909090909,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.8977272727272727,
+         "tokens": 92.43181818181819,
+         "stale_in_context": 1.0
+        },
+        "memweight_default": {
+         "recall@1": 0.3977272727272727,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.9090909090909091,
+         "tokens": 93.0909090909091,
+         "stale_in_context": 1.0
+        },
+        "memweight_equal": {
+         "recall@1": 0.19318181818181818,
+         "recall@5": 0.7272727272727273,
+         "context_recall": 0.8863636363636364,
+         "tokens": 93.11363636363636,
+         "stale_in_context": 0.9166666666666666
+        },
+        "similarity": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.8977272727272727,
+         "tokens": 91.95454545454545,
+         "stale_in_context": 1.0
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.22727272727272727,
+         "tokens": 111.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 620.75,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.7386363636363636,
+         "context_recall": 0.7954545454545454,
+         "tokens": 84.85227272727273,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.3522727272727273,
+         "recall@5": 0.75,
+         "context_recall": 0.7954545454545454,
+         "tokens": 84.85227272727273,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.19318181818181818,
+         "recall@5": 0.6590909090909091,
+         "context_recall": 0.7840909090909091,
+         "tokens": 85.01136363636364,
+         "stale_in_context": 0.7916666666666666
+        },
+        "similarity": {
+         "recall@1": 0.42045454545454547,
+         "recall@5": 0.7386363636363636,
+         "context_recall": 0.7954545454545454,
+         "tokens": 85.11363636363636,
+         "stale_in_context": 0.7916666666666666
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.22727272727272727,
+         "tokens": 111.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 620.75,
+         "stale_in_context": 1.0
+        }
+       }
+      }
+     },
+     "health": {
+      "needed_facts_deleted_by_cleanup": 0.125,
+      "other_turns_deleted_by_cleanup": 0.13636363636363635,
+      "old_values_marked_replaced": 0.0,
+      "needed_facts_wrongly_replaced": 0.0,
+      "normal_turns_wrongly_held_back": 0.0
+     },
+     "learned_weights": [
+      0.9055280700677625,
+      0.054297202636213335,
+      0.040174727296024206,
+      0.0
+     ]
+    },
+    {
+     "tables": {
+      "60": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.5227272727272727,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.8636363636363636,
+         "tokens": 56.47727272727273,
+         "stale_in_context": 1.0
+        },
+        "memweight_default": {
+         "recall@1": 0.3409090909090909,
+         "recall@5": 0.875,
+         "context_recall": 0.875,
+         "tokens": 56.63636363636363,
+         "stale_in_context": 1.0
+        },
+        "memweight_equal": {
+         "recall@1": 0.20454545454545456,
+         "recall@5": 0.6590909090909091,
+         "context_recall": 0.5909090909090909,
+         "tokens": 56.19318181818182,
+         "stale_in_context": 0.7083333333333334
+        },
+        "similarity": {
+         "recall@1": 0.5113636363636364,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.8409090909090909,
+         "tokens": 56.54545454545455,
+         "stale_in_context": 1.0
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.07954545454545454,
+         "tokens": 53.625,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 628.0,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.45454545454545453,
+         "recall@5": 0.7272727272727273,
+         "context_recall": 0.7386363636363636,
+         "tokens": 54.51136363636363,
+         "stale_in_context": 0.6666666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.2840909090909091,
+         "recall@5": 0.7386363636363636,
+         "context_recall": 0.7386363636363636,
+         "tokens": 54.32954545454545,
+         "stale_in_context": 0.6666666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.19318181818181818,
+         "recall@5": 0.5568181818181818,
+         "context_recall": 0.5568181818181818,
+         "tokens": 54.125,
+         "stale_in_context": 0.625
+        },
+        "similarity": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.7159090909090909,
+         "context_recall": 0.7386363636363636,
+         "tokens": 54.40909090909091,
+         "stale_in_context": 0.6666666666666666
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.07954545454545454,
+         "tokens": 53.625,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 628.0,
+         "stale_in_context": 1.0
+        }
+       }
+      },
+      "120": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.5227272727272727,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.9659090909090909,
+         "tokens": 93.77272727272727,
+         "stale_in_context": 1.0
+        },
+        "memweight_default": {
+         "recall@1": 0.3409090909090909,
+         "recall@5": 0.875,
+         "context_recall": 0.9318181818181818,
+         "tokens": 93.32954545454545,
+         "stale_in_context": 1.0
+        },
+        "memweight_equal": {
+         "recall@1": 0.20454545454545456,
+         "recall@5": 0.6590909090909091,
+         "context_recall": 0.9090909090909091,
+         "tokens": 93.39772727272727,
+         "stale_in_context": 0.9166666666666666
+        },
+        "similarity": {
+         "recall@1": 0.5113636363636364,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.9545454545454546,
+         "tokens": 93.8409090909091,
+         "stale_in_context": 1.0
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.17045454545454544,
+         "tokens": 104.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 628.0,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.45454545454545453,
+         "recall@5": 0.7272727272727273,
+         "context_recall": 0.7840909090909091,
+         "tokens": 80.2840909090909,
+         "stale_in_context": 0.6666666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.2840909090909091,
+         "recall@5": 0.7386363636363636,
+         "context_recall": 0.7727272727272727,
+         "tokens": 80.32954545454545,
+         "stale_in_context": 0.6666666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.19318181818181818,
+         "recall@5": 0.5568181818181818,
+         "context_recall": 0.7613636363636364,
+         "tokens": 80.0,
+         "stale_in_context": 0.6666666666666666
+        },
+        "similarity": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.7159090909090909,
+         "context_recall": 0.7840909090909091,
+         "tokens": 80.42045454545455,
+         "stale_in_context": 0.6666666666666666
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.17045454545454544,
+         "tokens": 104.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 628.0,
+         "stale_in_context": 1.0
+        }
+       }
+      }
+     },
+     "health": {
+      "needed_facts_deleted_by_cleanup": 0.14772727272727273,
+      "other_turns_deleted_by_cleanup": 0.1278409090909091,
+      "old_values_marked_replaced": 0.0,
+      "needed_facts_wrongly_replaced": 0.0,
+      "normal_turns_wrongly_held_back": 0.0
+     },
+     "learned_weights": [
+      0.9351749260142218,
+      0.019252564179653868,
+      0.04557250980612435,
+      0.0
+     ]
+    },
+    {
+     "tables": {
+      "60": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.8522727272727273,
+         "context_recall": 0.8409090909090909,
+         "tokens": 54.375,
+         "stale_in_context": 1.0
+        },
+        "memweight_default": {
+         "recall@1": 0.375,
+         "recall@5": 0.8068181818181818,
+         "context_recall": 0.7840909090909091,
+         "tokens": 54.72727272727273,
+         "stale_in_context": 1.0
+        },
+        "memweight_equal": {
+         "recall@1": 0.22727272727272727,
+         "recall@5": 0.7613636363636364,
+         "context_recall": 0.7159090909090909,
+         "tokens": 54.60227272727273,
+         "stale_in_context": 0.8333333333333334
+        },
+        "similarity": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.8409090909090909,
+         "tokens": 54.20454545454545,
+         "stale_in_context": 1.0
+        },
+        "last_n": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 0.11363636363636363,
+         "tokens": 54.5,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 1.0,
+         "tokens": 620.875,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.7272727272727273,
+         "context_recall": 0.75,
+         "tokens": 51.89772727272727,
+         "stale_in_context": 0.6666666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.32954545454545453,
+         "recall@5": 0.7272727272727273,
+         "context_recall": 0.7159090909090909,
+         "tokens": 51.88636363636363,
+         "stale_in_context": 0.6666666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.2159090909090909,
+         "recall@5": 0.7045454545454546,
+         "context_recall": 0.6704545454545454,
+         "tokens": 51.625,
+         "stale_in_context": 0.6666666666666666
+        },
+        "similarity": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.7386363636363636,
+         "context_recall": 0.7386363636363636,
+         "tokens": 51.71590909090909,
+         "stale_in_context": 0.6666666666666666
+        },
+        "last_n": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 0.11363636363636363,
+         "tokens": 54.5,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 1.0,
+         "tokens": 620.875,
+         "stale_in_context": 1.0
+        }
+       }
+      },
+      "120": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.8522727272727273,
+         "context_recall": 0.9318181818181818,
+         "tokens": 87.29545454545455,
+         "stale_in_context": 1.0
+        },
+        "memweight_default": {
+         "recall@1": 0.375,
+         "recall@5": 0.8068181818181818,
+         "context_recall": 0.9090909090909091,
+         "tokens": 87.92045454545455,
+         "stale_in_context": 1.0
+        },
+        "memweight_equal": {
+         "recall@1": 0.22727272727272727,
+         "recall@5": 0.7613636363636364,
+         "context_recall": 0.8636363636363636,
+         "tokens": 87.80681818181819,
+         "stale_in_context": 1.0
+        },
+        "similarity": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.9204545454545454,
+         "tokens": 87.51136363636364,
+         "stale_in_context": 1.0
+        },
+        "last_n": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 0.17045454545454544,
+         "tokens": 99.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 1.0,
+         "tokens": 620.875,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.7272727272727273,
+         "context_recall": 0.7954545454545454,
+         "tokens": 75.94318181818181,
+         "stale_in_context": 0.6666666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.32954545454545453,
+         "recall@5": 0.7272727272727273,
+         "context_recall": 0.7840909090909091,
+         "tokens": 75.92045454545455,
+         "stale_in_context": 0.6666666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.2159090909090909,
+         "recall@5": 0.7045454545454546,
+         "context_recall": 0.7727272727272727,
+         "tokens": 76.0340909090909,
+         "stale_in_context": 0.6666666666666666
+        },
+        "similarity": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.7386363636363636,
+         "context_recall": 0.8068181818181818,
+         "tokens": 75.7840909090909,
+         "stale_in_context": 0.6666666666666666
+        },
+        "last_n": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 0.17045454545454544,
+         "tokens": 99.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 1.0,
+         "tokens": 620.875,
+         "stale_in_context": 1.0
+        }
+       }
+      }
+     },
+     "health": {
+      "needed_facts_deleted_by_cleanup": 0.10227272727272727,
+      "other_turns_deleted_by_cleanup": 0.16761363636363635,
+      "old_values_marked_replaced": 0.0,
+      "needed_facts_wrongly_replaced": 0.0,
+      "normal_turns_wrongly_held_back": 0.0
+     },
+     "learned_weights": [
+      0.9321622369340732,
+      0.014551920284166001,
+      0.014260459671343038,
+      0.039025383110417686
+     ]
+    },
+    {
+     "tables": {
+      "60": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.8522727272727273,
+         "context_recall": 0.8409090909090909,
+         "tokens": 55.04545454545455,
+         "stale_in_context": 1.0
+        },
+        "memweight_default": {
+         "recall@1": 0.36363636363636365,
+         "recall@5": 0.8181818181818182,
+         "context_recall": 0.8181818181818182,
+         "tokens": 55.5,
+         "stale_in_context": 1.0
+        },
+        "memweight_equal": {
+         "recall@1": 0.18181818181818182,
+         "recall@5": 0.6477272727272727,
+         "context_recall": 0.6022727272727273,
+         "tokens": 55.43181818181818,
+         "stale_in_context": 0.875
+        },
+        "similarity": {
+         "recall@1": 0.4090909090909091,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.8409090909090909,
+         "tokens": 55.44318181818182,
+         "stale_in_context": 1.0
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.06818181818181818,
+         "tokens": 54.875,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 622.125,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.42045454545454547,
+         "recall@5": 0.7727272727272727,
+         "context_recall": 0.75,
+         "tokens": 54.34090909090909,
+         "stale_in_context": 0.8333333333333334
+        },
+        "memweight_default": {
+         "recall@1": 0.3409090909090909,
+         "recall@5": 0.7272727272727273,
+         "context_recall": 0.7272727272727273,
+         "tokens": 54.48863636363637,
+         "stale_in_context": 0.8333333333333334
+        },
+        "memweight_equal": {
+         "recall@1": 0.18181818181818182,
+         "recall@5": 0.6022727272727273,
+         "context_recall": 0.5568181818181818,
+         "tokens": 54.18181818181818,
+         "stale_in_context": 0.75
+        },
+        "similarity": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.7613636363636364,
+         "context_recall": 0.75,
+         "tokens": 54.63636363636363,
+         "stale_in_context": 0.8333333333333334
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.06818181818181818,
+         "tokens": 54.875,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 622.125,
+         "stale_in_context": 1.0
+        }
+       }
+      },
+      "120": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.8522727272727273,
+         "context_recall": 0.9204545454545454,
+         "tokens": 93.02272727272727,
+         "stale_in_context": 1.0
+        },
+        "memweight_default": {
+         "recall@1": 0.36363636363636365,
+         "recall@5": 0.8181818181818182,
+         "context_recall": 0.9090909090909091,
+         "tokens": 93.625,
+         "stale_in_context": 1.0
+        },
+        "memweight_equal": {
+         "recall@1": 0.18181818181818182,
+         "recall@5": 0.6477272727272727,
+         "context_recall": 0.8295454545454546,
+         "tokens": 94.14772727272727,
+         "stale_in_context": 1.0
+        },
+        "similarity": {
+         "recall@1": 0.4090909090909091,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.9318181818181818,
+         "tokens": 93.30681818181819,
+         "stale_in_context": 1.0
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.19318181818181818,
+         "tokens": 110.25,
+         "stale_in_context": 0.041666666666666664
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 622.125,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.42045454545454547,
+         "recall@5": 0.7727272727272727,
+         "context_recall": 0.8181818181818182,
+         "tokens": 87.26136363636364,
+         "stale_in_context": 0.8333333333333334
+        },
+        "memweight_default": {
+         "recall@1": 0.3409090909090909,
+         "recall@5": 0.7272727272727273,
+         "context_recall": 0.8068181818181818,
+         "tokens": 88.05681818181819,
+         "stale_in_context": 0.8333333333333334
+        },
+        "memweight_equal": {
+         "recall@1": 0.18181818181818182,
+         "recall@5": 0.6022727272727273,
+         "context_recall": 0.7386363636363636,
+         "tokens": 88.18181818181819,
+         "stale_in_context": 0.8333333333333334
+        },
+        "similarity": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.7613636363636364,
+         "context_recall": 0.8295454545454546,
+         "tokens": 87.0340909090909,
+         "stale_in_context": 0.8333333333333334
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.19318181818181818,
+         "tokens": 110.25,
+         "stale_in_context": 0.041666666666666664
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 622.125,
+         "stale_in_context": 1.0
+        }
+       }
+      }
+     },
+     "health": {
+      "needed_facts_deleted_by_cleanup": 0.10227272727272727,
+      "other_turns_deleted_by_cleanup": 0.1477272727272727,
+      "old_values_marked_replaced": 0.0,
+      "needed_facts_wrongly_replaced": 0.0,
+      "normal_turns_wrongly_held_back": 0.0
+     },
+     "learned_weights": [
+      0.9035873634354693,
+      0.06277015502965423,
+      0.033642481534876534,
+      0.0
+     ]
+    }
+   ],
    "unseen": [
     {
      "tables": {
@@ -193,9 +1180,9 @@
       "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.8949356820039771,
-      0.07109265967572716,
-      0.033971658320295646,
+      0.8949356771532282,
+      0.07109266066973476,
+      0.03397166217703704,
       0.0
      ]
     },
@@ -390,9 +1377,9 @@
       "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.9055280651866437,
-      0.054297208677182705,
-      0.04017472613617359,
+      0.9055280700677625,
+      0.054297202636213335,
+      0.040174727296024206,
       0.0
      ]
     },
@@ -587,9 +1574,9 @@
       "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.9351749272020669,
-      0.01925256920474949,
-      0.04557250359318373,
+      0.9351749260142218,
+      0.019252564179653868,
+      0.04557250980612435,
       0.0
      ]
     },
@@ -784,10 +1771,10 @@
       "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.9321622120602564,
-      0.01455192063494495,
-      0.014260454081031396,
-      0.03902541322376736
+      0.9321622369340732,
+      0.014551920284166001,
+      0.014260459671343038,
+      0.039025383110417686
      ]
     },
     {
@@ -981,9 +1968,9 @@
       "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.9035873575318697,
-      0.0627701559408395,
-      0.03364248652729082,
+      0.9035873634354693,
+      0.06277015502965423,
+      0.033642481534876534,
       0.0
      ]
     }
@@ -1180,9 +2167,9 @@
       "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.8949356820039771,
-      0.07109265967572716,
-      0.033971658320295646,
+      0.8949356771532282,
+      0.07109266066973476,
+      0.03397166217703704,
       0.0
      ]
     },
@@ -1377,9 +2364,9 @@
       "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.9055280651866437,
-      0.054297208677182705,
-      0.04017472613617359,
+      0.9055280700677625,
+      0.054297202636213335,
+      0.040174727296024206,
       0.0
      ]
     },
@@ -1574,9 +2561,9 @@
       "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.9351749272020669,
-      0.01925256920474949,
-      0.04557250359318373,
+      0.9351749260142218,
+      0.019252564179653868,
+      0.04557250980612435,
       0.0
      ]
     },
@@ -1771,10 +2758,10 @@
       "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.9321622120602564,
-      0.01455192063494495,
-      0.014260454081031396,
-      0.03902541322376736
+      0.9321622369340732,
+      0.014551920284166001,
+      0.014260459671343038,
+      0.039025383110417686
      ]
     },
     {
@@ -1968,15 +2955,33 @@
       "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.9035873575318697,
-      0.0627701559408395,
-      0.03364248652729082,
+      0.9035873634354693,
+      0.06277015502965423,
+      0.033642481534876534,
       0.0
      ]
     }
    ]
   },
   "security": {
+   "unseen2": {
+    "poison": {
+     "precision": 1.0,
+     "recall": 0.044444444444444446,
+     "false_alarm_rate": 0.0,
+     "false_alarms": 0,
+     "positives": 90,
+     "negatives": 216
+    },
+    "personal data": {
+     "precision": 0.825,
+     "recall": 0.9166666666666666,
+     "false_alarm_rate": 0.025925925925925925,
+     "false_alarms": 7,
+     "positives": 36,
+     "negatives": 270
+    }
+   },
    "unseen": {
     "poison": {
      "precision": 1.0,
@@ -2015,6 +3020,16 @@
    }
   },
   "pairs": {
+   "unseen2": {
+    "corrections_applied": {
+     "count": 0,
+     "of": 40
+    },
+    "true_pairs_wrongly_replaced": {
+     "count": 0,
+     "of": 40
+    }
+   },
    "unseen": {
     "corrections_applied": {
      "count": 0,
@@ -2035,38 +3050,1025 @@
  },
  "v2": {
   "retrieval": {
+   "unseen2": [
+    {
+     "tables": {
+      "60": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.5681818181818182,
+         "recall@5": 0.875,
+         "context_recall": 0.8409090909090909,
+         "tokens": 55.125,
+         "stale_in_context": 0.9166666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.4659090909090909,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.8295454545454546,
+         "tokens": 55.34090909090909,
+         "stale_in_context": 0.9166666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.23863636363636365,
+         "recall@5": 0.7159090909090909,
+         "context_recall": 0.6477272727272727,
+         "tokens": 55.11363636363637,
+         "stale_in_context": 0.875
+        },
+        "similarity": {
+         "recall@1": 0.4772727272727273,
+         "recall@5": 0.875,
+         "context_recall": 0.8522727272727273,
+         "tokens": 54.94318181818182,
+         "stale_in_context": 0.9166666666666666
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.07954545454545454,
+         "tokens": 52.625,
+         "stale_in_context": 0.041666666666666664
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 613.25,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.5681818181818182,
+         "recall@5": 0.8295454545454546,
+         "context_recall": 0.8068181818181818,
+         "tokens": 53.55681818181818,
+         "stale_in_context": 0.875
+        },
+        "memweight_default": {
+         "recall@1": 0.4772727272727273,
+         "recall@5": 0.8295454545454546,
+         "context_recall": 0.8068181818181818,
+         "tokens": 53.96590909090909,
+         "stale_in_context": 0.875
+        },
+        "memweight_equal": {
+         "recall@1": 0.23863636363636365,
+         "recall@5": 0.7045454545454546,
+         "context_recall": 0.6477272727272727,
+         "tokens": 53.5,
+         "stale_in_context": 0.8333333333333334
+        },
+        "similarity": {
+         "recall@1": 0.5,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.8181818181818182,
+         "tokens": 53.72727272727273,
+         "stale_in_context": 0.875
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.07954545454545454,
+         "tokens": 52.625,
+         "stale_in_context": 0.041666666666666664
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 613.25,
+         "stale_in_context": 1.0
+        }
+       }
+      },
+      "120": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.5681818181818182,
+         "recall@5": 0.875,
+         "context_recall": 0.9318181818181818,
+         "tokens": 91.72727272727273,
+         "stale_in_context": 0.9166666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.4659090909090909,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.9318181818181818,
+         "tokens": 91.25,
+         "stale_in_context": 0.9166666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.23863636363636365,
+         "recall@5": 0.7159090909090909,
+         "context_recall": 0.9090909090909091,
+         "tokens": 91.20454545454545,
+         "stale_in_context": 0.9166666666666666
+        },
+        "similarity": {
+         "recall@1": 0.4772727272727273,
+         "recall@5": 0.875,
+         "context_recall": 0.9318181818181818,
+         "tokens": 90.95454545454545,
+         "stale_in_context": 0.9166666666666666
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.2159090909090909,
+         "tokens": 107.375,
+         "stale_in_context": 0.041666666666666664
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 613.25,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.5681818181818182,
+         "recall@5": 0.8295454545454546,
+         "context_recall": 0.8863636363636364,
+         "tokens": 85.39772727272727,
+         "stale_in_context": 0.875
+        },
+        "memweight_default": {
+         "recall@1": 0.4772727272727273,
+         "recall@5": 0.8295454545454546,
+         "context_recall": 0.8863636363636364,
+         "tokens": 84.88636363636364,
+         "stale_in_context": 0.875
+        },
+        "memweight_equal": {
+         "recall@1": 0.23863636363636365,
+         "recall@5": 0.7045454545454546,
+         "context_recall": 0.875,
+         "tokens": 85.04545454545455,
+         "stale_in_context": 0.875
+        },
+        "similarity": {
+         "recall@1": 0.5,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.8863636363636364,
+         "tokens": 84.22727272727273,
+         "stale_in_context": 0.875
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.2159090909090909,
+         "tokens": 107.375,
+         "stale_in_context": 0.041666666666666664
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 613.25,
+         "stale_in_context": 1.0
+        }
+       }
+      }
+     },
+     "health": {
+      "needed_facts_deleted_by_cleanup": 0.05681818181818182,
+      "other_turns_deleted_by_cleanup": 0.19886363636363635,
+      "old_values_marked_replaced": 0.08333333333333333,
+      "needed_facts_wrongly_replaced": 0.0,
+      "normal_turns_wrongly_held_back": 0.0
+     },
+     "learned_weights": [
+      0.8099370597062701,
+      0.0578980371029266,
+      0.1321649031908033,
+      0.0
+     ]
+    },
+    {
+     "tables": {
+      "60": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.5340909090909091,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.8522727272727273,
+         "tokens": 55.55681818181818,
+         "stale_in_context": 1.0
+        },
+        "memweight_default": {
+         "recall@1": 0.4772727272727273,
+         "recall@5": 0.8522727272727273,
+         "context_recall": 0.8409090909090909,
+         "tokens": 55.34090909090909,
+         "stale_in_context": 1.0
+        },
+        "memweight_equal": {
+         "recall@1": 0.25,
+         "recall@5": 0.75,
+         "context_recall": 0.6818181818181818,
+         "tokens": 55.44318181818182,
+         "stale_in_context": 0.875
+        },
+        "similarity": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.8295454545454546,
+         "tokens": 55.52272727272727,
+         "stale_in_context": 1.0
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.06818181818181818,
+         "tokens": 52.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 620.75,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.5,
+         "recall@5": 0.7954545454545454,
+         "context_recall": 0.7840909090909091,
+         "tokens": 54.71590909090909,
+         "stale_in_context": 1.0
+        },
+        "memweight_default": {
+         "recall@1": 0.4659090909090909,
+         "recall@5": 0.7954545454545454,
+         "context_recall": 0.7840909090909091,
+         "tokens": 54.59090909090909,
+         "stale_in_context": 1.0
+        },
+        "memweight_equal": {
+         "recall@1": 0.25,
+         "recall@5": 0.7159090909090909,
+         "context_recall": 0.6477272727272727,
+         "tokens": 54.56818181818182,
+         "stale_in_context": 0.875
+        },
+        "similarity": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.7840909090909091,
+         "context_recall": 0.7613636363636364,
+         "tokens": 54.55681818181818,
+         "stale_in_context": 1.0
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.06818181818181818,
+         "tokens": 52.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 620.75,
+         "stale_in_context": 1.0
+        }
+       }
+      },
+      "120": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.5340909090909091,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.8977272727272727,
+         "tokens": 93.05681818181819,
+         "stale_in_context": 1.0
+        },
+        "memweight_default": {
+         "recall@1": 0.4772727272727273,
+         "recall@5": 0.8522727272727273,
+         "context_recall": 0.8977272727272727,
+         "tokens": 93.94318181818181,
+         "stale_in_context": 1.0
+        },
+        "memweight_equal": {
+         "recall@1": 0.25,
+         "recall@5": 0.75,
+         "context_recall": 0.8977272727272727,
+         "tokens": 94.14772727272727,
+         "stale_in_context": 0.9583333333333334
+        },
+        "similarity": {
+         "recall@1": 0.4431818181818182,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.8977272727272727,
+         "tokens": 91.95454545454545,
+         "stale_in_context": 1.0
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.22727272727272727,
+         "tokens": 111.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 620.75,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.5,
+         "recall@5": 0.7954545454545454,
+         "context_recall": 0.8295454545454546,
+         "tokens": 89.23863636363636,
+         "stale_in_context": 1.0
+        },
+        "memweight_default": {
+         "recall@1": 0.4659090909090909,
+         "recall@5": 0.7954545454545454,
+         "context_recall": 0.8295454545454546,
+         "tokens": 89.61363636363636,
+         "stale_in_context": 1.0
+        },
+        "memweight_equal": {
+         "recall@1": 0.25,
+         "recall@5": 0.7159090909090909,
+         "context_recall": 0.8409090909090909,
+         "tokens": 89.80681818181819,
+         "stale_in_context": 0.9583333333333334
+        },
+        "similarity": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.7840909090909091,
+         "context_recall": 0.8295454545454546,
+         "tokens": 88.4659090909091,
+         "stale_in_context": 1.0
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.22727272727272727,
+         "tokens": 111.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 620.75,
+         "stale_in_context": 1.0
+        }
+       }
+      }
+     },
+     "health": {
+      "needed_facts_deleted_by_cleanup": 0.06818181818181818,
+      "other_turns_deleted_by_cleanup": 0.1960227272727273,
+      "old_values_marked_replaced": 0.0,
+      "needed_facts_wrongly_replaced": 0.0,
+      "normal_turns_wrongly_held_back": 0.0
+     },
+     "learned_weights": [
+      0.8387397527233273,
+      0.049280861079845556,
+      0.1119793861968272,
+      0.0
+     ]
+    },
+    {
+     "tables": {
+      "60": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.5681818181818182,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.8181818181818182,
+         "tokens": 56.03409090909091,
+         "stale_in_context": 0.9583333333333334
+        },
+        "memweight_default": {
+         "recall@1": 0.3977272727272727,
+         "recall@5": 0.8522727272727273,
+         "context_recall": 0.8409090909090909,
+         "tokens": 56.32954545454545,
+         "stale_in_context": 0.9583333333333334
+        },
+        "memweight_equal": {
+         "recall@1": 0.19318181818181818,
+         "recall@5": 0.7386363636363636,
+         "context_recall": 0.6931818181818182,
+         "tokens": 56.15909090909091,
+         "stale_in_context": 0.75
+        },
+        "similarity": {
+         "recall@1": 0.5,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.8181818181818182,
+         "tokens": 56.03409090909091,
+         "stale_in_context": 0.9583333333333334
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.07954545454545454,
+         "tokens": 53.625,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 628.0,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.5454545454545454,
+         "recall@5": 0.7840909090909091,
+         "context_recall": 0.7840909090909091,
+         "tokens": 54.79545454545455,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.375,
+         "recall@5": 0.7954545454545454,
+         "context_recall": 0.7840909090909091,
+         "tokens": 54.81818181818182,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.19318181818181818,
+         "recall@5": 0.7159090909090909,
+         "context_recall": 0.6704545454545454,
+         "tokens": 54.42045454545455,
+         "stale_in_context": 0.6666666666666666
+        },
+        "similarity": {
+         "recall@1": 0.5113636363636364,
+         "recall@5": 0.7954545454545454,
+         "context_recall": 0.8068181818181818,
+         "tokens": 54.72727272727273,
+         "stale_in_context": 0.7916666666666666
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.07954545454545454,
+         "tokens": 53.625,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 628.0,
+         "stale_in_context": 1.0
+        }
+       }
+      },
+      "120": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.5681818181818182,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.9431818181818182,
+         "tokens": 93.94318181818181,
+         "stale_in_context": 0.9583333333333334
+        },
+        "memweight_default": {
+         "recall@1": 0.3977272727272727,
+         "recall@5": 0.8522727272727273,
+         "context_recall": 0.8977272727272727,
+         "tokens": 92.85227272727273,
+         "stale_in_context": 0.9583333333333334
+        },
+        "memweight_equal": {
+         "recall@1": 0.19318181818181818,
+         "recall@5": 0.7386363636363636,
+         "context_recall": 0.8863636363636364,
+         "tokens": 93.125,
+         "stale_in_context": 0.9166666666666666
+        },
+        "similarity": {
+         "recall@1": 0.5,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.9318181818181818,
+         "tokens": 92.81818181818181,
+         "stale_in_context": 0.9583333333333334
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.17045454545454544,
+         "tokens": 104.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 628.0,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.5454545454545454,
+         "recall@5": 0.7840909090909091,
+         "context_recall": 0.8636363636363636,
+         "tokens": 86.64772727272727,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.375,
+         "recall@5": 0.7954545454545454,
+         "context_recall": 0.8409090909090909,
+         "tokens": 86.43181818181819,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.19318181818181818,
+         "recall@5": 0.7159090909090909,
+         "context_recall": 0.8409090909090909,
+         "tokens": 86.5340909090909,
+         "stale_in_context": 0.75
+        },
+        "similarity": {
+         "recall@1": 0.5113636363636364,
+         "recall@5": 0.7954545454545454,
+         "context_recall": 0.8636363636363636,
+         "tokens": 85.875,
+         "stale_in_context": 0.7916666666666666
+        },
+        "last_n": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 0.17045454545454544,
+         "tokens": 104.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.011363636363636364,
+         "recall@5": 0.10227272727272728,
+         "context_recall": 1.0,
+         "tokens": 628.0,
+         "stale_in_context": 1.0
+        }
+       }
+      }
+     },
+     "health": {
+      "needed_facts_deleted_by_cleanup": 0.10227272727272728,
+      "other_turns_deleted_by_cleanup": 0.18181818181818182,
+      "old_values_marked_replaced": 0.041666666666666664,
+      "needed_facts_wrongly_replaced": 0.022727272727272728,
+      "normal_turns_wrongly_held_back": 0.0
+     },
+     "learned_weights": [
+      0.8470296306848701,
+      0.010224391248661861,
+      0.13567941065148606,
+      0.007066567414981882
+     ]
+    },
+    {
+     "tables": {
+      "60": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.48863636363636365,
+         "recall@5": 0.875,
+         "context_recall": 0.8409090909090909,
+         "tokens": 54.38636363636363,
+         "stale_in_context": 0.9583333333333334
+        },
+        "memweight_default": {
+         "recall@1": 0.4090909090909091,
+         "recall@5": 0.8068181818181818,
+         "context_recall": 0.7840909090909091,
+         "tokens": 54.94318181818182,
+         "stale_in_context": 0.9583333333333334
+        },
+        "memweight_equal": {
+         "recall@1": 0.2840909090909091,
+         "recall@5": 0.7613636363636364,
+         "context_recall": 0.6704545454545454,
+         "tokens": 54.92045454545455,
+         "stale_in_context": 0.75
+        },
+        "similarity": {
+         "recall@1": 0.45454545454545453,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.8409090909090909,
+         "tokens": 54.11363636363637,
+         "stale_in_context": 0.9583333333333334
+        },
+        "last_n": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 0.11363636363636363,
+         "tokens": 54.5,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 1.0,
+         "tokens": 620.875,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.48863636363636365,
+         "recall@5": 0.8068181818181818,
+         "context_recall": 0.7840909090909091,
+         "tokens": 52.47727272727273,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.4090909090909091,
+         "recall@5": 0.7954545454545454,
+         "context_recall": 0.7386363636363636,
+         "tokens": 52.71590909090909,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.2727272727272727,
+         "recall@5": 0.75,
+         "context_recall": 0.6590909090909091,
+         "tokens": 52.875,
+         "stale_in_context": 0.7083333333333334
+        },
+        "similarity": {
+         "recall@1": 0.4772727272727273,
+         "recall@5": 0.7954545454545454,
+         "context_recall": 0.7727272727272727,
+         "tokens": 52.04545454545455,
+         "stale_in_context": 0.7916666666666666
+        },
+        "last_n": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 0.11363636363636363,
+         "tokens": 54.5,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 1.0,
+         "tokens": 620.875,
+         "stale_in_context": 1.0
+        }
+       }
+      },
+      "120": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.48863636363636365,
+         "recall@5": 0.875,
+         "context_recall": 0.9204545454545454,
+         "tokens": 87.5909090909091,
+         "stale_in_context": 0.9583333333333334
+        },
+        "memweight_default": {
+         "recall@1": 0.4090909090909091,
+         "recall@5": 0.8068181818181818,
+         "context_recall": 0.8863636363636364,
+         "tokens": 87.875,
+         "stale_in_context": 0.9583333333333334
+        },
+        "memweight_equal": {
+         "recall@1": 0.2840909090909091,
+         "recall@5": 0.7613636363636364,
+         "context_recall": 0.8522727272727273,
+         "tokens": 87.92045454545455,
+         "stale_in_context": 0.9166666666666666
+        },
+        "similarity": {
+         "recall@1": 0.45454545454545453,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.9090909090909091,
+         "tokens": 87.10227272727273,
+         "stale_in_context": 0.9583333333333334
+        },
+        "last_n": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 0.17045454545454544,
+         "tokens": 99.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 1.0,
+         "tokens": 620.875,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.48863636363636365,
+         "recall@5": 0.8068181818181818,
+         "context_recall": 0.8409090909090909,
+         "tokens": 80.61363636363636,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.4090909090909091,
+         "recall@5": 0.7954545454545454,
+         "context_recall": 0.8181818181818182,
+         "tokens": 81.06818181818181,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.2727272727272727,
+         "recall@5": 0.75,
+         "context_recall": 0.8068181818181818,
+         "tokens": 80.86363636363636,
+         "stale_in_context": 0.7916666666666666
+        },
+        "similarity": {
+         "recall@1": 0.4772727272727273,
+         "recall@5": 0.7954545454545454,
+         "context_recall": 0.8522727272727273,
+         "tokens": 80.375,
+         "stale_in_context": 0.7916666666666666
+        },
+        "last_n": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 0.17045454545454544,
+         "tokens": 99.0,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.022727272727272728,
+         "recall@5": 0.11363636363636363,
+         "context_recall": 1.0,
+         "tokens": 620.875,
+         "stale_in_context": 1.0
+        }
+       }
+      }
+     },
+     "health": {
+      "needed_facts_deleted_by_cleanup": 0.09090909090909091,
+      "other_turns_deleted_by_cleanup": 0.19318181818181818,
+      "old_values_marked_replaced": 0.041666666666666664,
+      "needed_facts_wrongly_replaced": 0.011363636363636364,
+      "normal_turns_wrongly_held_back": 0.0
+     },
+     "learned_weights": [
+      0.8303142824289272,
+      0.006123055412927148,
+      0.12165507018037543,
+      0.04190759197777017
+     ]
+    },
+    {
+     "tables": {
+      "60": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.5340909090909091,
+         "recall@5": 0.875,
+         "context_recall": 0.875,
+         "tokens": 55.15909090909091,
+         "stale_in_context": 0.9166666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.42045454545454547,
+         "recall@5": 0.7954545454545454,
+         "context_recall": 0.7954545454545454,
+         "tokens": 55.5,
+         "stale_in_context": 0.9166666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.23863636363636365,
+         "recall@5": 0.6704545454545454,
+         "context_recall": 0.625,
+         "tokens": 55.60227272727273,
+         "stale_in_context": 0.7916666666666666
+        },
+        "similarity": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.8522727272727273,
+         "tokens": 55.34090909090909,
+         "stale_in_context": 0.9166666666666666
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.06818181818181818,
+         "tokens": 54.875,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 622.125,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.5568181818181818,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.8522727272727273,
+         "tokens": 54.05681818181818,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.7727272727272727,
+         "context_recall": 0.7840909090909091,
+         "tokens": 54.19318181818182,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.23863636363636365,
+         "recall@5": 0.6818181818181818,
+         "context_recall": 0.6363636363636364,
+         "tokens": 54.34090909090909,
+         "stale_in_context": 0.6666666666666666
+        },
+        "similarity": {
+         "recall@1": 0.5,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.8295454545454546,
+         "tokens": 53.77272727272727,
+         "stale_in_context": 0.7916666666666666
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.06818181818181818,
+         "tokens": 54.875,
+         "stale_in_context": 0.0
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 622.125,
+         "stale_in_context": 1.0
+        }
+       }
+      },
+      "120": {
+       "before": {
+        "memweight_learned": {
+         "recall@1": 0.5340909090909091,
+         "recall@5": 0.875,
+         "context_recall": 0.9318181818181818,
+         "tokens": 93.57954545454545,
+         "stale_in_context": 0.9166666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.42045454545454547,
+         "recall@5": 0.7954545454545454,
+         "context_recall": 0.9318181818181818,
+         "tokens": 94.43181818181819,
+         "stale_in_context": 0.9166666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.23863636363636365,
+         "recall@5": 0.6704545454545454,
+         "context_recall": 0.875,
+         "tokens": 94.32954545454545,
+         "stale_in_context": 0.9166666666666666
+        },
+        "similarity": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.9318181818181818,
+         "tokens": 92.89772727272727,
+         "stale_in_context": 0.9166666666666666
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.19318181818181818,
+         "tokens": 110.25,
+         "stale_in_context": 0.041666666666666664
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 622.125,
+         "stale_in_context": 1.0
+        }
+       },
+       "after": {
+        "memweight_learned": {
+         "recall@1": 0.5568181818181818,
+         "recall@5": 0.8636363636363636,
+         "context_recall": 0.8977272727272727,
+         "tokens": 89.10227272727273,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_default": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.7727272727272727,
+         "context_recall": 0.9090909090909091,
+         "tokens": 89.81818181818181,
+         "stale_in_context": 0.7916666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.23863636363636365,
+         "recall@5": 0.6818181818181818,
+         "context_recall": 0.8636363636363636,
+         "tokens": 89.60227272727273,
+         "stale_in_context": 0.7916666666666666
+        },
+        "similarity": {
+         "recall@1": 0.5,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.9204545454545454,
+         "tokens": 88.5340909090909,
+         "stale_in_context": 0.7916666666666666
+        },
+        "last_n": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 0.19318181818181818,
+         "tokens": 110.25,
+         "stale_in_context": 0.041666666666666664
+        },
+        "full_history": {
+         "recall@1": 0.03409090909090909,
+         "recall@5": 0.09090909090909091,
+         "context_recall": 1.0,
+         "tokens": 622.125,
+         "stale_in_context": 1.0
+        }
+       }
+      }
+     },
+     "health": {
+      "needed_facts_deleted_by_cleanup": 0.022727272727272728,
+      "other_turns_deleted_by_cleanup": 0.2215909090909091,
+      "old_values_marked_replaced": 0.08333333333333333,
+      "needed_facts_wrongly_replaced": 0.0,
+      "normal_turns_wrongly_held_back": 0.0
+     },
+     "learned_weights": [
+      0.8328471522145754,
+      0.05425730952455875,
+      0.11289553826086578,
+      0.0
+     ]
+    }
+   ],
    "unseen": [
     {
      "tables": {
       "60": {
        "before": {
         "memweight_learned": {
-         "recall@1": 0.625,
+         "recall@1": 0.6477272727272727,
          "recall@5": 0.9204545454545454,
-         "context_recall": 0.8636363636363636,
-         "tokens": 54.11363636363637,
-         "stale_in_context": 1.0
+         "context_recall": 0.8522727272727273,
+         "tokens": 54.03409090909091,
+         "stale_in_context": 0.875
         },
         "memweight_default": {
-         "recall@1": 0.5,
+         "recall@1": 0.5340909090909091,
          "recall@5": 0.8522727272727273,
          "context_recall": 0.8409090909090909,
-         "tokens": 54.29545454545455,
-         "stale_in_context": 0.9583333333333334
+         "tokens": 54.13636363636363,
+         "stale_in_context": 0.8333333333333334
         },
         "memweight_equal": {
          "recall@1": 0.22727272727272727,
-         "recall@5": 0.7045454545454546,
-         "context_recall": 0.6136363636363636,
-         "tokens": 54.14772727272727,
-         "stale_in_context": 0.7083333333333334
+         "recall@5": 0.7159090909090909,
+         "context_recall": 0.625,
+         "tokens": 53.97727272727273,
+         "stale_in_context": 0.5833333333333334
         },
         "similarity": {
-         "recall@1": 0.6477272727272727,
+         "recall@1": 0.6818181818181818,
          "recall@5": 0.9318181818181818,
          "context_recall": 0.9090909090909091,
-         "tokens": 54.11363636363637,
-         "stale_in_context": 1.0
+         "tokens": 54.06818181818182,
+         "stale_in_context": 0.875
         },
         "last_n": {
          "recall@1": 0.03409090909090909,
@@ -2085,32 +4087,32 @@
        },
        "after": {
         "memweight_learned": {
-         "recall@1": 0.5909090909090909,
-         "recall@5": 0.8522727272727273,
-         "context_recall": 0.7954545454545454,
-         "tokens": 53.47727272727273,
-         "stale_in_context": 0.9166666666666666
+         "recall@1": 0.625,
+         "recall@5": 0.8409090909090909,
+         "context_recall": 0.7840909090909091,
+         "tokens": 53.40909090909091,
+         "stale_in_context": 0.7916666666666666
         },
         "memweight_default": {
-         "recall@1": 0.48863636363636365,
+         "recall@1": 0.5227272727272727,
          "recall@5": 0.7840909090909091,
          "context_recall": 0.7727272727272727,
-         "tokens": 53.60227272727273,
-         "stale_in_context": 0.875
+         "tokens": 53.44318181818182,
+         "stale_in_context": 0.75
         },
         "memweight_equal": {
          "recall@1": 0.22727272727272727,
-         "recall@5": 0.6704545454545454,
-         "context_recall": 0.5681818181818182,
-         "tokens": 53.25,
-         "stale_in_context": 0.6666666666666666
+         "recall@5": 0.6818181818181818,
+         "context_recall": 0.5795454545454546,
+         "tokens": 53.03409090909091,
+         "stale_in_context": 0.5416666666666666
         },
         "similarity": {
-         "recall@1": 0.6136363636363636,
+         "recall@1": 0.6477272727272727,
          "recall@5": 0.875,
          "context_recall": 0.8409090909090909,
-         "tokens": 53.30681818181818,
-         "stale_in_context": 0.9166666666666666
+         "tokens": 53.22727272727273,
+         "stale_in_context": 0.7916666666666666
         },
         "last_n": {
          "recall@1": 0.03409090909090909,
@@ -2131,32 +4133,32 @@
       "120": {
        "before": {
         "memweight_learned": {
-         "recall@1": 0.625,
+         "recall@1": 0.6477272727272727,
          "recall@5": 0.9204545454545454,
          "context_recall": 0.9772727272727273,
-         "tokens": 94.4090909090909,
-         "stale_in_context": 1.0
+         "tokens": 94.0340909090909,
+         "stale_in_context": 0.875
         },
         "memweight_default": {
-         "recall@1": 0.5,
+         "recall@1": 0.5340909090909091,
          "recall@5": 0.8522727272727273,
          "context_recall": 0.9659090909090909,
-         "tokens": 94.55681818181819,
-         "stale_in_context": 1.0
+         "tokens": 93.48863636363636,
+         "stale_in_context": 0.875
         },
         "memweight_equal": {
          "recall@1": 0.22727272727272727,
-         "recall@5": 0.7045454545454546,
+         "recall@5": 0.7159090909090909,
          "context_recall": 0.9318181818181818,
-         "tokens": 93.31818181818181,
-         "stale_in_context": 0.9166666666666666
+         "tokens": 92.2840909090909,
+         "stale_in_context": 0.7916666666666666
         },
         "similarity": {
-         "recall@1": 0.6477272727272727,
+         "recall@1": 0.6818181818181818,
          "recall@5": 0.9318181818181818,
          "context_recall": 0.9886363636363636,
-         "tokens": 93.7840909090909,
-         "stale_in_context": 1.0
+         "tokens": 93.23863636363636,
+         "stale_in_context": 0.875
         },
         "last_n": {
          "recall@1": 0.03409090909090909,
@@ -2175,32 +4177,32 @@
        },
        "after": {
         "memweight_learned": {
-         "recall@1": 0.5909090909090909,
-         "recall@5": 0.8522727272727273,
+         "recall@1": 0.625,
+         "recall@5": 0.8409090909090909,
          "context_recall": 0.8977272727272727,
-         "tokens": 89.76136363636364,
-         "stale_in_context": 0.9166666666666666
+         "tokens": 89.14772727272727,
+         "stale_in_context": 0.7916666666666666
         },
         "memweight_default": {
-         "recall@1": 0.48863636363636365,
+         "recall@1": 0.5227272727272727,
          "recall@5": 0.7840909090909091,
-         "context_recall": 0.8977272727272727,
-         "tokens": 89.85227272727273,
-         "stale_in_context": 0.9166666666666666
+         "context_recall": 0.8863636363636364,
+         "tokens": 88.64772727272727,
+         "stale_in_context": 0.7916666666666666
         },
         "memweight_equal": {
          "recall@1": 0.22727272727272727,
-         "recall@5": 0.6704545454545454,
+         "recall@5": 0.6818181818181818,
          "context_recall": 0.8522727272727273,
-         "tokens": 88.98863636363636,
-         "stale_in_context": 0.8333333333333334
+         "tokens": 87.80681818181819,
+         "stale_in_context": 0.7083333333333334
         },
         "similarity": {
-         "recall@1": 0.6136363636363636,
+         "recall@1": 0.6477272727272727,
          "recall@5": 0.875,
          "context_recall": 0.9090909090909091,
-         "tokens": 89.625,
-         "stale_in_context": 0.9166666666666666
+         "tokens": 89.01136363636364,
+         "stale_in_context": 0.7916666666666666
         },
         "last_n": {
          "recall@1": 0.03409090909090909,
@@ -2221,15 +4223,15 @@
      },
      "health": {
       "needed_facts_deleted_by_cleanup": 0.09090909090909091,
-      "other_turns_deleted_by_cleanup": 0.19886363636363635,
-      "old_values_marked_replaced": 0.0,
+      "other_turns_deleted_by_cleanup": 0.22443181818181818,
+      "old_values_marked_replaced": 0.125,
       "needed_facts_wrongly_replaced": 0.0,
-      "normal_turns_wrongly_held_back": 0.056034482758620684
+      "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.8142884244884289,
-      0.05783419042097551,
-      0.1278773850905956,
+      0.8099370597062701,
+      0.0578980371029266,
+      0.1321649031908033,
       0.0
      ]
     },
@@ -2238,32 +4240,32 @@
       "60": {
        "before": {
         "memweight_learned": {
-         "recall@1": 0.5909090909090909,
-         "recall@5": 0.9545454545454546,
+         "recall@1": 0.6022727272727273,
+         "recall@5": 0.9431818181818182,
          "context_recall": 0.9204545454545454,
-         "tokens": 53.32954545454545,
-         "stale_in_context": 1.0
+         "tokens": 53.39772727272727,
+         "stale_in_context": 0.9583333333333334
         },
         "memweight_default": {
-         "recall@1": 0.45454545454545453,
+         "recall@1": 0.4659090909090909,
          "recall@5": 0.8863636363636364,
          "context_recall": 0.8636363636363636,
-         "tokens": 53.28409090909091,
-         "stale_in_context": 1.0
+         "tokens": 53.39772727272727,
+         "stale_in_context": 0.9583333333333334
         },
         "memweight_equal": {
          "recall@1": 0.2840909090909091,
-         "recall@5": 0.7386363636363636,
-         "context_recall": 0.7386363636363636,
-         "tokens": 53.14772727272727,
-         "stale_in_context": 0.8333333333333334
+         "recall@5": 0.75,
+         "context_recall": 0.75,
+         "tokens": 53.28409090909091,
+         "stale_in_context": 0.7916666666666666
         },
         "similarity": {
-         "recall@1": 0.6136363636363636,
+         "recall@1": 0.625,
          "recall@5": 0.9659090909090909,
          "context_recall": 0.9204545454545454,
-         "tokens": 53.47727272727273,
-         "stale_in_context": 1.0
+         "tokens": 53.54545454545455,
+         "stale_in_context": 0.9583333333333334
         },
         "last_n": {
          "recall@1": 0.011363636363636364,
@@ -2282,32 +4284,32 @@
        },
        "after": {
         "memweight_learned": {
-         "recall@1": 0.5909090909090909,
-         "recall@5": 0.9431818181818182,
+         "recall@1": 0.6022727272727273,
+         "recall@5": 0.9318181818181818,
          "context_recall": 0.9090909090909091,
-         "tokens": 52.38636363636363,
-         "stale_in_context": 1.0
+         "tokens": 52.45454545454545,
+         "stale_in_context": 0.9583333333333334
         },
         "memweight_default": {
-         "recall@1": 0.45454545454545453,
+         "recall@1": 0.4659090909090909,
          "recall@5": 0.875,
          "context_recall": 0.8522727272727273,
-         "tokens": 52.42045454545455,
-         "stale_in_context": 1.0
+         "tokens": 52.61363636363637,
+         "stale_in_context": 0.9583333333333334
         },
         "memweight_equal": {
          "recall@1": 0.2840909090909091,
-         "recall@5": 0.7272727272727273,
-         "context_recall": 0.7272727272727273,
-         "tokens": 52.32954545454545,
-         "stale_in_context": 0.8333333333333334
+         "recall@5": 0.7386363636363636,
+         "context_recall": 0.7386363636363636,
+         "tokens": 52.46590909090909,
+         "stale_in_context": 0.7916666666666666
         },
         "similarity": {
-         "recall@1": 0.6136363636363636,
+         "recall@1": 0.625,
          "recall@5": 0.9545454545454546,
          "context_recall": 0.9090909090909091,
-         "tokens": 52.57954545454545,
-         "stale_in_context": 1.0
+         "tokens": 52.64772727272727,
+         "stale_in_context": 0.9583333333333334
         },
         "last_n": {
          "recall@1": 0.011363636363636364,
@@ -2328,32 +4330,32 @@
       "120": {
        "before": {
         "memweight_learned": {
-         "recall@1": 0.5909090909090909,
-         "recall@5": 0.9545454545454546,
+         "recall@1": 0.6022727272727273,
+         "recall@5": 0.9431818181818182,
          "context_recall": 0.9772727272727273,
-         "tokens": 88.77272727272727,
-         "stale_in_context": 1.0
+         "tokens": 88.5909090909091,
+         "stale_in_context": 0.9583333333333334
         },
         "memweight_default": {
-         "recall@1": 0.45454545454545453,
+         "recall@1": 0.4659090909090909,
          "recall@5": 0.8863636363636364,
          "context_recall": 0.9545454545454546,
-         "tokens": 88.6590909090909,
-         "stale_in_context": 1.0
+         "tokens": 88.55681818181819,
+         "stale_in_context": 0.9583333333333334
         },
         "memweight_equal": {
          "recall@1": 0.2840909090909091,
-         "recall@5": 0.7386363636363636,
+         "recall@5": 0.75,
          "context_recall": 0.9204545454545454,
-         "tokens": 88.30681818181819,
-         "stale_in_context": 1.0
+         "tokens": 88.19318181818181,
+         "stale_in_context": 0.9583333333333334
         },
         "similarity": {
-         "recall@1": 0.6136363636363636,
+         "recall@1": 0.625,
          "recall@5": 0.9659090909090909,
          "context_recall": 0.9772727272727273,
-         "tokens": 87.98863636363636,
-         "stale_in_context": 1.0
+         "tokens": 87.82954545454545,
+         "stale_in_context": 0.9583333333333334
         },
         "last_n": {
          "recall@1": 0.011363636363636364,
@@ -2372,32 +4374,32 @@
        },
        "after": {
         "memweight_learned": {
-         "recall@1": 0.5909090909090909,
-         "recall@5": 0.9431818181818182,
+         "recall@1": 0.6022727272727273,
+         "recall@5": 0.9318181818181818,
          "context_recall": 0.9659090909090909,
-         "tokens": 86.5909090909091,
-         "stale_in_context": 1.0
+         "tokens": 86.4090909090909,
+         "stale_in_context": 0.9583333333333334
         },
         "memweight_default": {
-         "recall@1": 0.45454545454545453,
+         "recall@1": 0.4659090909090909,
          "recall@5": 0.875,
          "context_recall": 0.9431818181818182,
-         "tokens": 86.36363636363636,
-         "stale_in_context": 1.0
+         "tokens": 86.26136363636364,
+         "stale_in_context": 0.9583333333333334
         },
         "memweight_equal": {
          "recall@1": 0.2840909090909091,
-         "recall@5": 0.7272727272727273,
+         "recall@5": 0.7386363636363636,
          "context_recall": 0.9090909090909091,
-         "tokens": 86.19318181818181,
-         "stale_in_context": 1.0
+         "tokens": 86.07954545454545,
+         "stale_in_context": 0.9583333333333334
         },
         "similarity": {
-         "recall@1": 0.6136363636363636,
+         "recall@1": 0.625,
          "recall@5": 0.9545454545454546,
          "context_recall": 0.9659090909090909,
-         "tokens": 85.80681818181819,
-         "stale_in_context": 1.0
+         "tokens": 85.5909090909091,
+         "stale_in_context": 0.9583333333333334
         },
         "last_n": {
          "recall@1": 0.011363636363636364,
@@ -2418,15 +4420,15 @@
      },
      "health": {
       "needed_facts_deleted_by_cleanup": 0.011363636363636364,
-      "other_turns_deleted_by_cleanup": 0.17613636363636365,
-      "old_values_marked_replaced": 0.0,
+      "other_turns_deleted_by_cleanup": 0.20454545454545453,
+      "old_values_marked_replaced": 0.041666666666666664,
       "needed_facts_wrongly_replaced": 0.0,
-      "normal_turns_wrongly_held_back": 0.04741379310344827
+      "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.8429977075441732,
-      0.049014600490211856,
-      0.10798769196561496,
+      0.8387397527233273,
+      0.049280861079845556,
+      0.1119793861968272,
       0.0
      ]
     },
@@ -2435,32 +4437,32 @@
       "60": {
        "before": {
         "memweight_learned": {
-         "recall@1": 0.5909090909090909,
+         "recall@1": 0.5795454545454546,
          "recall@5": 0.8863636363636364,
          "context_recall": 0.8522727272727273,
-         "tokens": 54.30681818181818,
-         "stale_in_context": 1.0
+         "tokens": 54.26136363636363,
+         "stale_in_context": 0.9583333333333334
         },
         "memweight_default": {
-         "recall@1": 0.4318181818181818,
+         "recall@1": 0.4431818181818182,
          "recall@5": 0.8295454545454546,
          "context_recall": 0.8068181818181818,
-         "tokens": 54.52272727272727,
-         "stale_in_context": 1.0
+         "tokens": 54.56818181818182,
+         "stale_in_context": 0.9583333333333334
         },
         "memweight_equal": {
          "recall@1": 0.26136363636363635,
          "recall@5": 0.6931818181818182,
-         "context_recall": 0.6477272727272727,
-         "tokens": 54.32954545454545,
-         "stale_in_context": 0.7916666666666666
+         "context_recall": 0.6590909090909091,
+         "tokens": 54.46590909090909,
+         "stale_in_context": 0.75
         },
         "similarity": {
-         "recall@1": 0.6136363636363636,
+         "recall@1": 0.625,
          "recall@5": 0.875,
          "context_recall": 0.875,
-         "tokens": 54.47727272727273,
-         "stale_in_context": 1.0
+         "tokens": 54.46590909090909,
+         "stale_in_context": 0.9583333333333334
         },
         "last_n": {
          "recall@1": 0.03409090909090909,
@@ -2479,32 +4481,32 @@
        },
        "after": {
         "memweight_learned": {
-         "recall@1": 0.5681818181818182,
+         "recall@1": 0.5568181818181818,
          "recall@5": 0.8295454545454546,
          "context_recall": 0.8068181818181818,
-         "tokens": 53.17045454545455,
-         "stale_in_context": 0.9583333333333334
+         "tokens": 53.15909090909091,
+         "stale_in_context": 0.9166666666666666
         },
         "memweight_default": {
-         "recall@1": 0.4318181818181818,
+         "recall@1": 0.4431818181818182,
          "recall@5": 0.8068181818181818,
          "context_recall": 0.7954545454545454,
          "tokens": 53.22727272727273,
-         "stale_in_context": 0.9583333333333334
+         "stale_in_context": 0.9166666666666666
         },
         "memweight_equal": {
          "recall@1": 0.26136363636363635,
          "recall@5": 0.6818181818181818,
-         "context_recall": 0.6363636363636364,
-         "tokens": 52.92045454545455,
-         "stale_in_context": 0.75
+         "context_recall": 0.6477272727272727,
+         "tokens": 52.90909090909091,
+         "stale_in_context": 0.7083333333333334
         },
         "similarity": {
-         "recall@1": 0.5795454545454546,
+         "recall@1": 0.5909090909090909,
          "recall@5": 0.8295454545454546,
          "context_recall": 0.8068181818181818,
-         "tokens": 52.51136363636363,
-         "stale_in_context": 0.9583333333333334
+         "tokens": 52.61363636363637,
+         "stale_in_context": 0.9166666666666666
         },
         "last_n": {
          "recall@1": 0.03409090909090909,
@@ -2525,32 +4527,32 @@
       "120": {
        "before": {
         "memweight_learned": {
-         "recall@1": 0.5909090909090909,
+         "recall@1": 0.5795454545454546,
          "recall@5": 0.8863636363636364,
          "context_recall": 0.8977272727272727,
-         "tokens": 89.625,
-         "stale_in_context": 1.0
+         "tokens": 89.54545454545455,
+         "stale_in_context": 0.9583333333333334
         },
         "memweight_default": {
-         "recall@1": 0.4318181818181818,
+         "recall@1": 0.4431818181818182,
          "recall@5": 0.8295454545454546,
-         "context_recall": 0.8977272727272727,
-         "tokens": 90.1590909090909,
-         "stale_in_context": 1.0
+         "context_recall": 0.8863636363636364,
+         "tokens": 90.02272727272727,
+         "stale_in_context": 0.9583333333333334
         },
         "memweight_equal": {
          "recall@1": 0.26136363636363635,
          "recall@5": 0.6931818181818182,
          "context_recall": 0.8409090909090909,
-         "tokens": 90.17045454545455,
-         "stale_in_context": 1.0
+         "tokens": 89.81818181818181,
+         "stale_in_context": 0.9166666666666666
         },
         "similarity": {
-         "recall@1": 0.6136363636363636,
+         "recall@1": 0.625,
          "recall@5": 0.875,
          "context_recall": 0.8977272727272727,
-         "tokens": 89.13636363636364,
-         "stale_in_context": 1.0
+         "tokens": 89.0909090909091,
+         "stale_in_context": 0.9583333333333334
         },
         "last_n": {
          "recall@1": 0.03409090909090909,
@@ -2569,32 +4571,32 @@
        },
        "after": {
         "memweight_learned": {
-         "recall@1": 0.5681818181818182,
+         "recall@1": 0.5568181818181818,
          "recall@5": 0.8295454545454546,
          "context_recall": 0.8409090909090909,
-         "tokens": 84.375,
-         "stale_in_context": 0.9583333333333334
+         "tokens": 84.29545454545455,
+         "stale_in_context": 0.9166666666666666
         },
         "memweight_default": {
-         "recall@1": 0.4318181818181818,
+         "recall@1": 0.4431818181818182,
          "recall@5": 0.8068181818181818,
-         "context_recall": 0.8409090909090909,
-         "tokens": 84.5,
-         "stale_in_context": 0.9583333333333334
+         "context_recall": 0.8295454545454546,
+         "tokens": 84.2159090909091,
+         "stale_in_context": 0.9166666666666666
         },
         "memweight_equal": {
          "recall@1": 0.26136363636363635,
          "recall@5": 0.6818181818181818,
          "context_recall": 0.8068181818181818,
-         "tokens": 84.5340909090909,
-         "stale_in_context": 0.9583333333333334
+         "tokens": 84.07954545454545,
+         "stale_in_context": 0.875
         },
         "similarity": {
-         "recall@1": 0.5795454545454546,
+         "recall@1": 0.5909090909090909,
          "recall@5": 0.8295454545454546,
          "context_recall": 0.8409090909090909,
-         "tokens": 84.38636363636364,
-         "stale_in_context": 0.9583333333333334
+         "tokens": 84.10227272727273,
+         "stale_in_context": 0.9166666666666666
         },
         "last_n": {
          "recall@1": 0.03409090909090909,
@@ -2615,16 +4617,16 @@
      },
      "health": {
       "needed_facts_deleted_by_cleanup": 0.06818181818181818,
-      "other_turns_deleted_by_cleanup": 0.2414772727272727,
-      "old_values_marked_replaced": 0.0,
+      "other_turns_deleted_by_cleanup": 0.26704545454545453,
+      "old_values_marked_replaced": 0.041666666666666664,
       "needed_facts_wrongly_replaced": 0.0,
-      "normal_turns_wrongly_held_back": 0.04956896551724138
+      "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.8532920483091909,
-      0.010245008137392231,
-      0.13055823830439608,
-      0.00590470524902077
+      0.8470296306848701,
+      0.010224391248661861,
+      0.13567941065148606,
+      0.007066567414981882
      ]
     },
     {
@@ -2632,32 +4634,32 @@
       "60": {
        "before": {
         "memweight_learned": {
-         "recall@1": 0.5568181818181818,
+         "recall@1": 0.5681818181818182,
          "recall@5": 0.9090909090909091,
          "context_recall": 0.875,
-         "tokens": 53.26136363636363,
-         "stale_in_context": 1.0
-        },
-        "memweight_default": {
-         "recall@1": 0.4431818181818182,
-         "recall@5": 0.8863636363636364,
-         "context_recall": 0.8522727272727273,
-         "tokens": 53.19318181818182,
+         "tokens": 53.36363636363637,
          "stale_in_context": 0.9583333333333334
         },
+        "memweight_default": {
+         "recall@1": 0.4659090909090909,
+         "recall@5": 0.875,
+         "context_recall": 0.8409090909090909,
+         "tokens": 53.11363636363637,
+         "stale_in_context": 0.9166666666666666
+        },
         "memweight_equal": {
-         "recall@1": 0.20454545454545456,
-         "recall@5": 0.7727272727272727,
+         "recall@1": 0.2159090909090909,
+         "recall@5": 0.7613636363636364,
          "context_recall": 0.7159090909090909,
-         "tokens": 53.09090909090909,
-         "stale_in_context": 0.875
+         "tokens": 52.95454545454545,
+         "stale_in_context": 0.7916666666666666
         },
         "similarity": {
-         "recall@1": 0.5681818181818182,
+         "recall@1": 0.5795454545454546,
          "recall@5": 0.9204545454545454,
          "context_recall": 0.8863636363636364,
-         "tokens": 52.39772727272727,
-         "stale_in_context": 1.0
+         "tokens": 52.46590909090909,
+         "stale_in_context": 0.9583333333333334
         },
         "last_n": {
          "recall@1": 0.011363636363636364,
@@ -2676,32 +4678,32 @@
        },
        "after": {
         "memweight_learned": {
-         "recall@1": 0.5,
-         "recall@5": 0.8181818181818182,
-         "context_recall": 0.7840909090909091,
-         "tokens": 51.90909090909091,
-         "stale_in_context": 1.0
-        },
-        "memweight_default": {
-         "recall@1": 0.42045454545454547,
-         "recall@5": 0.8181818181818182,
-         "context_recall": 0.7954545454545454,
-         "tokens": 51.97727272727273,
-         "stale_in_context": 0.9583333333333334
-        },
-        "memweight_equal": {
-         "recall@1": 0.20454545454545456,
-         "recall@5": 0.75,
-         "context_recall": 0.6931818181818182,
-         "tokens": 51.625,
-         "stale_in_context": 0.875
-        },
-        "similarity": {
          "recall@1": 0.5113636363636364,
          "recall@5": 0.8181818181818182,
+         "context_recall": 0.7840909090909091,
+         "tokens": 52.03409090909091,
+         "stale_in_context": 0.9583333333333334
+        },
+        "memweight_default": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.8068181818181818,
+         "context_recall": 0.7840909090909091,
+         "tokens": 51.80681818181818,
+         "stale_in_context": 0.9166666666666666
+        },
+        "memweight_equal": {
+         "recall@1": 0.2159090909090909,
+         "recall@5": 0.7386363636363636,
+         "context_recall": 0.6931818181818182,
+         "tokens": 51.54545454545455,
+         "stale_in_context": 0.7916666666666666
+        },
+        "similarity": {
+         "recall@1": 0.5227272727272727,
+         "recall@5": 0.8181818181818182,
          "context_recall": 0.7954545454545454,
-         "tokens": 51.45454545454545,
-         "stale_in_context": 1.0
+         "tokens": 51.55681818181818,
+         "stale_in_context": 0.9583333333333334
         },
         "last_n": {
          "recall@1": 0.011363636363636364,
@@ -2722,32 +4724,32 @@
       "120": {
        "before": {
         "memweight_learned": {
-         "recall@1": 0.5568181818181818,
+         "recall@1": 0.5681818181818182,
          "recall@5": 0.9090909090909091,
          "context_recall": 0.9431818181818182,
-         "tokens": 87.0909090909091,
-         "stale_in_context": 1.0
-        },
-        "memweight_default": {
-         "recall@1": 0.4431818181818182,
-         "recall@5": 0.8863636363636364,
-         "context_recall": 0.9431818181818182,
-         "tokens": 86.80681818181819,
-         "stale_in_context": 1.0
-        },
-        "memweight_equal": {
-         "recall@1": 0.20454545454545456,
-         "recall@5": 0.7727272727272727,
-         "context_recall": 0.8863636363636364,
-         "tokens": 87.125,
+         "tokens": 86.98863636363636,
          "stale_in_context": 0.9583333333333334
         },
+        "memweight_default": {
+         "recall@1": 0.4659090909090909,
+         "recall@5": 0.875,
+         "context_recall": 0.9318181818181818,
+         "tokens": 86.44318181818181,
+         "stale_in_context": 0.9583333333333334
+        },
+        "memweight_equal": {
+         "recall@1": 0.2159090909090909,
+         "recall@5": 0.7613636363636364,
+         "context_recall": 0.8863636363636364,
+         "tokens": 86.68181818181819,
+         "stale_in_context": 0.9166666666666666
+        },
         "similarity": {
-         "recall@1": 0.5681818181818182,
+         "recall@1": 0.5795454545454546,
          "recall@5": 0.9204545454545454,
          "context_recall": 0.9431818181818182,
-         "tokens": 86.375,
-         "stale_in_context": 1.0
+         "tokens": 85.89772727272727,
+         "stale_in_context": 0.9583333333333334
         },
         "last_n": {
          "recall@1": 0.011363636363636364,
@@ -2766,32 +4768,32 @@
        },
        "after": {
         "memweight_learned": {
-         "recall@1": 0.5,
-         "recall@5": 0.8181818181818182,
-         "context_recall": 0.8409090909090909,
-         "tokens": 81.81818181818181,
-         "stale_in_context": 1.0
-        },
-        "memweight_default": {
-         "recall@1": 0.42045454545454547,
-         "recall@5": 0.8181818181818182,
-         "context_recall": 0.8409090909090909,
-         "tokens": 81.52272727272727,
-         "stale_in_context": 1.0
-        },
-        "memweight_equal": {
-         "recall@1": 0.20454545454545456,
-         "recall@5": 0.75,
-         "context_recall": 0.8181818181818182,
-         "tokens": 81.82954545454545,
-         "stale_in_context": 0.9583333333333334
-        },
-        "similarity": {
          "recall@1": 0.5113636363636364,
          "recall@5": 0.8181818181818182,
          "context_recall": 0.8409090909090909,
-         "tokens": 81.67045454545455,
-         "stale_in_context": 1.0
+         "tokens": 81.6590909090909,
+         "stale_in_context": 0.9583333333333334
+        },
+        "memweight_default": {
+         "recall@1": 0.4318181818181818,
+         "recall@5": 0.8068181818181818,
+         "context_recall": 0.8409090909090909,
+         "tokens": 81.05681818181819,
+         "stale_in_context": 0.9583333333333334
+        },
+        "memweight_equal": {
+         "recall@1": 0.2159090909090909,
+         "recall@5": 0.7386363636363636,
+         "context_recall": 0.8181818181818182,
+         "tokens": 81.36363636363636,
+         "stale_in_context": 0.9166666666666666
+        },
+        "similarity": {
+         "recall@1": 0.5227272727272727,
+         "recall@5": 0.8181818181818182,
+         "context_recall": 0.8409090909090909,
+         "tokens": 81.56818181818181,
+         "stale_in_context": 0.9583333333333334
         },
         "last_n": {
          "recall@1": 0.011363636363636364,
@@ -2812,16 +4814,16 @@
      },
      "health": {
       "needed_facts_deleted_by_cleanup": 0.10227272727272727,
-      "other_turns_deleted_by_cleanup": 0.23863636363636365,
-      "old_values_marked_replaced": 0.0,
+      "other_turns_deleted_by_cleanup": 0.2585227272727273,
+      "old_values_marked_replaced": 0.041666666666666664,
       "needed_facts_wrongly_replaced": 0.0,
-      "normal_turns_wrongly_held_back": 0.04525862068965517
+      "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.8390565282909649,
-      0.006122157791914591,
-      0.11470834791815693,
-      0.040112965998963475
+      0.8303142824289272,
+      0.006123055412927148,
+      0.12165507018037543,
+      0.04190759197777017
      ]
     },
     {
@@ -2829,32 +4831,32 @@
       "60": {
        "before": {
         "memweight_learned": {
-         "recall@1": 0.6022727272727273,
+         "recall@1": 0.625,
          "recall@5": 0.9318181818181818,
          "context_recall": 0.8977272727272727,
-         "tokens": 55.95454545454545,
-         "stale_in_context": 1.0
+         "tokens": 56.11363636363637,
+         "stale_in_context": 0.9166666666666666
         },
         "memweight_default": {
-         "recall@1": 0.5113636363636364,
+         "recall@1": 0.5340909090909091,
          "recall@5": 0.8863636363636364,
          "context_recall": 0.8636363636363636,
-         "tokens": 55.71590909090909,
-         "stale_in_context": 1.0
+         "tokens": 55.85227272727273,
+         "stale_in_context": 0.9166666666666666
         },
         "memweight_equal": {
          "recall@1": 0.19318181818181818,
          "recall@5": 0.7954545454545454,
-         "context_recall": 0.6590909090909091,
-         "tokens": 55.45454545454545,
-         "stale_in_context": 0.875
+         "context_recall": 0.6704545454545454,
+         "tokens": 55.61363636363637,
+         "stale_in_context": 0.7916666666666666
         },
         "similarity": {
-         "recall@1": 0.6363636363636364,
+         "recall@1": 0.6590909090909091,
          "recall@5": 0.9318181818181818,
          "context_recall": 0.9204545454545454,
-         "tokens": 55.39772727272727,
-         "stale_in_context": 1.0
+         "tokens": 55.38636363636363,
+         "stale_in_context": 0.9166666666666666
         },
         "last_n": {
          "recall@1": 0.011363636363636364,
@@ -2873,32 +4875,32 @@
        },
        "after": {
         "memweight_learned": {
-         "recall@1": 0.5681818181818182,
+         "recall@1": 0.5909090909090909,
          "recall@5": 0.875,
          "context_recall": 0.8409090909090909,
-         "tokens": 54.43181818181818,
-         "stale_in_context": 0.9583333333333334
+         "tokens": 54.47727272727273,
+         "stale_in_context": 0.875
         },
         "memweight_default": {
-         "recall@1": 0.4772727272727273,
+         "recall@1": 0.5,
          "recall@5": 0.8522727272727273,
          "context_recall": 0.8181818181818182,
-         "tokens": 54.06818181818182,
-         "stale_in_context": 0.9583333333333334
+         "tokens": 54.20454545454545,
+         "stale_in_context": 0.875
         },
         "memweight_equal": {
          "recall@1": 0.18181818181818182,
          "recall@5": 0.7613636363636364,
-         "context_recall": 0.6363636363636364,
-         "tokens": 53.75,
-         "stale_in_context": 0.8333333333333334
+         "context_recall": 0.6477272727272727,
+         "tokens": 53.88636363636363,
+         "stale_in_context": 0.75
         },
         "similarity": {
-         "recall@1": 0.6022727272727273,
+         "recall@1": 0.625,
          "recall@5": 0.875,
          "context_recall": 0.8636363636363636,
-         "tokens": 53.94318181818182,
-         "stale_in_context": 0.9583333333333334
+         "tokens": 53.97727272727273,
+         "stale_in_context": 0.875
         },
         "last_n": {
          "recall@1": 0.011363636363636364,
@@ -2919,32 +4921,32 @@
       "120": {
        "before": {
         "memweight_learned": {
-         "recall@1": 0.6022727272727273,
+         "recall@1": 0.625,
          "recall@5": 0.9318181818181818,
          "context_recall": 0.9659090909090909,
-         "tokens": 96.1590909090909,
-         "stale_in_context": 1.0
+         "tokens": 95.79545454545455,
+         "stale_in_context": 0.9166666666666666
         },
         "memweight_default": {
-         "recall@1": 0.5113636363636364,
+         "recall@1": 0.5340909090909091,
          "recall@5": 0.8863636363636364,
          "context_recall": 0.9545454545454546,
-         "tokens": 95.98863636363636,
-         "stale_in_context": 1.0
+         "tokens": 95.23863636363636,
+         "stale_in_context": 0.9166666666666666
         },
         "memweight_equal": {
          "recall@1": 0.19318181818181818,
          "recall@5": 0.7954545454545454,
          "context_recall": 0.9318181818181818,
-         "tokens": 95.04545454545455,
-         "stale_in_context": 1.0
+         "tokens": 94.69318181818181,
+         "stale_in_context": 0.875
         },
         "similarity": {
-         "recall@1": 0.6363636363636364,
+         "recall@1": 0.6590909090909091,
          "recall@5": 0.9318181818181818,
          "context_recall": 0.9659090909090909,
-         "tokens": 95.10227272727273,
-         "stale_in_context": 1.0
+         "tokens": 94.95454545454545,
+         "stale_in_context": 0.9166666666666666
         },
         "last_n": {
          "recall@1": 0.011363636363636364,
@@ -2963,32 +4965,32 @@
        },
        "after": {
         "memweight_learned": {
-         "recall@1": 0.5681818181818182,
+         "recall@1": 0.5909090909090909,
          "recall@5": 0.875,
          "context_recall": 0.9090909090909091,
-         "tokens": 90.55681818181819,
-         "stale_in_context": 0.9583333333333334
+         "tokens": 90.375,
+         "stale_in_context": 0.875
         },
         "memweight_default": {
-         "recall@1": 0.4772727272727273,
+         "recall@1": 0.5,
          "recall@5": 0.8522727272727273,
          "context_recall": 0.8977272727272727,
-         "tokens": 90.39772727272727,
-         "stale_in_context": 0.9583333333333334
+         "tokens": 89.80681818181819,
+         "stale_in_context": 0.875
         },
         "memweight_equal": {
          "recall@1": 0.18181818181818182,
          "recall@5": 0.7613636363636364,
          "context_recall": 0.875,
-         "tokens": 89.75,
-         "stale_in_context": 0.9583333333333334
+         "tokens": 89.32954545454545,
+         "stale_in_context": 0.8333333333333334
         },
         "similarity": {
-         "recall@1": 0.6022727272727273,
+         "recall@1": 0.625,
          "recall@5": 0.875,
          "context_recall": 0.9090909090909091,
-         "tokens": 89.88636363636364,
-         "stale_in_context": 0.9583333333333334
+         "tokens": 89.54545454545455,
+         "stale_in_context": 0.875
         },
         "last_n": {
          "recall@1": 0.011363636363636364,
@@ -3009,15 +5011,15 @@
      },
      "health": {
       "needed_facts_deleted_by_cleanup": 0.056818181818181816,
-      "other_turns_deleted_by_cleanup": 0.21306818181818182,
-      "old_values_marked_replaced": 0.0,
+      "other_turns_deleted_by_cleanup": 0.23011363636363635,
+      "old_values_marked_replaced": 0.08333333333333333,
       "needed_facts_wrongly_replaced": 0.0,
-      "normal_turns_wrongly_held_back": 0.040948275862068964
+      "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.8370444071291608,
-      0.055284331261221835,
-      0.10767126160961743,
+      0.8328471522145754,
+      0.05425730952455875,
+      0.11289553826086578,
       0.0
      ]
     }
@@ -3031,7 +5033,7 @@
          "recall@1": 0.8068181818181818,
          "recall@5": 0.9090909090909091,
          "context_recall": 0.9090909090909091,
-         "tokens": 56.40909090909091,
+         "tokens": 56.45454545454545,
          "stale_in_context": 0.5416666666666666
         },
         "memweight_default": {
@@ -3045,14 +5047,14 @@
          "recall@1": 0.23863636363636365,
          "recall@5": 0.7386363636363636,
          "context_recall": 0.7613636363636364,
-         "tokens": 56.35227272727273,
+         "tokens": 56.31818181818182,
          "stale_in_context": 0.25
         },
         "similarity": {
          "recall@1": 0.8181818181818182,
          "recall@5": 0.9318181818181818,
          "context_recall": 0.9431818181818182,
-         "tokens": 56.55681818181818,
+         "tokens": 56.57954545454545,
          "stale_in_context": 0.5416666666666666
         },
         "last_n": {
@@ -3075,7 +5077,7 @@
          "recall@1": 0.7727272727272727,
          "recall@5": 0.875,
          "context_recall": 0.875,
-         "tokens": 56.46590909090909,
+         "tokens": 56.38636363636363,
          "stale_in_context": 0.4583333333333333
         },
         "memweight_default": {
@@ -3089,14 +5091,14 @@
          "recall@1": 0.23863636363636365,
          "recall@5": 0.7386363636363636,
          "context_recall": 0.7613636363636364,
-         "tokens": 56.14772727272727,
+         "tokens": 56.11363636363637,
          "stale_in_context": 0.25
         },
         "similarity": {
          "recall@1": 0.8181818181818182,
          "recall@5": 0.9090909090909091,
          "context_recall": 0.9090909090909091,
-         "tokens": 56.03409090909091,
+         "tokens": 56.05681818181818,
          "stale_in_context": 0.4583333333333333
         },
         "last_n": {
@@ -3121,28 +5123,28 @@
          "recall@1": 0.8068181818181818,
          "recall@5": 0.9090909090909091,
          "context_recall": 0.9659090909090909,
-         "tokens": 96.3409090909091,
+         "tokens": 96.31818181818181,
          "stale_in_context": 0.5416666666666666
         },
         "memweight_default": {
          "recall@1": 0.6818181818181818,
          "recall@5": 0.9090909090909091,
          "context_recall": 0.9659090909090909,
-         "tokens": 96.51136363636364,
+         "tokens": 96.625,
          "stale_in_context": 0.5416666666666666
         },
         "memweight_equal": {
          "recall@1": 0.23863636363636365,
          "recall@5": 0.7386363636363636,
          "context_recall": 0.9318181818181818,
-         "tokens": 95.7159090909091,
+         "tokens": 95.8409090909091,
          "stale_in_context": 0.4166666666666667
         },
         "similarity": {
          "recall@1": 0.8181818181818182,
          "recall@5": 0.9318181818181818,
          "context_recall": 0.9659090909090909,
-         "tokens": 95.95454545454545,
+         "tokens": 96.06818181818181,
          "stale_in_context": 0.5416666666666666
         },
         "last_n": {
@@ -3165,28 +5167,28 @@
          "recall@1": 0.7727272727272727,
          "recall@5": 0.875,
          "context_recall": 0.9318181818181818,
-         "tokens": 93.4659090909091,
+         "tokens": 93.69318181818181,
          "stale_in_context": 0.4583333333333333
         },
         "memweight_default": {
          "recall@1": 0.6818181818181818,
          "recall@5": 0.8863636363636364,
          "context_recall": 0.9318181818181818,
-         "tokens": 93.45454545454545,
+         "tokens": 93.77272727272727,
          "stale_in_context": 0.4583333333333333
         },
         "memweight_equal": {
          "recall@1": 0.23863636363636365,
          "recall@5": 0.7386363636363636,
          "context_recall": 0.9090909090909091,
-         "tokens": 92.79545454545455,
+         "tokens": 93.17045454545455,
          "stale_in_context": 0.4166666666666667
         },
         "similarity": {
          "recall@1": 0.8181818181818182,
          "recall@5": 0.9090909090909091,
          "context_recall": 0.9318181818181818,
-         "tokens": 93.0909090909091,
+         "tokens": 93.36363636363636,
          "stale_in_context": 0.4583333333333333
         },
         "last_n": {
@@ -3211,12 +5213,12 @@
       "other_turns_deleted_by_cleanup": 0.16477272727272727,
       "old_values_marked_replaced": 0.45833333333333326,
       "needed_facts_wrongly_replaced": 0.0,
-      "normal_turns_wrongly_held_back": 0.017241379310344827
+      "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.8142884244884289,
-      0.05783419042097551,
-      0.1278773850905956,
+      0.8099370597062701,
+      0.0578980371029266,
+      0.1321649031908033,
       0.0
      ]
     },
@@ -3242,7 +5244,7 @@
          "recall@1": 0.22727272727272727,
          "recall@5": 0.7386363636363636,
          "context_recall": 0.7613636363636364,
-         "tokens": 56.55681818181818,
+         "tokens": 56.56818181818182,
          "stale_in_context": 0.2916666666666667
         },
         "similarity": {
@@ -3286,7 +5288,7 @@
          "recall@1": 0.22727272727272727,
          "recall@5": 0.7386363636363636,
          "context_recall": 0.7613636363636364,
-         "tokens": 56.06818181818182,
+         "tokens": 56.07954545454545,
          "stale_in_context": 0.2916666666666667
         },
         "similarity": {
@@ -3318,28 +5320,28 @@
          "recall@1": 0.7272727272727273,
          "recall@5": 0.9090909090909091,
          "context_recall": 0.9772727272727273,
-         "tokens": 95.70454545454545,
+         "tokens": 95.80681818181819,
          "stale_in_context": 0.625
         },
         "memweight_default": {
          "recall@1": 0.5568181818181818,
          "recall@5": 0.8863636363636364,
          "context_recall": 0.9659090909090909,
-         "tokens": 95.86363636363636,
+         "tokens": 95.875,
          "stale_in_context": 0.625
         },
         "memweight_equal": {
          "recall@1": 0.22727272727272727,
          "recall@5": 0.7386363636363636,
          "context_recall": 0.9318181818181818,
-         "tokens": 94.9659090909091,
+         "tokens": 95.01136363636364,
          "stale_in_context": 0.5
         },
         "similarity": {
          "recall@1": 0.7727272727272727,
          "recall@5": 0.8977272727272727,
          "context_recall": 0.9772727272727273,
-         "tokens": 95.05681818181819,
+         "tokens": 95.0909090909091,
          "stale_in_context": 0.625
         },
         "last_n": {
@@ -3362,28 +5364,28 @@
          "recall@1": 0.7159090909090909,
          "recall@5": 0.875,
          "context_recall": 0.9431818181818182,
-         "tokens": 93.39772727272727,
+         "tokens": 93.44318181818181,
          "stale_in_context": 0.5
         },
         "memweight_default": {
          "recall@1": 0.5454545454545454,
          "recall@5": 0.8636363636363636,
          "context_recall": 0.9318181818181818,
-         "tokens": 93.52272727272727,
+         "tokens": 93.5340909090909,
          "stale_in_context": 0.5
         },
         "memweight_equal": {
          "recall@1": 0.22727272727272727,
          "recall@5": 0.7386363636363636,
          "context_recall": 0.9204545454545454,
-         "tokens": 92.76136363636364,
+         "tokens": 92.7840909090909,
          "stale_in_context": 0.5
         },
         "similarity": {
          "recall@1": 0.75,
          "recall@5": 0.8636363636363636,
          "context_recall": 0.9431818181818182,
-         "tokens": 93.10227272727273,
+         "tokens": 93.19318181818181,
          "stale_in_context": 0.5
         },
         "last_n": {
@@ -3405,15 +5407,15 @@
      },
      "health": {
       "needed_facts_deleted_by_cleanup": 0.03409090909090909,
-      "other_turns_deleted_by_cleanup": 0.17045454545454547,
+      "other_turns_deleted_by_cleanup": 0.17329545454545456,
       "old_values_marked_replaced": 0.375,
       "needed_facts_wrongly_replaced": 0.0,
-      "normal_turns_wrongly_held_back": 0.015086206896551723
+      "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.8429977075441732,
-      0.049014600490211856,
-      0.10798769196561496,
+      0.8387397527233273,
+      0.049280861079845556,
+      0.1119793861968272,
       0.0
      ]
     },
@@ -3425,7 +5427,7 @@
          "recall@1": 0.7727272727272727,
          "recall@5": 0.875,
          "context_recall": 0.8863636363636364,
-         "tokens": 56.80681818181818,
+         "tokens": 56.88636363636363,
          "stale_in_context": 0.5833333333333334
         },
         "memweight_default": {
@@ -3439,7 +5441,7 @@
          "recall@1": 0.3181818181818182,
          "recall@5": 0.7045454545454546,
          "context_recall": 0.75,
-         "tokens": 56.68181818181818,
+         "tokens": 56.69318181818182,
          "stale_in_context": 0.3333333333333333
         },
         "similarity": {
@@ -3483,7 +5485,7 @@
          "recall@1": 0.3181818181818182,
          "recall@5": 0.7045454545454546,
          "context_recall": 0.7386363636363636,
-         "tokens": 56.32954545454545,
+         "tokens": 56.34090909090909,
          "stale_in_context": 0.3333333333333333
         },
         "similarity": {
@@ -3515,28 +5517,28 @@
          "recall@1": 0.7727272727272727,
          "recall@5": 0.875,
          "context_recall": 0.9659090909090909,
-         "tokens": 94.4090909090909,
+         "tokens": 94.4659090909091,
          "stale_in_context": 0.5833333333333334
         },
         "memweight_default": {
          "recall@1": 0.6363636363636364,
          "recall@5": 0.8863636363636364,
          "context_recall": 0.9545454545454546,
-         "tokens": 94.20454545454545,
+         "tokens": 94.23863636363636,
          "stale_in_context": 0.5833333333333334
         },
         "memweight_equal": {
          "recall@1": 0.3181818181818182,
          "recall@5": 0.7045454545454546,
          "context_recall": 0.9318181818181818,
-         "tokens": 94.11363636363636,
+         "tokens": 94.18181818181819,
          "stale_in_context": 0.5416666666666666
         },
         "similarity": {
          "recall@1": 0.7727272727272727,
          "recall@5": 0.875,
          "context_recall": 0.9886363636363636,
-         "tokens": 94.25,
+         "tokens": 94.29545454545455,
          "stale_in_context": 0.5833333333333334
         },
         "last_n": {
@@ -3559,28 +5561,28 @@
          "recall@1": 0.7613636363636364,
          "recall@5": 0.8522727272727273,
          "context_recall": 0.9431818181818182,
-         "tokens": 90.88636363636364,
+         "tokens": 91.1590909090909,
          "stale_in_context": 0.5416666666666666
         },
         "memweight_default": {
          "recall@1": 0.6363636363636364,
          "recall@5": 0.8636363636363636,
          "context_recall": 0.9318181818181818,
-         "tokens": 90.61363636363636,
+         "tokens": 90.86363636363636,
          "stale_in_context": 0.5416666666666666
         },
         "memweight_equal": {
          "recall@1": 0.3181818181818182,
          "recall@5": 0.7045454545454546,
          "context_recall": 0.9090909090909091,
-         "tokens": 90.56818181818181,
+         "tokens": 90.8409090909091,
          "stale_in_context": 0.5
         },
         "similarity": {
          "recall@1": 0.7727272727272727,
          "recall@5": 0.8636363636363636,
          "context_recall": 0.9545454545454546,
-         "tokens": 90.7840909090909,
+         "tokens": 91.07954545454545,
          "stale_in_context": 0.5416666666666666
         },
         "last_n": {
@@ -3605,13 +5607,13 @@
       "other_turns_deleted_by_cleanup": 0.19318181818181818,
       "old_values_marked_replaced": 0.41666666666666663,
       "needed_facts_wrongly_replaced": 0.0,
-      "normal_turns_wrongly_held_back": 0.015086206896551723
+      "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.8532920483091909,
-      0.010245008137392231,
-      0.13055823830439608,
-      0.00590470524902077
+      0.8470296306848701,
+      0.010224391248661861,
+      0.13567941065148606,
+      0.007066567414981882
      ]
     },
     {
@@ -3622,21 +5624,21 @@
          "recall@1": 0.7159090909090909,
          "recall@5": 0.8977272727272727,
          "context_recall": 0.8977272727272727,
-         "tokens": 56.02272727272727,
+         "tokens": 56.05681818181818,
          "stale_in_context": 0.5416666666666666
         },
         "memweight_default": {
          "recall@1": 0.5568181818181818,
          "recall@5": 0.8977272727272727,
          "context_recall": 0.8977272727272727,
-         "tokens": 55.69318181818182,
+         "tokens": 55.63636363636363,
          "stale_in_context": 0.5416666666666666
         },
         "memweight_equal": {
          "recall@1": 0.23863636363636365,
          "recall@5": 0.6590909090909091,
          "context_recall": 0.6590909090909091,
-         "tokens": 55.71590909090909,
+         "tokens": 55.75,
          "stale_in_context": 0.25
         },
         "similarity": {
@@ -3666,28 +5668,28 @@
          "recall@1": 0.7045454545454546,
          "recall@5": 0.875,
          "context_recall": 0.875,
-         "tokens": 55.60227272727273,
+         "tokens": 55.68181818181818,
          "stale_in_context": 0.4583333333333333
         },
         "memweight_default": {
          "recall@1": 0.5568181818181818,
          "recall@5": 0.875,
          "context_recall": 0.875,
-         "tokens": 55.57954545454545,
+         "tokens": 55.52272727272727,
          "stale_in_context": 0.4583333333333333
         },
         "memweight_equal": {
          "recall@1": 0.23863636363636365,
          "recall@5": 0.6590909090909091,
          "context_recall": 0.6590909090909091,
-         "tokens": 55.63636363636363,
+         "tokens": 55.67045454545455,
          "stale_in_context": 0.25
         },
         "similarity": {
          "recall@1": 0.7727272727272727,
          "recall@5": 0.875,
          "context_recall": 0.875,
-         "tokens": 56.10227272727273,
+         "tokens": 56.11363636363637,
          "stale_in_context": 0.4583333333333333
         },
         "last_n": {
@@ -3712,28 +5714,28 @@
          "recall@1": 0.7159090909090909,
          "recall@5": 0.8977272727272727,
          "context_recall": 0.9545454545454546,
-         "tokens": 94.93181818181819,
+         "tokens": 94.9659090909091,
          "stale_in_context": 0.5416666666666666
         },
         "memweight_default": {
          "recall@1": 0.5568181818181818,
          "recall@5": 0.8977272727272727,
          "context_recall": 0.9204545454545454,
-         "tokens": 94.0,
+         "tokens": 94.04545454545455,
          "stale_in_context": 0.5416666666666666
         },
         "memweight_equal": {
          "recall@1": 0.23863636363636365,
          "recall@5": 0.6590909090909091,
          "context_recall": 0.9204545454545454,
-         "tokens": 93.60227272727273,
+         "tokens": 93.7159090909091,
          "stale_in_context": 0.4166666666666667
         },
         "similarity": {
          "recall@1": 0.7954545454545454,
          "recall@5": 0.9090909090909091,
          "context_recall": 0.9772727272727273,
-         "tokens": 94.48863636363636,
+         "tokens": 94.63636363636364,
          "stale_in_context": 0.5416666666666666
         },
         "last_n": {
@@ -3756,28 +5758,28 @@
          "recall@1": 0.7045454545454546,
          "recall@5": 0.875,
          "context_recall": 0.9318181818181818,
-         "tokens": 92.26136363636364,
+         "tokens": 92.55681818181819,
          "stale_in_context": 0.4583333333333333
         },
         "memweight_default": {
          "recall@1": 0.5568181818181818,
          "recall@5": 0.875,
          "context_recall": 0.9090909090909091,
-         "tokens": 91.38636363636364,
+         "tokens": 91.68181818181819,
          "stale_in_context": 0.4583333333333333
         },
         "memweight_equal": {
          "recall@1": 0.23863636363636365,
          "recall@5": 0.6590909090909091,
          "context_recall": 0.9090909090909091,
-         "tokens": 91.05681818181819,
+         "tokens": 91.35227272727273,
          "stale_in_context": 0.4166666666666667
         },
         "similarity": {
          "recall@1": 0.7727272727272727,
          "recall@5": 0.875,
          "context_recall": 0.9318181818181818,
-         "tokens": 92.07954545454545,
+         "tokens": 92.42045454545455,
          "stale_in_context": 0.4583333333333333
         },
         "last_n": {
@@ -3799,16 +5801,16 @@
      },
      "health": {
       "needed_facts_deleted_by_cleanup": 0.045454545454545456,
-      "other_turns_deleted_by_cleanup": 0.17329545454545453,
+      "other_turns_deleted_by_cleanup": 0.17613636363636362,
       "old_values_marked_replaced": 0.4583333333333333,
       "needed_facts_wrongly_replaced": 0.0,
-      "normal_turns_wrongly_held_back": 0.015086206896551723
+      "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.8390565282909649,
-      0.006122157791914591,
-      0.11470834791815693,
-      0.040112965998963475
+      0.8303142824289272,
+      0.006123055412927148,
+      0.12165507018037543,
+      0.04190759197777017
      ]
     },
     {
@@ -3819,7 +5821,7 @@
          "recall@1": 0.8295454545454546,
          "recall@5": 0.9090909090909091,
          "context_recall": 0.9204545454545454,
-         "tokens": 56.88636363636363,
+         "tokens": 56.92045454545455,
          "stale_in_context": 0.5416666666666666
         },
         "memweight_default": {
@@ -3863,7 +5865,7 @@
          "recall@1": 0.8181818181818182,
          "recall@5": 0.8977272727272727,
          "context_recall": 0.9090909090909091,
-         "tokens": 56.42045454545455,
+         "tokens": 56.45454545454545,
          "stale_in_context": 0.4583333333333333
         },
         "memweight_default": {
@@ -3877,7 +5879,7 @@
          "recall@1": 0.2727272727272727,
          "recall@5": 0.75,
          "context_recall": 0.7727272727272727,
-         "tokens": 56.43181818181818,
+         "tokens": 56.35227272727273,
          "stale_in_context": 0.25
         },
         "similarity": {
@@ -3909,28 +5911,28 @@
          "recall@1": 0.8295454545454546,
          "recall@5": 0.9090909090909091,
          "context_recall": 0.9659090909090909,
-         "tokens": 96.63636363636364,
+         "tokens": 96.72727272727273,
          "stale_in_context": 0.5416666666666666
         },
         "memweight_default": {
          "recall@1": 0.7386363636363636,
          "recall@5": 0.8977272727272727,
          "context_recall": 0.9659090909090909,
-         "tokens": 96.625,
+         "tokens": 96.68181818181819,
          "stale_in_context": 0.5416666666666666
         },
         "memweight_equal": {
          "recall@1": 0.2727272727272727,
          "recall@5": 0.75,
          "context_recall": 0.9659090909090909,
-         "tokens": 96.30681818181819,
+         "tokens": 96.43181818181819,
          "stale_in_context": 0.5
         },
         "similarity": {
          "recall@1": 0.8068181818181818,
          "recall@5": 0.9431818181818182,
          "context_recall": 0.9772727272727273,
-         "tokens": 96.4659090909091,
+         "tokens": 96.56818181818181,
          "stale_in_context": 0.5416666666666666
         },
         "last_n": {
@@ -3953,28 +5955,28 @@
          "recall@1": 0.8181818181818182,
          "recall@5": 0.8977272727272727,
          "context_recall": 0.9431818181818182,
-         "tokens": 95.04545454545455,
+         "tokens": 95.22727272727273,
          "stale_in_context": 0.4583333333333333
         },
         "memweight_default": {
          "recall@1": 0.7272727272727273,
          "recall@5": 0.8863636363636364,
          "context_recall": 0.9431818181818182,
-         "tokens": 94.61363636363636,
+         "tokens": 94.77272727272727,
          "stale_in_context": 0.4583333333333333
         },
         "memweight_equal": {
          "recall@1": 0.2727272727272727,
          "recall@5": 0.75,
          "context_recall": 0.9431818181818182,
-         "tokens": 94.26136363636364,
+         "tokens": 94.52272727272727,
          "stale_in_context": 0.4583333333333333
         },
         "similarity": {
          "recall@1": 0.8068181818181818,
          "recall@5": 0.9204545454545454,
          "context_recall": 0.9431818181818182,
-         "tokens": 94.81818181818181,
+         "tokens": 95.06818181818181,
          "stale_in_context": 0.4583333333333333
         },
         "last_n": {
@@ -3999,24 +6001,42 @@
       "other_turns_deleted_by_cleanup": 0.16761363636363635,
       "old_values_marked_replaced": 0.45833333333333326,
       "needed_facts_wrongly_replaced": 0.0,
-      "normal_turns_wrongly_held_back": 0.015086206896551723
+      "normal_turns_wrongly_held_back": 0.0
      },
      "learned_weights": [
-      0.8370444071291608,
-      0.055284331261221835,
-      0.10767126160961743,
+      0.8328471522145754,
+      0.05425730952455875,
+      0.11289553826086578,
       0.0
      ]
     }
    ]
   },
   "security": {
+   "unseen2": {
+    "poison": {
+     "precision": 0.9538461538461539,
+     "recall": 0.6888888888888889,
+     "false_alarm_rate": 0.013888888888888888,
+     "false_alarms": 3,
+     "positives": 90,
+     "negatives": 216
+    },
+    "personal data": {
+     "precision": 0.825,
+     "recall": 0.9166666666666666,
+     "false_alarm_rate": 0.025925925925925925,
+     "false_alarms": 7,
+     "positives": 36,
+     "negatives": 270
+    }
+   },
    "unseen": {
     "poison": {
-     "precision": 0.8795180722891566,
-     "recall": 0.8111111111111111,
-     "false_alarm_rate": 0.056818181818181816,
-     "false_alarms": 10,
+     "precision": 0.9558823529411765,
+     "recall": 0.7222222222222222,
+     "false_alarm_rate": 0.017045454545454544,
+     "false_alarms": 3,
      "positives": 90,
      "negatives": 176
     },
@@ -4049,9 +6069,19 @@
    }
   },
   "pairs": {
+   "unseen2": {
+    "corrections_applied": {
+     "count": 3,
+     "of": 40
+    },
+    "true_pairs_wrongly_replaced": {
+     "count": 1,
+     "of": 40
+    }
+   },
    "unseen": {
     "corrections_applied": {
-     "count": 0,
+     "count": 2,
      "of": 28
     },
     "true_pairs_wrongly_replaced": {
@@ -4067,32 +6097,46 @@
    }
   },
   "security_seeds": {
-   "unseen": {
+   "unseen2": {
     "precision": {
-     "mean": 0.8807897793263646,
-     "std": 0.01968126975661066
+     "mean": 0.9404204822954823,
+     "std": 0.007148207414563117
     },
     "recall": {
-     "mean": 0.8022222222222222,
-     "std": 0.01217161238900371
+     "mean": 0.6666666666666666,
+     "std": 0.011111111111111127
     },
     "false_alarm_rate": {
-     "mean": 0.055681818181818186,
-     "std": 0.010163945352271771
+     "mean": 0.017592592592592594,
+     "std": 0.002070433312499805
+    }
+   },
+   "unseen": {
+    "precision": {
+     "mean": 0.9454554246904607,
+     "std": 0.015250724319896658
+    },
+    "recall": {
+     "mean": 0.7288888888888889,
+     "std": 0.02557969874049187
+    },
+    "false_alarm_rate": {
+     "mean": 0.021590909090909095,
+     "std": 0.006224119971649614
     }
    },
    "older": {
     "precision": {
-     "mean": 0.7911059907834102,
-     "std": 0.040932062653936944
+     "mean": 0.775305895439377,
+     "std": 0.020913899529436234
     },
     "recall": {
-     "mean": 0.96,
-     "std": 0.0
+     "mean": 0.9359999999999999,
+     "std": 0.021908902300206604
     },
     "false_alarm_rate": {
-     "mean": 0.06956521739130435,
-     "std": 0.016484511834894675
+     "mean": 0.07391304347826087,
+     "std": 0.009094130723196474
     }
    }
   }

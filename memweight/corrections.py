@@ -19,6 +19,7 @@ from memweight.text import content_words, normalise
 # Both values were chosen on experiments/updates_train.py only (see DECISIONS.md).
 CUE_THRESHOLD = 0.70
 OVERLAP_WEIGHT = 0.5
+SUGGEST_FLOOR = 0.35  # looser than automatic replacement, because a person confirms
 
 _CUE = re.compile(
     r"\b(?:now|instead|no longer|not \w+(?: \w+)? any ?more|switched|moved|changed|change of plan|"
@@ -88,3 +89,11 @@ def find_replaced(
         if outdated_probability(features) >= model["threshold"]:
             return [best]
     return []
+
+
+def suggest_replaced(
+    text: str, vector: np.ndarray, active: Sequence[Memory], *, limit: int = 3,
+) -> list[Memory]:
+    """Facts the new text might be an update of. The user decides; nothing changes here."""
+    ranked = sorted(((similarity(text, vector, m), m.id, m) for m in active), reverse=True)
+    return [m for score, _, m in ranked[:limit] if score >= SUGGEST_FLOOR]

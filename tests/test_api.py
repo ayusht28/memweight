@@ -162,7 +162,7 @@ def test_health_and_csp(client):
 
 def test_crud_flow(client):
     added = client.post("/api/memories", json={"text": "I like tea, mail a@example.com"}).json()
-    assert set(added) == {"memory", "pii_kinds", "quarantined", "reasons", "replaced"}
+    assert set(added) == {"memory", "pii_kinds", "quarantined", "reasons", "replaced", "similar"}
     assert set(added["memory"]) == MEMORY_KEYS and added["pii_kinds"] == ["email"]
     listed = client.post("/api/memories/score", json={"query": "tea"}).json()
     assert listed["memories"][0]["features"]["relevance"] > 0 and sum(listed["weights"].values()) == pytest.approx(1)
