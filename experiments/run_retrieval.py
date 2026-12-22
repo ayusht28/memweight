@@ -1,7 +1,9 @@
 """Compare MemWeight with the baselines on held-out dummy scenarios (5 seeds).
 
-``python -m experiments.run_retrieval`` uses MiniLM. ``--embedder hash`` is a quick
-smoke test and writes to results/smoke_hash.* so it cannot be mistaken for results.
+``python -m experiments.run_retrieval`` uses saved MiniLM vectors (see saved.py).
+``--embedder minilm`` loads the model and so also times text embedding.
+``--embedder hash`` is a quick smoke test and writes to results/smoke_hash.* so it
+cannot be mistaken for results.
 """
 from __future__ import annotations
 
@@ -14,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from experiments.generate import SEEDS, generate
+from experiments.saved import SavedEmbedder
 from memweight.config import Config
 from memweight.context import STRATEGIES
 from memweight.embeddings import Embedder, cosine_scores, get_embedder
@@ -184,6 +187,10 @@ def aggregate(seeds: list[dict]) -> dict:
     }
 
 
+def make_embedder(kind: str) -> Embedder:
+    return SavedEmbedder() if kind == "saved" else get_embedder(kind)
+
+
 def cell(value: dict, digits: int = 3) -> str:
     return f"{value['mean']:.{digits}f} +/- {value['std']:.{digits}f}"
 
@@ -211,7 +218,10 @@ def markdown(report: dict) -> str:
                 [[n, *(cell(m[k]) for k in QUALITY[:5]), cell(m["tokens"], 1)]
                  for n, m in phases[phase].items()],
             )
-        lines += [f"## Budget {budget} tokens, build_context latency (ms, before forgetting)", ""]
+        timing = "before forgetting"
+        if meta["vectors"] == "saved":
+            timing += "; saved vectors, so text embedding time is NOT included"
+        lines += [f"## Budget {budget} tokens, build_context latency (ms, {timing})", ""]
         lines += table(["method", "mean", "p95"],
                        [[n, cell(m["latency_mean_ms"], 2), cell(m["latency_p95_ms"], 2)]
                         for n, m in phases["before"].items()])
@@ -224,16 +234,16 @@ def markdown(report: dict) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--embedder", choices=("minilm", "hash"), default="minilm")
+    parser.add_argument("--embedder", choices=("saved", "minilm", "hash"), default="saved")
     args = parser.parse_args()
-    inner = get_embedder(args.embedder)
+    inner = make_embedder(args.embedder)
     inner.embed(["warm up"])
     embedder = CachedEmbedder(inner)
     seeds = [run_seed(seed, embedder) for seed in SEEDS]
     config = Config()
     report = {
         "meta": {
-            "embedder": inner.name, "seeds": list(SEEDS), "budgets": list(BUDGETS),
+            "embedder": inner.name, "vectors": args.embedder, "seeds": list(SEEDS), "budgets": list(BUDGETS),
             "max_items": config.max_items, "min_relevance": config.min_relevance,
             "last_n": config.last_n, "python": platform.python_version(),
             "machine": platform.machine(),
@@ -243,7 +253,7 @@ def main() -> None:
         "per_seed": seeds,
     }
     RESULTS.mkdir(exist_ok=True)
-    stem = "retrieval" if args.embedder == "minilm" else "smoke_hash"
+    stem = "smoke_hash" if args.embedder == "hash" else "retrieval"
     (RESULTS / f"{stem}.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     (RESULTS / f"{stem}.md").write_text(markdown(report), encoding="utf-8")
     print(markdown(report))

@@ -1,0 +1,52 @@
+"""The one-command app: load the demo data if needed, then serve the dashboard.
+
+``python -m memweight``          demo database (data/demo.db)
+``python -m memweight --reset``  delete the demo database and start fresh
+"""
+from __future__ import annotations
+
+import argparse
+import dataclasses
+import time
+from collections.abc import Sequence
+from pathlib import Path
+
+from memweight.api import create_app
+from memweight.config import PROJECT_ROOT, Config, load_config
+from memweight.demo import load_demo
+from memweight.embeddings import get_embedder
+from memweight.service import MemoryService
+from memweight.store import Store
+
+DEMO_DB = PROJECT_ROOT / "data" / "demo.db"
+
+
+def demo_config() -> Config:
+    """The normal settings, but never the user's own database."""
+    return dataclasses.replace(load_config(), db_path=str(DEMO_DB))
+
+
+def build_service(config: Config, *, now: float) -> MemoryService:
+    service = MemoryService(Store(config.db_path), get_embedder(config.embedder), config)
+    load_demo(service, now=now)
+    return service
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    import uvicorn
+
+    parser = argparse.ArgumentParser(prog="memweight", description=__doc__)
+    parser.add_argument("--reset", action="store_true", help="start the demo data afresh")
+    args = parser.parse_args(argv)
+    config = demo_config()
+    if args.reset:
+        Path(config.db_path).unlink(missing_ok=True)
+    print("Loading the text model and demo data (the first start can take a minute)...")
+    service = build_service(config, now=time.time())
+    print(f"MemWeight is at http://127.0.0.1:{config.port}  (press Ctrl+C to stop)")
+    uvicorn.run(create_app(service), host=config.host, port=config.port,
+                access_log=False)
+
+
+if __name__ == "__main__":
+    main()

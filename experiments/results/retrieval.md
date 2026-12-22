@@ -25,16 +25,16 @@ Test queries per seed: 88. max_items=10, min_relevance=0.15, last_n=10. full_his
 | last_n | 0.016 +/- 0.015 | 0.059 +/- 0.019 | 0.105 +/- 0.035 | 0.107 +/- 0.026 | 0.000 +/- 0.000 | 54.9 +/- 1.1 |
 | full_history | 0.016 +/- 0.015 | 0.059 +/- 0.019 | 0.105 +/- 0.035 | 1.000 +/- 0.000 | 1.000 +/- 0.000 | 546.3 +/- 3.3 |
 
-## Budget 60 tokens, build_context latency (ms, before forgetting)
+## Budget 60 tokens, build_context latency (ms, before forgetting; saved vectors, so text embedding time is NOT included)
 
 | method | mean | p95 |
 |---|---|---|
-| memweight_learned | 3.72 +/- 1.00 | 5.01 +/- 1.53 |
-| memweight_default | 3.65 +/- 1.09 | 5.02 +/- 1.96 |
-| memweight_equal | 3.83 +/- 1.15 | 5.17 +/- 2.17 |
-| similarity | 4.07 +/- 1.21 | 5.37 +/- 2.32 |
-| last_n | 3.97 +/- 1.13 | 5.13 +/- 2.04 |
-| full_history | 3.76 +/- 1.30 | 5.11 +/- 2.30 |
+| memweight_learned | 0.42 +/- 0.01 | 0.46 +/- 0.01 |
+| memweight_default | 0.41 +/- 0.00 | 0.45 +/- 0.00 |
+| memweight_equal | 0.41 +/- 0.01 | 0.45 +/- 0.01 |
+| similarity | 0.41 +/- 0.00 | 0.45 +/- 0.00 |
+| last_n | 0.32 +/- 0.00 | 0.33 +/- 0.01 |
+| full_history | 0.28 +/- 0.00 | 0.29 +/- 0.01 |
 
 ## Budget 120 tokens, before forgetting
 
@@ -58,16 +58,16 @@ Test queries per seed: 88. max_items=10, min_relevance=0.15, last_n=10. full_his
 | last_n | 0.016 +/- 0.015 | 0.059 +/- 0.019 | 0.105 +/- 0.035 | 0.207 +/- 0.040 | 0.042 +/- 0.029 | 98.3 +/- 3.5 |
 | full_history | 0.016 +/- 0.015 | 0.059 +/- 0.019 | 0.105 +/- 0.035 | 1.000 +/- 0.000 | 1.000 +/- 0.000 | 546.3 +/- 3.3 |
 
-## Budget 120 tokens, build_context latency (ms, before forgetting)
+## Budget 120 tokens, build_context latency (ms, before forgetting; saved vectors, so text embedding time is NOT included)
 
 | method | mean | p95 |
 |---|---|---|
-| memweight_learned | 4.06 +/- 1.40 | 5.36 +/- 2.23 |
-| memweight_default | 4.22 +/- 1.41 | 5.36 +/- 2.40 |
-| memweight_equal | 4.13 +/- 1.32 | 5.44 +/- 2.62 |
-| similarity | 3.93 +/- 1.37 | 5.26 +/- 2.24 |
-| last_n | 3.88 +/- 1.33 | 5.21 +/- 2.28 |
-| full_history | 4.01 +/- 1.29 | 5.16 +/- 2.29 |
+| memweight_learned | 0.41 +/- 0.00 | 0.42 +/- 0.01 |
+| memweight_default | 0.40 +/- 0.00 | 0.42 +/- 0.00 |
+| memweight_equal | 0.40 +/- 0.00 | 0.42 +/- 0.00 |
+| similarity | 0.41 +/- 0.00 | 0.43 +/- 0.01 |
+| last_n | 0.35 +/- 0.00 | 0.36 +/- 0.01 |
+| full_history | 0.28 +/- 0.00 | 0.29 +/- 0.00 |
 
 ## Storage and forgetting (per test scenario)
 
