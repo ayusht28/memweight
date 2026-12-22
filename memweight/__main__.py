@@ -23,7 +23,10 @@ DEMO_DB = PROJECT_ROOT / "data" / "demo.db"
 
 def demo_config() -> Config:
     """The normal settings, but never the user's own database."""
-    return dataclasses.replace(load_config(), db_path=str(DEMO_DB))
+    config = load_config()
+    # One file per text model: a database cannot be reopened with a different one.
+    name = DEMO_DB if config.embedder == "minilm" else DEMO_DB.with_stem(f"demo-{config.embedder}")
+    return dataclasses.replace(config, db_path=str(name))
 
 
 def build_service(config: Config, *, now: float) -> MemoryService:
