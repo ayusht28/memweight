@@ -1,0 +1,27 @@
+# Decisions
+
+Each entry: what was decided, and why.
+
+## Earlier work (phases 1-7)
+- SQLite plus brute-force search in numpy. Small data, fewer moving parts.
+- Personal data is masked before saving. Raw values never reach the database.
+- Suspicious text is quarantined, not deleted, so a person can check it.
+- Forgetting ignores the question asked. A fact must not be deleted only
+  because it is off topic right now.
+- Security rules are not tuned against the held-out test cases. Tuning on them
+  would make the measured scores meaningless.
+
+## Final round (from 22 Dec, 23:56)
+- No extra agents. The work left is small and agents cost usage.
+- Only `experiments/make_embeddings.py` runs outside the sandbox. It reads a
+  list of texts and writes their vectors, and imports no project code. The
+  list is built inside the sandbox first.
+- Experiments use those saved MiniLM vectors. Speed with live MiniLM cannot be
+  re-measured inside the sandbox, so the earlier real run is kept and labelled.
+- The raw chat log is still not touched by cleanup. The "last N" and "full
+  history" baselines need it. The dashboard Delete button does blank it.
+- Question text moves from the web address (GET) to the request body (POST),
+  so typed personal data does not stay in browser history.
+- `./start.sh` is the one command. It loads dummy data into its own database
+  (`data/demo.db`) when that is empty.
+- pytest temporary files go to `.cache/` so tests stay inside this folder.
