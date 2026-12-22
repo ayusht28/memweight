@@ -1,0 +1,25 @@
+# Ruflo local secrets and runtime data
+.env
+.env.local
+.env.*.local
+.claude-flow/data/
+.claude-flow/logs/
+.claude-flow/sessions/
+
+# MemWeight
+.venv/
+.cache/
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+*.db-*
+# local tool state and settings, not part of the project
+.claude/
+.claude-flow/
+.swarm/
+.mcp.json
+notify.json
+ruvector.db
+agentdb.rvf*
