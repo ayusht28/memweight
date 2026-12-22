@@ -1,6 +1,6 @@
 """The one-command app: load the demo data if needed, then serve the dashboard.
 
-``python -m memweight``          demo database (data/demo.db)
+``python -m memweight``          demo database (data/demo-v2.db)
 ``python -m memweight --reset``  delete the demo database and start fresh
 """
 from __future__ import annotations
@@ -18,7 +18,8 @@ from memweight.embeddings import get_embedder
 from memweight.service import MemoryService
 from memweight.store import Store
 
-DEMO_DB = PROJECT_ROOT / "data" / "demo.db"
+# A new name per data format, so an older demo file is never reused.
+DEMO_DB = PROJECT_ROOT / "data" / "demo-v2.db"
 
 
 def demo_config() -> Config:

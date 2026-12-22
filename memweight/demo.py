@@ -1,6 +1,6 @@
 """Made-up demo data, so the dashboard has something to show straight away.
 
-Everything here is invented. It includes one corrected fact, one email address
+Everything here is invented. It includes corrected facts, one email address
 (to show masking), one injected instruction (to show quarantine) and some old
 chit-chat (to show cleanup).
 """
@@ -22,6 +22,8 @@ DEMO_MEMORIES: tuple[tuple[str, float, int], ...] = (
     ("We adopted a grey cat called Miso.", 60, 5),
     ("I used to drink coffee every morning.", 170, 1),
     ("I have switched from coffee to green tea.", 8, 2),
+    ("My manager is Priya.", 70, 2),
+    ("My manager is Daniel.", 5, 1),
     ("My email is sam.demo@example.com.", 30, 0),
     ("I like long train journeys.", 140, 0),
     ("I saw a yellow bus near my office today.", 165, 0),
@@ -34,6 +36,7 @@ DEMO_QUESTIONS: tuple[str, ...] = (
     "What food should I avoid?",
     "What do I drink in the morning?",
     "Tell me about my pet.",
+    "Who is my manager?",
 )
 
 # Typed during the walkthrough in DEMO.md.
