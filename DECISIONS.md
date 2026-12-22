@@ -29,3 +29,9 @@ Each entry: what was decided, and why.
   another allowed way or marked "not done".
 - Temporary files and caches go in `.cache/` inside the project. Any agent
   started from here gets the same two rules.
+
+## Choices with options (one line each)
+- Check the dashboard: browser (not allowed here) / read the code only / run the real app.js in Node with a minimal fake page against the real API. Picked Node: it tests behaviour, not looks.
+- Charts: matplotlib / hand-written SVG / tables only. Picked matplotlib: well known, little code, readable PNG files.
+- Demo data: pre-built database file / load on first start / manual script. Picked load on first start: nothing binary in Git and dates stay fresh.
+- Speed numbers: time the permitted embedding script / report selection time only / selection time plus the labelled earlier live run. Picked the last: honest and keeps that script to embeddings only.
