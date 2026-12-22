@@ -51,3 +51,6 @@ Each entry: what was decided, and why.
 - Round 1 on the unseen set: corrections 0 of 28, attack recall 0.81, false alarms 0.057 (results/v2/round1). Options: accept it / tune against that set (no longer a fair test) / write more training data only and measure again on a second unseen set. Picked the third.
 - Dashboard: a framework / server-built pages / plain HTML, CSS and JavaScript. Kept plain: no build step, no outside files.
 - Because automatic detection can miss, every memory has a "Correct" button that always replaces it.
+- Round 2 training: 301 + 300 correction pairs, 251 attacks and 458 harmless lines from a second agent (train_extra.py).
+- Corrections that have no change word: more rules / trained pair classifier on top of the rules. On the new training pairs the rules alone found 12%; picked the classifier. It only looks at the closest fact, and unrelated pairs are in training. Threshold allows 0.5% wrong on training pairs, because hiding a true fact is worse than keeping an old one (training chats: 82% of old values replaced, 1.6% of needed facts wrongly replaced).
+- Attack classifier now capped at 2% false alarms in cross-validation (was 3%), and training-chat lines were added as harmless examples.

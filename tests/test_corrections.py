@@ -104,3 +104,11 @@ def test_correct_route(svc):
     assert client.post("/api/memories/999/correct", json={"text": "a b"}).status_code == 404
     items = client.post("/api/compare", json={"query": "drive"}).json()["results"]
     assert all(item["why"] for result in items.values() for item in result["items"])
+
+
+def test_shipped_correction_model():
+    from memweight.pair_model import load_model
+
+    model = load_model()
+    assert model["embedder"] == "all-MiniLM-L6-v2" and len(model["weights"]) == 7 + 2 * 384
+    assert 0 < model["threshold"] < 1

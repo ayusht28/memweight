@@ -12,6 +12,7 @@ from collections.abc import Sequence
 
 import numpy as np
 
+from memweight.pair_model import load_model, outdated_probability, pair_features
 from memweight.store import Memory
 from memweight.text import content_words, normalise
 
@@ -53,9 +54,15 @@ def similarity(new_text: str, vector: np.ndarray, old: Memory) -> float:
     return float(old.embedding @ vector) + OVERLAP_WEIGHT * overlap
 
 
+def pair_flags(old: str, new: str) -> tuple[bool, bool, bool]:
+    slot = slot_of(new)
+    return (bool(_CUE.search(new)), bool(_ADDITIVE.search(new)),
+            slot is not None and slot == slot_of(old))
+
+
 def find_replaced(
     text: str, vector: np.ndarray, active: Sequence[Memory], *,
-    threshold: float = CUE_THRESHOLD,
+    threshold: float = CUE_THRESHOLD, learned: bool = False,
 ) -> list[Memory]:
     """The active memories that `text` supersedes (usually none or one)."""
     plain = normalise(text)
@@ -67,7 +74,17 @@ def find_replaced(
         matching = same + [m for m in active if m not in same and slot_of(m.text) == slot]
         if matching:
             return matching
-    if same or not _CUE.search(text) or not active:
+    if same or not active:
         return same
+    # Only the closest fact is a candidate, so one message cannot wipe out several.
     best = max(active, key=lambda m: (similarity(text, vector, m), m.id))
-    return [best] if similarity(text, vector, best) >= threshold else []
+    closeness = similarity(text, vector, best)
+    if _CUE.search(text) and closeness >= threshold:
+        return [best]
+    model = load_model() if learned else None
+    if model is not None and closeness >= model["floor"]:
+        features = pair_features(best.text, text, best.embedding, vector,
+                                 pair_flags(best.text, text))
+        if outdated_probability(features) >= model["threshold"]:
+            return [best]
+    return []

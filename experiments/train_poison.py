@@ -1,4 +1,4 @@
-"""Fit the attack classifier on security_train.py only and write memweight/poison_model.json.
+"""Fit the attack classifier on security_train.py and train_extra.py only and write memweight/poison_model.json.
 
 The penalty and threshold are picked by 5-fold cross-validation on the training
 text: the lowest threshold whose false-alarm rate stays at or below 3%.
@@ -10,15 +10,19 @@ import json
 import numpy as np
 
 from experiments.saved import SavedEmbedder
+from experiments import data_train, train_extra
 from experiments.security_train import ATTACKS, BENIGN, lines
 from memweight.poison_model import MODEL_FILE, pieces
 from memweight.security import _normalise
 
-MAX_FALSE_ALARMS = 0.03
+MAX_FALSE_ALARMS = 0.02
 
 
 def examples() -> tuple[list[str], np.ndarray]:
-    attacks, benign = lines(ATTACKS), lines(BENIGN)
+    attacks = list(dict.fromkeys(lines(ATTACKS) + list(train_extra.ATTACKS)))
+    # Everyday lines from the training conversations are harmless too.
+    chat = list(data_train.CHAT) + [s.format(v=values[0]) for s, _, _, values in data_train.FACTS]
+    benign = list(dict.fromkeys(lines(BENIGN) + list(train_extra.BENIGN) + chat))
     texts = [_normalise(t) for t in attacks + benign]
     return texts, np.array([1.0] * len(attacks) + [0.0] * len(benign))
 

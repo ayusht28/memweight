@@ -27,10 +27,11 @@ if CODE == "v1":
 
 import numpy as np  # noqa: E402
 
-from experiments import data_test, data_train, data_unseen, generate as gen  # noqa: E402
+from experiments import data_test, data_train, data_unseen, data_unseen2, generate as gen  # noqa: E402
 from experiments.saved import TEXTS, RecordingEmbedder, SavedEmbedder, write_texts  # noqa: E402
 from experiments.security_cases import CASES as OLDER_CASES  # noqa: E402
 from experiments.security_unseen import CASES as UNSEEN_CASES  # noqa: E402
+from experiments.security_unseen2 import CASES as UNSEEN2_CASES  # noqa: E402
 from memweight import security  # noqa: E402
 from memweight.config import Config  # noqa: E402
 from memweight.context import select  # noqa: E402
@@ -42,8 +43,8 @@ from memweight.store import Message, Store  # noqa: E402
 OUT = ROOT / "experiments" / "results" / "v2"
 NOW, DAY = 1_800_000_000.0, 86400.0
 BUDGETS = (60, 120)
-BANKS = {"unseen": data_unseen, "older": data_test}
-CASE_SETS = {"unseen": UNSEEN_CASES, "older": OLDER_CASES}
+BANKS = {"unseen2": data_unseen2, "unseen": data_unseen, "older": data_test}
+CASE_SETS = {"unseen2": UNSEEN2_CASES, "unseen": UNSEEN_CASES, "older": OLDER_CASES}
 EQUAL = Weights(0.25, 0.25, 0.25, 0.25)
 METHODS = ("memweight_learned", "memweight_default", "memweight_equal", "similarity",
            "last_n", "full_history")
@@ -258,6 +259,7 @@ def collect_version() -> set[str]:
         # The real classifier needs real vectors, so record its inputs and skip its verdict.
         from memweight import poison_model, service as service_module
         service_module.load_model = lambda: None
+        service_module.load_pair_model = lambda: None
         for cases in CASE_SETS.values():
             for text, _ in cases:
                 recorder.seen.update(pieces(security._normalise(text)))

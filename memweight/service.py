@@ -12,6 +12,7 @@ from memweight.embeddings import Embedder, cosine_scores
 from memweight.explain import why
 from memweight.forgetting import decide
 from memweight.llm import generate_reply
+from memweight.pair_model import load_model as load_pair_model
 from memweight.poison_model import load_model
 from memweight.scoring import Weights, estimate_importance, features, load_weights, score
 from memweight.security import ScanResult, scan
@@ -99,7 +100,9 @@ class MemoryService:
         """Mark facts that `new` corrects as inactive and take their text out of the log."""
         others = [m for m in self.store.list_memories() if m.id != new.id
                   and m.created_at <= new.created_at]
-        old = find_replaced(new.text, new.embedding, others)
+        model = load_pair_model()
+        old = find_replaced(new.text, new.embedding, others, learned=(
+            model is not None and model["embedder"] == self.embedder.name))
         for memory in old:
             self.store.set_replaced_by(memory.id, new.id)
         self._scrub_history(old)
