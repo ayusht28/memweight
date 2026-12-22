@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MemWeight</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>MemWeight</h1>
+    <p id="health" class="muted">Connecting...</p>
+  </header>
+  <p id="message" role="status" aria-live="polite" hidden></p>
+
+  <section aria-label="Summary">
+    <dl id="stats" class="cards"></dl>
+    <p class="muted">Token counts are approximate.</p>
+  </section>
+
+  <div class="columns">
+    <section>
+      <h2>Add a fact</h2>
+      <form id="add-form">
+        <label for="add-text">Fact to remember</label>
+        <textarea id="add-text" rows="3" maxlength="2000" required></textarea>
+        <label for="add-importance">Importance, 0 to 1 (leave empty to estimate)</label>
+        <input id="add-importance" type="number" min="0" max="1" step="any">
+        <button type="submit">Add fact</button>
+      </form>
+      <p id="add-result" class="result"></p>
+    </section>
+
+    <section>
+      <h2>Chat</h2>
+      <form id="chat-form">
+        <label for="chat-text">Your message</label>
+        <textarea id="chat-text" rows="3" maxlength="2000" required></textarea>
+        <label for="chat-budget">Token limit for memory (leave empty for the default)</label>
+        <input id="chat-budget" type="number" min="0" max="4000" step="1">
+        <button type="submit">Send</button>
+      </form>
+      <div id="chat-result" class="result"></div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Ask a question and compare methods</h2>
+    <p class="muted">Shows what each method would send to the chatbot, and fills in the relevance of every memory below. Nothing is saved.</p>
+    <form id="query-form">
+      <label for="query-text">Question</label>
+      <input id="query-text" type="text" maxlength="2000" required>
+      <label for="query-budget">Token limit (leave empty for the default)</label>
+      <input id="query-budget" type="number" min="0" max="4000" step="1">
+      <div class="buttons">
+        <button type="submit">Compare</button>
+        <button type="button" id="query-clear">Clear</button>
+      </div>
+    </form>
+    <div id="compare" class="compare"></div>
+  </section>
+
+  <section>
+    <h2>Memories</h2>
+    <p id="weights" class="muted"></p>
+    <p id="relevance-note" class="muted"></p>
+    <p id="empty">No memories yet. Add a fact above.</p>
+    <table id="memory-table" hidden>
+      <thead>
+        <tr>
+          <th scope="col">Memory</th>
+          <th scope="col">What goes into the score</th>
+          <th scope="col">Score</th>
+          <th scope="col">Keep strength</th>
+          <th scope="col">Next cleanup</th>
+          <th scope="col">Options</th>
+        </tr>
+      </thead>
+      <tbody id="memory-rows"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Clean up old memories</h2>
+    <p class="muted">Preview first. Nothing changes until you apply.</p>
+    <div class="buttons">
+      <button type="button" id="forget-preview">Preview cleanup</button>
+      <button type="button" id="forget-apply" class="danger" disabled>Apply cleanup</button>
+    </div>
+    <div id="forget-result" class="result"></div>
+  </section>
+</main>
+</body>
+</html>
