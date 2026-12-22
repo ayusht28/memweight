@@ -6,6 +6,8 @@ import json
 import numpy as np
 import pytest
 
+from experiments import make_training_file
+from experiments.generate import generate
 from memweight import learning
 from memweight.learning import TrainingExample, fit_weights, load_examples, save_examples
 from memweight.scoring import Features, Weights, load_weights
@@ -75,3 +77,13 @@ def test_cli_saves_weights(tmp_path, monkeypatch, capsys):
     learning.main([train])
     printed = json.loads(capsys.readouterr().out)
     assert load_weights(Store(db)).importance == pytest.approx(printed["importance"], abs=1e-4)
+
+
+def test_make_training_file_uses_train_scenarios_only(tmp_path):
+    out = tmp_path / "train.jsonl"
+    make_training_file.main(["--embedder", "hash", "--out", str(out)])
+    train = [s for s in generate(0) if s["split"] == "train"]
+    examples = load_examples(str(out))
+    assert len(examples) == sum(len(s["queries"]) * len(s["turns"]) for s in train)
+    assert sum(e.label for e in examples) == sum(len(q["gold"]) for s in train for q in s["queries"])
+    fit_weights(examples)

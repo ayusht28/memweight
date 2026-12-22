@@ -203,3 +203,9 @@ def test_importance_reorders_memweight_but_not_similarity():
 def test_unknown_strategy():
     with pytest.raises(ValueError):
         run(Store(), "magic")
+
+
+def test_shorten_keeps_most_important_sentence():
+    text = "The weather was grey all day. So, remember I am allergic to nuts. We stayed in."
+    assert shorten_text(text) == "remember I am allergic to nuts."
+    assert shorten_text("The sky was grey. The road was wet.") == "The sky was grey."

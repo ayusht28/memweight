@@ -139,6 +139,10 @@ class Store:
         )
         return [_message(row) for row in rows]
 
+    def set_message_text(self, message_id: int, text: str) -> None:
+        self._write("UPDATE messages SET text = ?, tokens = ? WHERE id = ?",
+                    (text, count_tokens(text), message_id))
+
     def blank_message(self, message_id: int) -> None:
         self._write("UPDATE messages SET text = '', tokens = 0 WHERE id = ?", (message_id,))
 

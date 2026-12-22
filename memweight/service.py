@@ -228,15 +228,30 @@ class MemoryService:
             return True
 
     def delete(self, memory_id: int) -> bool:
-        """User-requested deletion: removes the memory and blanks its source message."""
+        """User-requested deletion: removes the memory and its text in the message log."""
         with self._lock:
             memory = self.store.get_memory(memory_id)
             if memory is None:
                 return False
             self.store.delete_memory(memory_id)
             if memory.message_id is not None:
-                self.store.blank_message(memory.message_id)
+                self._scrub_message(memory.message_id, memory.text)
             return True
+
+    def _scrub_message(self, message_id: int, fact: str) -> None:
+        """Remove one deleted fact from a message; blank it if that cannot be done safely."""
+        if any(m.message_id == message_id for m in self.store.list_memories(status=None)):
+            target = " ".join(fact.split()).lower()
+            for message in self.store.list_messages(include_quarantined=True):
+                if message.id != message_id:
+                    continue
+                parts = [p.strip() for p in _SENTENCES.split(message.text) if p.strip()]
+                # Containment, because forgetting may have shortened the memory.
+                rest = [p for p in parts if target not in " ".join(p.split()).lower()]
+                if len(rest) < len(parts):
+                    self.store.set_message_text(message_id, " ".join(rest))
+                    return
+        self.store.blank_message(message_id)
 
     def stats(self) -> dict:
         with self._lock:

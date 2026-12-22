@@ -7,6 +7,18 @@
   subagents. The main session is the Queen.
 - Slip: for a few minutes 4 subagents ran at once (limit is 3), because the
   architect was resumed for a small fix while three builders started.
+- Slip: the backend agent added one method (set_message_text) to store.py,
+  the database agent's file. The edits were one after the other, not at once.
+- The database agent ran a MiniLM check outside the sandbox on its own.
+- Some Phase 1-6 work was fixed after its commit (review findings); those fixes
+  are in the Phase 7 commit.
+- The reviewer's findings and what was fixed are in docs/REVIEW.md.
+
+## Checks beyond unit tests
+- Real server on 127.0.0.1 with MiniLM (outside the sandbox): health and the
+  three dashboard files loaded, an email was masked, an injection text was
+  quarantined, and a chat reply came back from the installed dolphin3:8b model.
+- The dashboard was never opened in a browser.
 
 ## Choices made where things were unclear
 - Python 3.12 for the venv (the default 3.15 is very new for ML packages).
@@ -28,4 +40,4 @@
 - [x] 4. Weight learning
 - [x] 5. Security
 - [x] 6. Dashboard
-- [ ] 7. Experiments and README
+- [x] 7. Experiments and README

@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass
 
 from memweight.config import count_tokens
-from memweight.scoring import frequency, recency
+from memweight.scoring import estimate_importance, frequency, recency
 from memweight.store import Memory
 
 PROTECT_IMPORTANCE = 0.8
@@ -42,7 +42,10 @@ def shorten_text(text: str, max_tokens: int = SHORT_TOKENS) -> str:
     short = " ".join(text.split())
     while (match := _FILLER.match(short)) is not None:
         short = short[match.end():]
-    short = _SENTENCE_END.split(short, maxsplit=1)[0]
+    # Keep the most important sentence (ties: the first).
+    short = max(_SENTENCE_END.split(short), key=estimate_importance)
+    while (match := _FILLER.match(short)) is not None:
+        short = short[match.end():]
     words = short.split(" ")
     while words and count_tokens(" ".join(words)) > max_tokens:
         words.pop()

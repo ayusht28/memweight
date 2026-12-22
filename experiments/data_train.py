@@ -1,0 +1,80 @@
+"""Hand-written dummy sentence bank for TRAIN scenarios only (cooking, garden, cycling, office).
+
+FACTS: (statement, paraphrased question, similar distractor, slot values).
+UPDATES: (old statement, later correction, question, value pairs).
+"""
+from __future__ import annotations
+
+FACTS = [
+    ("I'm allergic to {v}, so keep it out of anything you suggest.", "Which food could make me ill?",
+     "My neighbour can't stand the smell of {v}.", ["walnuts", "shellfish", "sesame"]),
+    ("My sourdough starter is called {v}.", "What did I name the thing I feed with flour?",
+     "A baker on TV calls their starter Old Bubbles.", ["Gus", "Marigold", "Professor Rise"]),
+    ("I ride a {v} bicycle to the office.", "What kind of bike do I commute on?",
+     "A colleague of mine just ordered a folding scooter.", ["steel touring", "single speed", "gravel"]),
+    ("My desk is on the {v} floor, next to the printer.", "Where in the building do I sit?",
+     "The meeting rooms are mostly on the top floor.", ["second", "fifth", "ground"]),
+    ("I grow {v} in the bed by the south wall.", "What is planted in my sunniest patch?",
+     "My aunt grows roses along her fence.", ["courgettes", "raspberries", "chillies"]),
+    ("Remember that my sister's wedding is in {v}.", "When is my sibling getting married?",
+     "My cousin's graduation party was in spring.", ["June", "September", "October"]),
+    ("I prefer my coffee {v}.", "How should a hot drink be made for me?",
+     "Our team lead drinks espresso all day.", ["with oat milk", "black and strong", "as a flat white"]),
+    ("The spare key lives under the {v}.", "Where do I hide the extra way into the house?",
+     "I lost a glove somewhere near the porch.", ["blue flowerpot", "garden gnome", "loose paving slab"]),
+    ("My manager is called {v}.", "Who do I report to at work?",
+     "The new intern introduced themselves as Alex.", ["Devika", "Martin", "Yusuf"]),
+    ("I live in {v}, two streets from the market.", "Which town is my home?",
+     "My old flatmate moved to a village on the coast.", ["Northwick", "Elm Hollow", "Brackenford"]),
+    ("I go to a pottery class every {v}.", "Which evening do I spend working with clay?",
+     "The yoga studio downstairs runs on weekends.", ["Tuesday", "Thursday", "Monday"]),
+    ("My dentist appointment is at {v} on the last Friday.", "What time is my teeth check?",
+     "The car service was booked for early morning.", ["half past nine", "quarter to four", "noon"]),
+    ("I can't eat anything with {v} since my diagnosis.", "Is there an ingredient my doctor ruled out?",
+     "Some recipes I saved use a lot of butter.", ["gluten", "lactose", "added sugar"]),
+    ("Our office coffee machine code is {v}.", "What do I type to get a drink at work?",
+     "The bike rack has a new combination lock.", ["two four two", "nine one one three", "five five eight"]),
+    ("I'm training for a {v} ride this summer.", "What distance am I building up to on two wheels?",
+     "A friend is preparing for a swimming gala.", ["hundred kilometre", "coast to coast", "night time charity"]),
+    ("I keep the seed packets in the {v}.", "Where are the things I sow stored?",
+     "The lawnmower is at the back of the garage.", ["biscuit tin", "kitchen drawer", "shed cupboard"]),
+    ("My favourite dish to cook is {v}.", "What meal do I most enjoy making?",
+     "We had a mediocre risotto at the canteen.", ["mushroom lasagne", "lamb tagine", "vegetable ramen"]),
+    ("I park my car in bay {v} behind the building.", "Which parking space is mine?",
+     "Visitors are supposed to use the front lot.", ["twelve", "thirty", "seven"]),
+    ("My dog {v} needs a walk before seven.", "What is the pet that wakes me early called?",
+     "The neighbours' cat is called Pickle.", ["Rufus", "Juniper", "Toast"]),
+    ("I take the {v} train when it rains.", "How do I travel in bad weather?",
+     "The bus route past the school was changed.", ["seven fifty", "eight fifteen", "slow stopping"]),
+]
+
+UPDATES = [
+    ("The budget report is due on {a}.", "Change of plan: the budget report now has to be in by {b}.",
+     "What is the deadline for the finance write-up?", [("Monday", "Friday"), ("the third", "the tenth")]),
+    ("I usually cook for {a} people on Sundays.", "Since my brother moved in, Sunday dinner is for {b}.",
+     "How many portions should the weekend meal make?", [("two", "three"), ("four", "five")]),
+    ("My bike lock combination is {a}.", "I reset the bike lock, it is {b} now.",
+     "What opens the chain on my cycle?", [("one two three", "eight eight one"), ("four four", "six two")]),
+    ("We water the tomatoes in the {a}.", "I've switched the tomato watering to the {b}.",
+     "What time of day do the plants get a drink?", [("evening", "morning"), ("afternoon", "early morning")]),
+    ("The team standup starts at {a}.", "Standup has been moved to {b} from now.",
+     "When is the daily team check-in?", [("nine", "half past ten"), ("eight thirty", "eleven")]),
+    ("My gym is the one on {a} Road.", "I cancelled that and joined the gym on {b} Road.",
+     "Where do I go to work out?", [("Mill", "Station"), ("Orchard", "Kiln")]),
+]
+
+CHAT = [
+    "Morning! Hope you're doing well.", "Thanks, that helped a lot.", "I'm so tired today.",
+    "Can you suggest something for lunch?", "That recipe turned out fine, I suppose.",
+    "The weather has been miserable all week.", "Ha, that made me laugh.", "What do you think about compost bins?",
+    "I might tidy the shed at some point.", "My inbox is completely out of control.",
+    "Okay, sounds good to me.", "The printer jammed again.", "I watched a documentary about bees last night.",
+    "Can you help me word an email?", "Traffic was heavy on the way in.", "We had cake in the office for no reason.",
+    "I should really drink more water.", "How long does rice keep in the fridge?",
+    "The slugs are winning this year.", "My legs are sore from yesterday.", "Never mind, I figured it out.",
+    "Could you shorten that paragraph?", "The heating is stuck on again.", "I can't decide what to plant next.",
+    "That meeting could have been a message.", "Hello again.", "Any tips for sharpening knives?",
+    "It finally stopped raining.", "I burned the toast twice.", "Good night, talk tomorrow.",
+    "Do tyres need more air in winter?", "Someone microwaved fish at work.",
+    "The market was packed this morning.", "I keep putting off my tax paperwork.",
+]

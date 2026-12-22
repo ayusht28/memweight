@@ -209,7 +209,8 @@ def main() -> None:
     import uvicorn
 
     config = load_config()
-    uvicorn.run(create_app(), host=config.host, port=config.port)
+    uvicorn.run(create_app(), host=config.host, port=config.port,
+                access_log=False)  # query strings may hold personal data
 
 
 if __name__ == "__main__":
