@@ -1,7 +1,7 @@
 """List every text needed for tuning, so make_embeddings.py can embed it.
 
 ``python -m experiments.collect_training``. Covers training data, the older test
-sets and the demo. The unseen test sets are added by collect_texts.py.
+sets and the demo. run_compare --collect adds everything else.
 """
 from __future__ import annotations
 

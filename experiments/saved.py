@@ -1,6 +1,6 @@
 """Saved MiniLM vectors, so experiments can run without loading PyTorch.
 
-1. A run with ``--collect`` records every text the experiment will embed.
+1. ``python -m experiments.run_compare --collect`` records every text the experiment will embed.
 2. ``experiments/make_embeddings.py`` turns that list into MiniLM vectors.
 3. ``SavedEmbedder`` looks the vectors up during the real run.
 """
@@ -18,7 +18,7 @@ FOLDER = Path(__file__).resolve().parent / "embeddings"
 TEXTS = FOLDER / "texts.json"
 VECTORS = FOLDER / "vectors.npz"
 HOW_TO = (
-    "run: python -m experiments.collect_texts && "
+    "run: python -m experiments.run_compare --collect && "
     "python experiments/make_embeddings.py"
 )
 

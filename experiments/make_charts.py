@@ -1,12 +1,14 @@
-"""Draw docs/charts/*.png from the result files. No numbers are typed in by hand.
+"""Draw docs/charts/*.png and the dashboard's results.json from results/v2/compare.json.
 
-``python -m experiments.make_charts``
+``python -m experiments.make_charts``. No numbers are typed in by hand.
 """
 from __future__ import annotations
 
 import json
 import os
 from pathlib import Path
+
+import numpy as np
 
 from memweight.config import PROJECT_ROOT
 
@@ -18,10 +20,10 @@ import matplotlib  # noqa: E402  (the cache folder must be set first)
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-RESULTS = Path(__file__).resolve().parent / "results"
+RESULTS = Path(__file__).resolve().parent / "results" / "v2"
 CHARTS = PROJECT_ROOT / "docs" / "charts"
-BLUE, ORANGE = "#257de0", "#f47230"  # validated pair for a white background
-INK, MUTED = "#191919", "#666666"
+WEB = PROJECT_ROOT / "memweight" / "web" / "results.json"
+BLUE, GREY = "#2b59c3", "#9aa5b8"
 NAMES = {
     "memweight_learned": "MemWeight (learned weights)",
     "memweight_default": "MemWeight (default weights)",
@@ -31,91 +33,75 @@ NAMES = {
     "full_history": "Full history (no limit)",
 }
 
-plt.rcParams.update({
-    "font.size": 10, "text.color": INK, "axes.labelcolor": MUTED, "xtick.color": MUTED,
-    "ytick.color": INK, "axes.edgecolor": "#cccccc", "axes.spines.top": False,
-    "axes.spines.right": False, "figure.facecolor": "white", "savefig.dpi": 150,
-})
+
+def mean(seeds: list[dict], *path: str) -> float:
+    values = []
+    for seed in seeds:
+        for key in path:
+            seed = seed[key]
+        values.append(seed)
+    return float(np.mean(values))
 
 
-def bars(ax, labels: list[str], series: list[tuple], limit: float, fmt: str) -> None:
-    """Horizontal bars. series = (legend label, values, errors or None, colour)."""
-    height = 0.7 / len(series)
-    for number, (label, values, errors, colour) in enumerate(series):
-        where = [i + (number - (len(series) - 1) / 2) * height for i in range(len(labels))]
-        ax.barh(where, values, height * 0.9, xerr=errors, color=colour, label=label,
-                error_kw={"ecolor": MUTED, "capsize": 2, "lw": 1})
-        for y, value, error in zip(where, values, errors or [0] * len(values)):
-            ax.text(value + error + limit * 0.01, y, fmt.format(value), va="center",
-                    fontsize=8.5, color=INK)
-    ax.set_yticks(range(len(labels)), labels)
+def bars(name: str, title: str, labels: list[str], series: dict[str, list[float]]) -> None:
+    fig, ax = plt.subplots(figsize=(8, 0.6 * len(labels) + 1.4), dpi=150)
+    height = 0.8 / len(series)
+    for index, (legend, values) in enumerate(series.items()):
+        y = np.arange(len(labels)) + index * height - 0.4 + height / 2
+        drawn = ax.barh(y, values, height, label=legend, color=(GREY, BLUE)[index])
+        ax.bar_label(drawn, labels=[f"{v:.0%}" for v in values], padding=3, fontsize=8)
+    ax.set_yticks(np.arange(len(labels)), labels)
     ax.invert_yaxis()
-    ax.set_xlim(0, limit * 1.14)
-    ax.tick_params(length=0)
-    ax.xaxis.grid(True, color="#eeeeee")
-    ax.set_axisbelow(True)
-
-
-def column(phase: dict, metric: str) -> tuple[list[float], list[float]]:
-    return ([phase[n][metric]["mean"] for n in NAMES],
-            [phase[n][metric]["std"] for n in NAMES])
-
-
-def save(figure, name: str) -> None:
-    CHARTS.mkdir(parents=True, exist_ok=True)
-    figure.savefig(CHARTS / name, bbox_inches="tight")
-    plt.close(figure)
-
-
-def retrieval_charts(report: dict, budget: str = "60") -> None:
-    phases = report["summary"]["budgets"][budget]
-    labels = list(NAMES.values())
-
-    figure, axes = plt.subplots(2, 1, figsize=(8, 6.4), layout="constrained")
-    for ax, metric, title in (
-        (axes[0], "recall@1", "Needed fact ranked first (recall@1)"),
-        (axes[1], "context_recall", f"Needed facts actually sent, {budget}-token budget"),
-    ):
-        values, errors = column(phases["before"], metric)
-        bars(ax, labels, [("", values, errors, BLUE)], 1.0, "{:.2f}")
-        ax.set_title(title, loc="left", fontsize=11)
-    figure.supxlabel("share of needed facts (mean of 5 seeds, lines show std)",
-                     fontsize=9, color=MUTED)
-    save(figure, "recall.png")
-
-    figure, ax = plt.subplots(figsize=(8, 3.2), layout="constrained")
-    values, errors = column(phases["before"], "tokens")
-    bars(ax, labels, [("", values, errors, BLUE)], max(values), "{:.0f}")
-    ax.set_title(f"Tokens sent per question ({budget}-token budget)", loc="left", fontsize=11)
-    save(figure, "tokens.png")
-
-    figure, ax = plt.subplots(figsize=(8, 4.4), layout="constrained")
-    bars(ax, labels, [
-        ("Before cleanup", *column(phases["before"], "context_recall"), BLUE),
-        ("After cleanup", *column(phases["after"], "context_recall"), ORANGE),
-    ], 1.0, "{:.2f}")
-    ax.set_title(f"Needed facts sent, before and after cleanup ({budget} tokens)",
-                 loc="left", fontsize=11)
-    figure.legend(loc="outside lower center", ncols=2, frameon=False)
-    save(figure, "cleanup.png")
-
-
-def security_chart(report: dict) -> None:
-    checks = report["checks"]
-    figure, ax = plt.subplots(figsize=(8, 4.8), layout="constrained")
-    bars(ax, list(checks), [
-        ("Precision (flags that were right)", [c["precision"] for c in checks.values()], None, BLUE),
-        ("Recall (real cases caught)", [c["recall"] for c in checks.values()], None, ORANGE),
-    ], 1.0, "{:.2f}")
-    ax.set_title("Security checks on the hand-written test set", loc="left", fontsize=11)
-    figure.legend(loc="outside lower center", ncols=2, frameon=False)
-    save(figure, "security.png")
+    ax.set_xlim(0, 1.12)
+    ax.set_xticks([])
+    ax.set_title(title, loc="left", fontsize=11)
+    ax.spines[["top", "right", "bottom"]].set_visible(False)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.4, 0.01), ncols=2, frameon=False, fontsize=8)
+    fig.tight_layout()
+    fig.savefig(CHARTS / name)
+    plt.close(fig)
 
 
 def main() -> None:
-    retrieval_charts(json.loads((RESULTS / "retrieval.json").read_text(encoding="utf-8")))
-    security_chart(json.loads((RESULTS / "security.json").read_text(encoding="utf-8")))
-    print(f"wrote charts to {CHARTS}")
+    data = json.loads((RESULTS / "compare.json").read_text(encoding="utf-8"))
+    old, new = data["v1"], data["v2"]
+    methods = list(NAMES)
+    after = [mean(new["retrieval"]["unseen2"], "tables", "60", "after", m, "context_recall")
+             for m in methods]
+    before = [mean(new["retrieval"]["unseen2"], "tables", "60", "before", m, "context_recall")
+              for m in methods]
+    CHARTS.mkdir(parents=True, exist_ok=True)
+    bars("methods.png", "Needed facts that were sent (unseen test, 60 tokens)",
+         [NAMES[m] for m in methods], {"before cleanup": before, "after cleanup": after})
+
+    health = lambda v, k: mean(v["retrieval"]["unseen2"], "health", k)  # noqa: E731
+    poison = lambda v, k: v["security"]["unseen2"]["poison"][k]  # noqa: E731
+    applied = lambda v: (v["pairs"]["unseen2"]["corrections_applied"]["count"]  # noqa: E731
+                         / v["pairs"]["unseen2"]["corrections_applied"]["of"])
+    rows = [
+        ("Attacks caught", poison(old, "recall"), poison(new, "recall")),
+        ("False alarms (lower is better)", poison(old, "false_alarm_rate"),
+         poison(new, "false_alarm_rate")),
+        ("Needed facts lost by cleanup (lower)", health(old, "needed_facts_deleted_by_cleanup"),
+         health(new, "needed_facts_deleted_by_cleanup")),
+        ("Corrections applied by itself", applied(old), applied(new)),
+    ]
+    bars("versions.png", "Version 1 against version 2 (unseen test)", [r[0] for r in rows],
+         {"version 1": [r[1] for r in rows], "version 2": [r[2] for r in rows]})
+
+    WEB.write_text(json.dumps({
+        "note": "Measured on made-up test data that was not used to build the system. "
+                "These are saved results, not your memories.",
+        "charts": [
+            {"title": "Needed facts sent", "note": "After cleanup, 60 token limit. Higher is better. "
+             "Full history sends everything, with about ten times more text.",
+             "rows": [{"label": NAMES[m], "value": round(v, 3)} for m, v in zip(methods, after)]},
+            {"title": "Version 1 and version 2", "note": "Safety and upkeep on the same test.",
+             "rows": [{"label": f"{label}: version {n}", "value": round(value, 3)}
+                      for label, a, b in rows for n, value in (("1", a), ("2", b))]},
+        ],
+    }, indent=1), encoding="utf-8")
+    print("wrote", CHARTS, "and", WEB)
 
 
 if __name__ == "__main__":

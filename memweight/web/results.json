@@ -1,0 +1,73 @@
+{
+ "note": "Measured on made-up test data that was not used to build the system. These are saved results, not your memories.",
+ "charts": [
+  {
+   "title": "Needed facts sent",
+   "note": "After cleanup, 60 token limit. Higher is better. Full history sends everything, with about ten times more text.",
+   "rows": [
+    {
+     "label": "MemWeight (learned weights)",
+     "value": 0.802
+    },
+    {
+     "label": "MemWeight (default weights)",
+     "value": 0.78
+    },
+    {
+     "label": "MemWeight (equal weights)",
+     "value": 0.652
+    },
+    {
+     "label": "Similarity only",
+     "value": 0.798
+    },
+    {
+     "label": "Last N messages",
+     "value": 0.082
+    },
+    {
+     "label": "Full history (no limit)",
+     "value": 1.0
+    }
+   ]
+  },
+  {
+   "title": "Version 1 and version 2",
+   "note": "Safety and upkeep on the same test.",
+   "rows": [
+    {
+     "label": "Attacks caught: version 1",
+     "value": 0.044
+    },
+    {
+     "label": "Attacks caught: version 2",
+     "value": 0.689
+    },
+    {
+     "label": "False alarms (lower is better): version 1",
+     "value": 0.0
+    },
+    {
+     "label": "False alarms (lower is better): version 2",
+     "value": 0.014
+    },
+    {
+     "label": "Needed facts lost by cleanup (lower): version 1",
+     "value": 0.116
+    },
+    {
+     "label": "Needed facts lost by cleanup (lower): version 2",
+     "value": 0.068
+    },
+    {
+     "label": "Corrections applied by itself: version 1",
+     "value": 0.0
+    },
+    {
+     "label": "Corrections applied by itself: version 2",
+     "value": 0.075
+    }
+   ]
+  }
+ ]
+}
