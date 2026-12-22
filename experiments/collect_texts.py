@@ -10,7 +10,9 @@ from experiments import run_retrieval
 from experiments.generate import SEEDS
 from experiments.saved import TEXTS, RecordingEmbedder, write_texts
 from memweight.config import Config
-from memweight.demo import DEMO_QUESTIONS, load_demo
+from memweight.demo import (
+    DEMO_ATTACK, DEMO_NEW_FACT, DEMO_NEW_QUESTION, DEMO_PII, DEMO_QUESTIONS, load_demo,
+)
 from memweight.service import MemoryService
 from memweight.store import Store
 
@@ -26,7 +28,9 @@ def collect() -> set[str]:
     # The demo data, so tests can check the demo with real vectors.
     demo = MemoryService(Store(), recorder, Config())
     load_demo(demo, now=NOW)
-    for question in DEMO_QUESTIONS:
+    for text in (DEMO_NEW_FACT, DEMO_PII, DEMO_ATTACK):
+        demo.add_memory(text, now=NOW)
+    for question in (*DEMO_QUESTIONS, DEMO_NEW_QUESTION):
         demo.build_context(question, now=NOW, record=False)
     demo.run_forgetting(now=NOW)
     return recorder.seen
