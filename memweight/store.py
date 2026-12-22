@@ -23,7 +23,8 @@ CREATE TABLE IF NOT EXISTS memories(
   created_at REAL NOT NULL, last_accessed_at REAL,
   status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','quarantined')),
   shortened INTEGER NOT NULL DEFAULT 0, pii_kinds TEXT NOT NULL DEFAULT '[]',
-  poison_score REAL NOT NULL DEFAULT 0, reasons TEXT NOT NULL DEFAULT '[]');
+  poison_score REAL NOT NULL DEFAULT 0, reasons TEXT NOT NULL DEFAULT '[]',
+  replaced_by INTEGER);
 CREATE TABLE IF NOT EXISTS queries(
   id INTEGER PRIMARY KEY AUTOINCREMENT, created_at REAL NOT NULL, strategy TEXT NOT NULL,
   context_tokens INTEGER NOT NULL, full_tokens INTEGER NOT NULL);
@@ -57,6 +58,7 @@ class Memory:
     pii_kinds: list[str]
     poison_score: float
     reasons: list[str]
+    replaced_by: int | None = None
 
 
 def _blob(embedding: np.ndarray) -> bytes:
@@ -85,11 +87,13 @@ def _memory(row: sqlite3.Row) -> Memory:
         access_count=row["access_count"],
         created_at=row["created_at"],
         last_accessed_at=row["last_accessed_at"],
-        status=row["status"],
+        # A replaced fact is inactive history, whatever its stored status says.
+        status="superseded" if row["replaced_by"] is not None else row["status"],
         shortened=bool(row["shortened"]),
         pii_kinds=json.loads(row["pii_kinds"]),
         poison_score=row["poison_score"],
         reasons=json.loads(row["reasons"]),
+        replaced_by=row["replaced_by"],
     )
 
 
@@ -106,6 +110,9 @@ class Store:
             # Overwrite deleted content so removed memories do not linger on disk.
             self._conn.execute("PRAGMA secure_delete = ON")
             self._conn.executescript(_SCHEMA)
+            columns = {row["name"] for row in self._conn.execute("PRAGMA table_info(memories)")}
+            if "replaced_by" not in columns:  # database made by version 1
+                self._conn.execute("ALTER TABLE memories ADD COLUMN replaced_by INTEGER")
             self._conn.commit()
 
     def close(self) -> None:
@@ -194,13 +201,22 @@ class Store:
         return _memory(rows[0]) if rows else None
 
     def list_memories(self, status: str | None = "active") -> list[Memory]:
+        """None returns everything, "superseded" the replaced history."""
         if status is None:
             rows = self._read("SELECT * FROM memories ORDER BY id")
+        elif status == "superseded":
+            rows = self._read(
+                "SELECT * FROM memories WHERE replaced_by IS NOT NULL ORDER BY id"
+            )
         else:
             rows = self._read(
-                "SELECT * FROM memories WHERE status = ? ORDER BY id", (status,)
+                "SELECT * FROM memories WHERE status = ? AND replaced_by IS NULL ORDER BY id",
+                (status,),
             )
         return [_memory(row) for row in rows]
+
+    def set_replaced_by(self, memory_id: int, newer_id: int | None) -> None:
+        self._write("UPDATE memories SET replaced_by = ? WHERE id = ?", (newer_id, memory_id))
 
     def update_text(self, memory_id: int, text: str, embedding: np.ndarray) -> None:
         self._write(

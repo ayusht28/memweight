@@ -22,7 +22,8 @@ check, hostile-input bugs. 3. Fair tests (old numbers first, new unseen test set
   experiments/results/v1/. 152 tests passed. Old code copied to .cache/v1/.
 - Running: agent "testwriter" writes experiments/data_unseen.py and
   security_unseen.py. Don't read them before the new code is frozen.
-- Next: complete forgetting.
+- Done: complete forgetting (tests/test_forget.py).
+- Next: corrections replace old facts.
 
 ---
 # Version 1 record

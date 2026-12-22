@@ -13,8 +13,8 @@ from memweight.llm import generate_reply
 from memweight.scoring import Weights, estimate_importance, features, load_weights, score
 from memweight.security import ScanResult, scan
 from memweight.store import Memory, Store
+from memweight.text import SENTENCES, content_words, normalise, sentences
 
-_SENTENCES = re.compile(r"(?<=[.!?])\s+|\n+")
 _SELF = re.compile(r"\b(i|i'm|my|me|we|our|remember)\b", re.IGNORECASE)
 
 
@@ -50,7 +50,7 @@ class ForgetReport:
 
 def extract_facts(message: str) -> list[str]:
     facts: list[str] = []
-    for part in _SENTENCES.split(message):
+    for part in SENTENCES.split(message):
         sentence = part.strip()
         if len(sentence.split()) >= 3 and not sentence.endswith("?") and _SELF.search(sentence):
             facts.append(sentence)
@@ -165,21 +165,20 @@ class MemoryService:
         # The model call can be slow, so it runs outside the lock.
         reply = generate_reply(context.selection.context, masked, self.config)
         if reply is not None:
-            checked = scan(reply)
-            reply = checked.masked_text
-            with self._lock:
-                self.store.add_message("assistant", reply, now=now, quarantined=checked.poisoned)
+            # Shown to the user but never stored: a stored reply could repeat a fact
+            # that the user later asks us to forget.
+            reply = scan(reply).masked_text
         return ChatResult(reply, context, saved)
 
     def run_forgetting(self, *, now: float, dry_run: bool = False) -> ForgetReport:
         report = ForgetReport([], [], [], dry_run)
         with self._lock:
+            doomed: list[Memory] = []
             for memory in self.store.list_memories(status=None):
                 decision = decide(memory, now)
                 if decision.action == "delete":
                     report.deleted.append(memory.id)
-                    if not dry_run:
-                        self.store.delete_memory(memory.id)
+                    doomed.append(memory)
                 elif decision.action == "shorten" and decision.new_text is not None:
                     report.shortened.append(memory.id)
                     if not dry_run:
@@ -187,6 +186,12 @@ class MemoryService:
                         self.store.update_text(memory.id, decision.new_text, vector)
                 else:
                     report.kept.append(memory.id)
+            if doomed and not dry_run:
+                removed = set(self._forget(doomed))
+                extra = removed - set(report.deleted)
+                report.deleted.extend(sorted(extra))
+                report.kept[:] = [i for i in report.kept if i not in removed]
+                report.shortened[:] = [i for i in report.shortened if i not in removed]
         return report
 
     def view(self, memory: Memory, *, now: float, relevance: float = 0.0) -> dict:
@@ -228,30 +233,81 @@ class MemoryService:
             return True
 
     def delete(self, memory_id: int) -> bool:
-        """User-requested deletion: removes the memory and its text in the message log."""
+        """User-requested forgetting: the fact, its older versions, copies and history text."""
         with self._lock:
             memory = self.store.get_memory(memory_id)
             if memory is None:
                 return False
-            self.store.delete_memory(memory_id)
-            if memory.message_id is not None:
-                self._scrub_message(memory.message_id, memory.text)
+            self._forget([memory])
             return True
 
-    def _scrub_message(self, message_id: int, fact: str) -> None:
-        """Remove one deleted fact from a message; blank it if that cannot be done safely."""
-        if any(m.message_id == message_id for m in self.store.list_memories(status=None)):
-            target = " ".join(fact.split()).lower()
-            for message in self.store.list_messages(include_quarantined=True):
-                if message.id != message_id:
-                    continue
-                parts = [p.strip() for p in _SENTENCES.split(message.text) if p.strip()]
-                # Containment, because forgetting may have shortened the memory.
-                rest = [p for p in parts if target not in " ".join(p.split()).lower()]
-                if len(rest) < len(parts):
-                    self.store.set_message_text(message_id, " ".join(rest))
-                    return
-        self.store.blank_message(message_id)
+    def _forget(self, targets: list[Memory]) -> list[int]:
+        """Erase memories everywhere. Returns every id removed (versions and copies too)."""
+        everything = {m.id: m for m in self.store.list_memories(status=None)}
+        doomed = {m.id: m for m in targets}
+        copies = {normalise(m.text) for m in targets}
+        while True:
+            more = [
+                m for m in everything.values() if m.id not in doomed
+                and (m.replaced_by in doomed or normalise(m.text) in copies)
+            ]
+            if not more:
+                break
+            doomed.update((m.id, m) for m in more)
+        for memory_id in doomed:
+            self.store.delete_memory(memory_id)
+        self._scrub_history(list(doomed.values()))
+        return list(doomed)
+
+    def _scrub_history(self, gone: list[Memory]) -> None:
+        """Remove every trace of these facts from the chat log.
+
+        A sentence goes if it repeats a fact, or uses a word that only the gone facts
+        used. Losing a little extra history is safer than keeping a forgotten fact.
+        """
+        if not gone:
+            return
+        gone_ids = {m.id for m in gone}
+        live = [
+            m for m in self.store.list_memories(status=None)
+            if m.status != "superseded" and m.id not in gone_ids
+        ]
+        live_words = {word for m in live for word in content_words(m.text)}
+        live_texts = [normalise(m.text) for m in live]
+        facts = [(normalise(m.text), content_words(m.text)) for m in gone]
+        only_gone = {word for _, words in facts for word in words} - live_words
+
+        def leaks(sentence: str) -> bool:
+            plain = normalise(sentence)
+            words = content_words(sentence)
+            if words & only_gone:
+                return True
+            if any(plain and (plain in text or text in plain) for text in live_texts):
+                return False  # still backs a memory the user keeps
+            return any(
+                fact in plain or (len(wanted) >= 2 and wanted <= words)
+                for fact, wanted in facts
+            )
+
+        sources = {m.message_id for m in gone}
+        for message in self.store.list_messages(include_quarantined=True):
+            if not message.text:
+                continue
+            # Replies written by the model may rephrase anything, so none are kept.
+            if message.role != "user":
+                self.store.blank_message(message.id)
+                continue
+            parts = sentences(message.text)
+            kept = [part for part in parts if not leaks(part)]
+            if len(kept) == len(parts) and message.id in sources:
+                # The fact cannot be located (for example it was edited): keep only
+                # the sentences that still back a memory.
+                kept = [
+                    part for part in parts
+                    if any(normalise(part) in text or text in normalise(part) for text in live_texts)
+                ]
+            if len(kept) < len(parts):
+                self.store.set_message_text(message.id, " ".join(kept))
 
     def stats(self) -> dict:
         with self._lock:

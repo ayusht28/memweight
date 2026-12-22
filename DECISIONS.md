@@ -36,3 +36,8 @@ Each entry: what was decided, and why.
 - Demo data: pre-built database file / load on first start / manual script. Picked load on first start: nothing binary in Git and dates stay fresh.
 - Speed numbers: time the permitted embedding script / report selection time only / selection time plus the labelled earlier live run. Picked the last: honest and keeps that script to embeddings only.
 - App default weights: keep .55/.15/.20/.10 / switch to learned values / learn at start-up. Picked keep: the experiments report these as "default"; DEMO.md shows how to load learned weights.
+
+## Version 2 (23 Dec)
+- Complete forgetting: stop keeping a chat log / re-check the log at send time / scrub the log when a fact is forgotten. Picked scrubbing: the baselines keep working and the text is really gone from disk.
+- A forgotten fact's sentence, any sentence using a word only that fact used, its older versions and exact copies are all removed. Some harmless history may go too.
+- Model replies are no longer stored: they can rephrase a fact, so they cannot be scrubbed reliably.

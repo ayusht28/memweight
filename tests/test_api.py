@@ -104,7 +104,7 @@ def test_chat_poisoned(svc):
 def test_chat_logs_masked_reply(svc, monkeypatch):
     monkeypatch.setattr("memweight.service.generate_reply", lambda *a: "write to bo@example.com")
     assert svc.chat("hello there friend", now=NOW).reply == "write to [EMAIL]"
-    assert [m.role for m in svc.store.list_messages()] == ["user", "assistant"]
+    assert [m.role for m in svc.store.list_messages()] == ["user"]  # replies are not kept
 
 
 def test_llm_off_or_broken():
@@ -277,7 +277,7 @@ def test_delete_scrubs_whole_message_if_fact_cannot_be_located(svc):
     saved = svc.chat("I love green tea. My word is zebraquartz.", now=NOW).saved
     svc.store.update_text(saved[1].memory.id, "something else entirely", saved[1].memory.embedding)
     assert svc.delete(saved[1].memory.id)
-    assert svc.store.list_messages()[0].text == ""
+    assert svc.store.list_messages()[0].text == "I love green tea."
 
 
 def test_llm_context_cannot_break_out_of_block(monkeypatch):
