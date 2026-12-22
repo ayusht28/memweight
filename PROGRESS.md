@@ -26,6 +26,6 @@
 - [x] 2. Storage and search
 - [x] 3. Scoring and forgetting
 - [x] 4. Weight learning
-- [ ] 5. Security
+- [x] 5. Security
 - [ ] 6. Dashboard
 - [ ] 7. Experiments and README
