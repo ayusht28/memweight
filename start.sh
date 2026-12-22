@@ -11,10 +11,17 @@ export HF_HOME="$PWD/.cache/huggingface"
 export XDG_CACHE_HOME="$PWD/.cache"
 export HF_HUB_DISABLE_TELEMETRY=1
 
-if [ ! -x .venv/bin/python ]; then
+# The marker is written only after a complete install, so a broken one is retried.
+if [ ! -f .venv/.installed ]; then
     echo "First run: creating .venv and installing packages..."
     python3.12 -m venv .venv
     .venv/bin/python -m pip install -r requirements.txt
+    touch .venv/.installed
+fi
+
+# Once the model is downloaded, do not contact the model server again.
+if [ -d "$HF_HOME/hub/models--sentence-transformers--all-MiniLM-L6-v2" ]; then
+    export HF_HUB_OFFLINE=1
 fi
 
 exec .venv/bin/python -m memweight "$@"
