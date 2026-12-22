@@ -35,3 +35,4 @@ Each entry: what was decided, and why.
 - Charts: matplotlib / hand-written SVG / tables only. Picked matplotlib: well known, little code, readable PNG files.
 - Demo data: pre-built database file / load on first start / manual script. Picked load on first start: nothing binary in Git and dates stay fresh.
 - Speed numbers: time the permitted embedding script / report selection time only / selection time plus the labelled earlier live run. Picked the last: honest and keeps that script to embeddings only.
+- App default weights: keep .55/.15/.20/.10 / switch to learned values / learn at start-up. Picked keep: the experiments report these as "default"; DEMO.md shows how to load learned weights.
