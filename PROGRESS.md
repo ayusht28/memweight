@@ -18,7 +18,11 @@ check, hostile-input bugs. 3. Fair tests (old numbers first, new unseen test set
 - Done: rules saved.
 - Half done: nothing.
 - Failed: nothing.
-- Next: record old numbers, start the unseen test-set writer.
+- Done: old numbers reproduced (only latency differed) and saved in
+  experiments/results/v1/. 152 tests passed. Old code copied to .cache/v1/.
+- Running: agent "testwriter" writes experiments/data_unseen.py and
+  security_unseen.py. Don't read them before the new code is frozen.
+- Next: complete forgetting.
 
 ---
 # Version 1 record
