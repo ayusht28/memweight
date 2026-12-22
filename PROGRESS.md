@@ -24,7 +24,7 @@
 ## Phases
 - [x] 1. Plan and design (PLAN.md, docs/ARCHITECTURE.md)
 - [x] 2. Storage and search
-- [ ] 3. Scoring and forgetting
+- [x] 3. Scoring and forgetting
 - [ ] 4. Weight learning
 - [ ] 5. Security
 - [ ] 6. Dashboard
