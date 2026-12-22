@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import time
+import unicodedata
 from collections.abc import Awaitable, Callable
 from dataclasses import asdict
 from pathlib import Path
@@ -11,7 +12,7 @@ from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi import Path as PathParam
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StrictBool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from memweight.config import load_config
@@ -24,27 +25,35 @@ WEB_DIR = Path(__file__).resolve().parent / "web"
 ALLOWED_HOSTS = ["127.0.0.1", "localhost", "testserver"]
 MAX_TEXT = 2000
 MAX_BUDGET = 4000
+MAX_BODY = 64 * 1024  # far more than the longest valid request
+CSP = "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
 
 
 # SQLite ids are signed 64-bit integers.
 MemoryId = Annotated[int, PathParam(ge=-(2**63), le=2**63 - 1)]
 
 
-def _utf8(value: str) -> str:
+def _clean(value: str) -> str:
     value.encode("utf-8")  # lone surrogates raise UnicodeEncodeError, a ValueError
+    # Control characters (other than line breaks and tabs) have no place in a chat message.
+    value = "".join(c for c in value if c in "\n\t" or unicodedata.category(c) != "Cc").strip()
+    if not any(unicodedata.category(c)[0] not in "CZM" for c in value):
+        raise ValueError("text has no visible characters")
     return value
 
 
-Text = Annotated[str, AfterValidator(_utf8)]
+Text = Annotated[str, AfterValidator(_clean)]
+# Strict: "5", true or "no" must be refused, not silently converted.
+Budget = Annotated[int | None, Field(strict=True, ge=0, le=MAX_BUDGET)]
 
 
 class _Body(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
+    model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
 
 
 class MemoryIn(_Body):
     text: Text = Field(min_length=1, max_length=MAX_TEXT)
-    importance: float | None = Field(default=None, ge=0.0, le=1.0)
+    importance: float | None = Field(default=None, strict=True, ge=0.0, le=1.0)
 
 
 class ScoreIn(_Body):
@@ -53,22 +62,22 @@ class ScoreIn(_Body):
 
 class ContextIn(_Body):
     query: Text = Field(min_length=1, max_length=MAX_TEXT)
-    budget: int | None = Field(default=None, ge=0, le=MAX_BUDGET)
+    budget: Budget = None
     strategy: Literal["memweight", "similarity", "last_n", "full_history"] = "memweight"
 
 
 class CompareIn(_Body):
     query: Text = Field(min_length=1, max_length=MAX_TEXT)
-    budget: int | None = Field(default=None, ge=0, le=MAX_BUDGET)
+    budget: Budget = None
 
 
 class ChatIn(_Body):
     message: Text = Field(min_length=1, max_length=MAX_TEXT)
-    budget: int | None = Field(default=None, ge=0, le=MAX_BUDGET)
+    budget: Budget = None
 
 
 class ForgetIn(_Body):
-    dry_run: bool = True  # an empty body must never delete anything
+    dry_run: StrictBool = True  # only a real `false` may delete anything
 
 
 def _context_json(result: ContextResult) -> dict:
@@ -107,13 +116,22 @@ def create_app(
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
         media = request.headers.get("content-type", "").split(";")[0].strip().lower()
-        if request.method in ("POST", "DELETE") and media != "application/json":
+        length = request.headers.get("content-length", "")
+        writes = request.method in ("POST", "DELETE")
+        if writes and media != "application/json":
             response: Response = JSONResponse(
                 {"detail": "Content-Type must be application/json"}, status_code=415
             )
+        elif writes and length.isdigit() and int(length) > MAX_BODY:
+            response = JSONResponse({"detail": "Request is too large"}, status_code=413)
+        elif writes and not length and "chunked" in request.headers.get("transfer-encoding", ""):
+            response = JSONResponse({"detail": "Content-Length is required"}, status_code=411)
         else:
             response = await call_next(request)
-        response.headers["Content-Security-Policy"] = "default-src 'self'"
+        response.headers["Content-Security-Policy"] = CSP
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Cache-Control"] = "no-store"  # memories must not linger in a browser cache
         return response
 
     def added_json(result: AddResult, now: float) -> dict:

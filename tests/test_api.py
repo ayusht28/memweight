@@ -156,7 +156,7 @@ CTX_KEYS = {"strategy", "context", "tokens", "full_tokens", "tokens_saved", "ite
 def test_health_and_csp(client):
     response = client.get("/api/health")
     assert response.json() == {"status": "ok", "embedder": "hash-256", "llm": False}
-    assert response.headers["content-security-policy"] == "default-src 'self'"
+    assert response.headers["content-security-policy"] .startswith("default-src 'self';")
     assert "access-control-allow-origin" not in response.headers
 
 

@@ -26,7 +26,9 @@ check, hostile-input bugs. 3. Fair tests (old numbers first, new unseen test set
 - Done: corrections replace old facts; better cleanup importance; attack classifier
   (experiments/train_poison.py). 170 tests pass.
 - Unseen test files are written (not yet read).
-- Next: dashboard/API hostile-input testing, then freeze and evaluate, then UI.
+- Done: API hostile-input fixes (tests/test_hostile.py).
+- Failed: real browser / real port testing (sandbox blocks ports).
+- Next: freeze backend and evaluate, then UI.
 
 ---
 # Version 1 record

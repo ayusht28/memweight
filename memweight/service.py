@@ -113,7 +113,7 @@ class MemoryService:
     def add_memory(
         self, text: str, *, now: float, importance: float | None = None, role: str = "user"
     ) -> AddResult:
-        if not text.strip():
+        if not any(c.isprintable() and not c.isspace() for c in text):
             raise ValueError("text must not be empty")
         if importance is not None and not 0.0 <= importance <= 1.0:
             raise ValueError("importance must be in [0, 1]")

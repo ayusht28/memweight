@@ -46,3 +46,5 @@ Each entry: what was decided, and why.
 - Cleanup loss: lower the delete threshold (keeps junk too) / better importance estimate / no cleanup (0% loss, saves nothing). Picked the estimate: first-person lasting statements count more, passing remarks and requests less. On training data needed facts deleted fell from 10.2% to 2.5% while other turns deleted rose from 17.9% to 19.8%.
 - Shortening now only removes filler words. Dropping sentences lost facts, and left them in the chat log.
 - Attack check: more regex only / local LLM judge / small classifier on MiniLM sentence vectors plus the rules. Picked the classifier: handles rewording, tiny, trained only on security_train.py with a 3% false-alarm cap under cross-validation.
+- Hostile input: the API now rejects unknown fields and converted types (before, `{"dry_run": "no"}` really deleted), blank-looking text and bodies over 64 KB.
+- A real server could not be opened (the sandbox blocks ports), so the real app is driven in-process.
