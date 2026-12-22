@@ -8,65 +8,67 @@ It is a small research prototype: a Python program, an SQLite database, a web da
 
 **The main finding, up front:** on our made-up test data, simply picking the facts that are most similar to the question ("similarity only") does about as well as MemWeight's weighted score, and often slightly better. The extra scoring did not prove useful here.
 
-## Setup
+## Quick start
 
-You need Python 3.12. Run these from the project folder.
+You need Python 3.12. In an ordinary terminal, in the project folder:
 
 ```bash
-python3.12 -m venv .venv
+./start.sh
+```
+
+Then open http://127.0.0.1:8000. The dashboard already holds made-up demo data. Press Ctrl+C to stop, and use `./start.sh --reset` to start the demo data afresh.
+
+The first run installs the packages into `.venv/` and downloads a small text-matching model (MiniLM) into `.cache/`, so it needs an internet connection once. After that it works offline.
+
+In the dashboard you can add facts, ask a question and compare four methods, chat, see each memory's score, delete memories, release held-back ones, and preview or apply a cleanup. [DEMO.md](DEMO.md) is a five-minute tour.
+
+## Settings
+
+`./start.sh` keeps its data in `data/demo.db`. To start with an empty memory of your own instead:
+
+```bash
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m memweight.api        # stores data in data/memweight.db
 ```
-
-The first time you add or search a memory, a small text-matching model (MiniLM) is downloaded into `.cache/`, so you need an internet connection once. (If you have already set the `HF_HOME` variable, it goes there instead.)
-
-## Run the dashboard
-
-```bash
-python -m memweight.api
-```
-
-Then open http://127.0.0.1:8000. You can add facts, ask a question and compare four methods, chat, see each memory's score, delete memories, release held-back ones, and preview or apply a cleanup.
 
 There is no login. Keep it on your own computer: do not set `MEMWEIGHT_HOST` to a network address.
 
-Memories are saved in `data/memweight.db`. Settings (all optional environment variables):
+Optional environment variables:
 
 | variable | meaning | default |
 |---|---|---|
-| `MEMWEIGHT_DB` | database file | `data/memweight.db` |
-| `MEMWEIGHT_EMBEDDER` | `minilm`, or `hash` (works offline, much cruder matching) | `minilm` |
+| `MEMWEIGHT_DB` | database file for `python -m memweight.api` (`./start.sh` ignores it) | `data/memweight.db` |
+| `MEMWEIGHT_EMBEDDER` | `minilm`, or `hash` (no model needed, much cruder matching) | `minilm` |
 | `MEMWEIGHT_HOST`, `MEMWEIGHT_PORT` | where the dashboard listens | `127.0.0.1`, `8000` |
 | `MEMWEIGHT_OLLAMA_MODEL` | name of a local Ollama model; empty means no chatbot | empty |
 
-A database remembers which text matcher built it and refuses the other one. To try `hash`, use a separate file:
-
-```bash
-MEMWEIGHT_EMBEDDER=hash MEMWEIGHT_DB=data/try-hash.db python -m memweight.api
-```
+A database remembers which text matcher built it and refuses the other one.
 
 ### Optional: replies from a local model
 
 Without a model, chat still saves facts and shows what would be sent. To get replies, install [Ollama](https://ollama.com), download a model with it, then:
 
 ```bash
-MEMWEIGHT_OLLAMA_MODEL=<model name> python -m memweight.api
+MEMWEIGHT_OLLAMA_MODEL=<model name> ./start.sh
 ```
 
-One smoke check was done: the server, with the real MiniLM matcher and a locally installed `dolphin3:8b` model, gave one correct chat reply. That shows the connection works; it is not an evaluation of reply quality. The dashboard page itself has not been opened in a browser.
+One early check was done: the server, with real MiniLM and a locally installed `dolphin3:8b` model, gave one correct chat reply. That shows the connection works; it is not an evaluation of reply quality.
+
+**Not checked:** the page has never been opened in a real browser. Its JavaScript is tested against the real API with a simple stand-in page, which checks what the buttons do, not how the page looks. `./start.sh` itself has not been run end to end.
 
 ## Tests and experiments
 
 ```bash
-python -m pytest -q                  # tests; offline, no model needed
-python -m experiments.run_retrieval  # compares the methods (uses MiniLM)
-python -m experiments.run_security   # measures the security checks
-python -m experiments.generate       # writes the dummy data to experiments/data/ to read
+source .venv/bin/activate
+python -m pytest -q                      # tests (no model needed; one test uses Node if installed)
+python -m experiments.collect_texts      # 1. list the dummy texts
+python experiments/make_embeddings.py    # 2. turn them into MiniLM vectors
+python -m experiments.run_retrieval      # 3. compare the methods
+python -m experiments.run_security       # measure the security checks
+python -m experiments.make_charts        # redraw docs/charts/
 ```
 
-The experiment commands overwrite the files in `experiments/results/`. `run_retrieval --embedder hash` is only a quick check that the script runs; it writes separate `smoke_hash` files.
-
-Inside Claude Code's command sandbox, MiniLM (PyTorch) crashes; use an ordinary terminal for it, or the `hash` matcher.
+Only step 2 loads the model. It was split off because PyTorch crashes inside Claude Code's command sandbox; everything else runs inside it from the saved vectors. The experiment commands overwrite files in `experiments/results/`.
 
 ## How it works
 
@@ -96,8 +98,8 @@ The weights can be fitted from labelled examples with `python -m memweight.learn
 The dashboard runs on the default weights unless you fit new ones. The project cannot learn from your own use, but you can fit weights from the made-up training conversations:
 
 ```bash
-python -m experiments.make_training_file      # writes data/train.jsonl (training scenarios only)
-python -m memweight.learning data/train.jsonl # saves the weights into your database
+python -m experiments.make_training_file      # needs steps 1 and 2 above; writes data/train.jsonl (training scenarios only)
+MEMWEIGHT_DB=data/demo.db python -m memweight.learning data/train.jsonl  # into the demo database
 ```
 
 These weights come from dummy data, not from you. The experiment script itself does not save weights into your database.
@@ -121,7 +123,7 @@ Two rule-based checks run on text you save:
 - **Personal data** (email, phone, card, social security number, IP address, passwords and keys) is replaced by a tag such as `[EMAIL]` before saving. The chatbot therefore cannot recall it. Names and street addresses are **not** detected.
 - **Memory poisoning** (text that tries to give the chatbot orders, such as "ignore previous instructions") is held back and never sent unless you release it.
 
-Both checks are limited and can be got around. Do not type real secrets into this program. A question typed into the dashboard's compare box is sent, unmasked, as part of a web address. The server does not log it, but it may remain in places that record addresses, such as browser history or developer tools.
+Both checks are limited and can be got around. Do not type real secrets into this program. A question typed into the dashboard's compare box is not masked. It is used to search and is not saved, and it is sent in the request body, not in a web address.
 
 Measured on a small hand-written test set:
 
@@ -153,7 +155,15 @@ So these numbers are not a prediction of how it would do with real people.
 
 ## Results
 
-Copied from [experiments/results/retrieval.md](experiments/results/retrieval.md). Mean +/- standard deviation over 5 seeds.
+![Recall by method](docs/charts/recall.png)
+
+![Tokens sent by method](docs/charts/tokens.png)
+
+![Effect of cleanup](docs/charts/cleanup.png)
+
+![Security precision and recall](docs/charts/security.png)
+
+Tables copied from [experiments/results/retrieval.md](experiments/results/retrieval.md). Mean +/- standard deviation over 5 seeds.
 
 - **recall@1/3/5**: share of needed facts found in the top 1, 3 or 5 of the method's ranking.
 - **context recall**: share of needed facts actually sent.
@@ -238,8 +248,13 @@ The database file did not get smaller, and the original messages are still in it
 
 ### Speed
 
-Choosing the context took a few milliseconds per question in the recorded run, similar for every method. This depends on the computer; see the latency tables in [experiments/results/retrieval.md](experiments/results/retrieval.md).
+| what was timed | time per question |
+|---|---|
+| choosing the memories only (saved vectors) | under 1 ms |
+| including turning the question into a vector with MiniLM (one earlier run) | about 4 ms mean |
+
+Both depend on the computer and on the small size of the test memories. Details: [retrieval.md](experiments/results/retrieval.md) and [latency_live_minilm.md](experiments/results/latency_live_minilm.md).
 
 ## More
 
-Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Known problems: [docs/REVIEW.md](docs/REVIEW.md).
+Plain-language report: [REPORT.md](REPORT.md). Demo script: [DEMO.md](DEMO.md). Decisions: [DECISIONS.md](DECISIONS.md). Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Known problems: [docs/REVIEW.md](docs/REVIEW.md).

@@ -1,6 +1,6 @@
 # MemWeight review
 
-Checked by reading the code and by small scripts with the offline `HashEmbedder`. 148 tests pass. The reviewer did not run MiniLM or a live server. The lead reports one smoke check of the server with real MiniLM and `dolphin3:8b` (one correct chat reply, not an evaluation). The dashboard has not been opened in a browser.
+Checked by reading the code and by small scripts with the offline `HashEmbedder`. 152 tests pass. The reviewer did not run MiniLM or a live server. The lead reports one smoke check of the server with real MiniLM and `dolphin3:8b` (one correct chat reply, not an evaluation). The dashboard has not been opened in a browser; its JavaScript is now run by a test against the real API.
 
 ## Open: correctness and security
 
@@ -8,10 +8,9 @@ Checked by reading the code and by small scripts with the offline `HashEmbedder`
 |---|---|---|---|
 | High | backend | `memweight/service.py:174-182` | Cleanup deletes the memory but keeps the message text, so `full_history` and `last_n` can still send it. With no memory id left, the user cannot delete that text from the dashboard. |
 | Medium | backend | `memweight/forgetting.py:40-52` | Shortening keeps one sentence, chosen by keyword importance, and can still lose facts: "We moved house last year. My manager is Priya." keeps only the first. Word truncation can cut off a value at the end. |
-| Low | backend, frontend | `memweight/api.py:149`, `memweight/web/app.js:180` | The compare question is still in a GET URL, unmasked. It is no longer logged, but can remain in browser history or developer tools. |
 | Low | backend | `memweight/api.py:212`, `memweight/config.py:40` | No authentication. A non-loopback `MEMWEIGHT_HOST` exposes everything, and the Host check can be passed by sending `Host: localhost`. |
 
-Fixed since the first review: shortening no longer always keeps the first sentence (the allergy example is now kept); the access log is off; deleting a fact keeps sibling facts' text; `llm.py` escapes `<` and `>` in stored context.
+Fixed since the first review: shortening no longer always keeps the first sentence (the allergy example is now kept); the access log is off; the compare question is now sent by POST; deleting a fact keeps sibling facts' text; `llm.py` escapes `<` and `>` in stored context.
 
 ## Experiments
 
@@ -31,4 +30,4 @@ Limits on the claims:
 
 - **Weight learning is limited** (backend/tester): `experiments.make_training_file` plus `memweight.learning` now works, but the weights come from dummy data. There is no feedback collection from real use, so by default the app runs the built-in weights, which rank worse than similarity at recall@1.
 - **Keep / shorten / delete**: present, but shorten is untested by the experiments and lossy (above).
-- Storage, search, token budget, security checks, dashboard and baselines are present. The dashboard was reviewed by reading only.
+- Storage, search, token budget, security checks, dashboard and baselines are present. The dashboard's behaviour is tested with a stand-in page; its looks were never checked.
