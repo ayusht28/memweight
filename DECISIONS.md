@@ -49,3 +49,5 @@ Each entry: what was decided, and why.
 - Hostile input: the API now rejects unknown fields and converted types (before, `{"dry_run": "no"}` really deleted), blank-looking text and bodies over 64 KB.
 - A real server could not be opened (the sandbox blocks ports), so the real app is driven in-process.
 - Round 1 on the unseen set: corrections 0 of 28, attack recall 0.81, false alarms 0.057 (results/v2/round1). Options: accept it / tune against that set (no longer a fair test) / write more training data only and measure again on a second unseen set. Picked the third.
+- Dashboard: a framework / server-built pages / plain HTML, CSS and JavaScript. Kept plain: no build step, no outside files.
+- Because automatic detection can miss, every memory has a "Correct" button that always replaces it.

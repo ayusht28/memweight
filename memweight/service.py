@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import re
 import threading
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 
 from memweight.config import Config
 from memweight.context import STRATEGIES, Selection, select
 from memweight.corrections import find_replaced
 from memweight.embeddings import Embedder, cosine_scores
+from memweight.explain import why
 from memweight.forgetting import decide
 from memweight.llm import generate_reply
 from memweight.poison_model import load_model
@@ -223,7 +224,7 @@ class MemoryService:
             for name in (
                 "id", "text", "status", "importance", "access_count", "created_at",
                 "last_accessed_at", "shortened", "pii_kinds", "poison_score", "reasons",
-                "tokens",
+                "tokens", "replaced_by",
             )
         }
         data.update(
@@ -266,6 +267,27 @@ class MemoryService:
                 return False
             self._forget([memory])
             return True
+
+    def correct(self, memory_id: int, text: str, *, now: float) -> AddResult | None:
+        """The user says `text` is the new version of a memory. None if there is no such one."""
+        with self._lock:
+            old = self.store.get_memory(memory_id)
+            if old is None:
+                return None
+            result = self.add_memory(text, now=now)
+            # Suspicious text never takes the place of a fact.
+            if result.quarantined or normalise(result.memory.text) == normalise(old.text):
+                return result
+            current = self.store.get_memory(memory_id)
+            if current is None or current.status == "superseded":
+                return result
+            self.store.set_replaced_by(old.id, result.memory.id)
+            self._scrub_history([current])
+            return replace(result, replaced=(*result.replaced, old.text))
+
+    def explain(self, strategy: str, memory_id: int | None, relevance: float, *, now: float) -> str:
+        memory = None if memory_id is None else self.store.get_memory(memory_id)
+        return why(strategy, memory, relevance, load_weights(self.store), now)
 
     def _forget(self, targets: list[Memory]) -> list[int]:
         """Erase memories everywhere. Returns every id removed (versions and copies too)."""

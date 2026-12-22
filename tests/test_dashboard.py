@@ -74,7 +74,7 @@ def test_dashboard_buttons_and_forms(service):
     total = len(DEMO_MEMORIES)
 
     assert len(out["start"]["rows"]) == total and not out["start"]["error"]
-    assert "hash" in out["health"]
+    assert "test mode" in out["health"]
     assert len(out["compare"]) == 4
     assert "What food should I avoid?" in out["relevanceNote"]
     assert "<b>mango</b>" in out["addResult"]  # shown as plain text
@@ -85,6 +85,17 @@ def test_dashboard_buttons_and_forms(service):
     assert out["applyEnabled"] and "Would be deleted" in out["preview"]
     assert out["applied"].startswith("Done.")
     assert len(out["end"]["rows"]) < total + 1 and not out["end"]["error"]
+    assert out["example"] == "What food should I avoid?"
+    assert out["theme"] == "Theme: dark"
+    assert out["corrected"].startswith("Corrected")
+    assert any("vegetarian" in row and "Restore" in row for row in out["replaced"])
+    assert "no visible characters" in out["refused"]
+
+
+def test_dashboard_never_builds_html_from_strings():
+    script = (HARNESS.parent.parent / "memweight" / "web" / "app.js").read_text()
+    for risky in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval("):
+        assert risky not in script
 
 
 def test_one_command_start_and_reset(monkeypatch, tmp_path):

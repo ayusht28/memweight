@@ -56,6 +56,10 @@ class MemoryIn(_Body):
     importance: float | None = Field(default=None, strict=True, ge=0.0, le=1.0)
 
 
+class CorrectIn(_Body):
+    text: Text = Field(min_length=1, max_length=MAX_TEXT)
+
+
 class ScoreIn(_Body):
     query: Text = Field(min_length=1, max_length=MAX_TEXT)
 
@@ -78,18 +82,6 @@ class ChatIn(_Body):
 
 class ForgetIn(_Body):
     dry_run: StrictBool = True  # only a real `false` may delete anything
-
-
-def _context_json(result: ContextResult) -> dict:
-    selection = result.selection
-    return {
-        "strategy": selection.strategy,
-        "context": selection.context,
-        "tokens": selection.tokens,
-        "full_tokens": result.full_tokens,
-        "tokens_saved": result.tokens_saved,
-        "items": [asdict(item) for item in selection.items],
-    }
 
 
 def _default_service() -> MemoryService:
@@ -140,6 +132,22 @@ def create_app(
             "pii_kinds": result.pii_kinds,
             "quarantined": result.quarantined,
             "reasons": result.reasons,
+            "replaced": list(result.replaced),
+        }
+
+    def context_json(result: ContextResult, now: float) -> dict:
+        selection = result.selection
+        return {
+            "strategy": selection.strategy,
+            "context": selection.context,
+            "tokens": selection.tokens,
+            "full_tokens": result.full_tokens,
+            "tokens_saved": result.tokens_saved,
+            "items": [
+                {**asdict(item),
+                 "why": svc.explain(selection.strategy, item.memory_id, item.relevance, now=now)}
+                for item in selection.items
+            ],
         }
 
     def static_file(name: str) -> FileResponse:
@@ -155,6 +163,10 @@ def create_app(
     @app.get("/static/app.js")
     def app_js() -> FileResponse:
         return static_file("app.js")
+
+    @app.get("/static/results.json")
+    def results() -> FileResponse:
+        return static_file("results.json")
 
     @app.get("/static/style.css")
     def style_css() -> FileResponse:
@@ -201,18 +213,26 @@ def create_app(
             raise HTTPException(404, "memory not found")
         return {"released": True}
 
+    @app.post("/api/memories/{memory_id}/correct")
+    def correct_memory(memory_id: MemoryId, body: CorrectIn) -> dict:
+        now = clock()
+        result = svc.correct(memory_id, body.text, now=now)
+        if result is None:
+            raise HTTPException(404, "memory not found")
+        return added_json(result, now)
+
     @app.post("/api/context")
     def context(body: ContextIn) -> dict:
-        return _context_json(
-            svc.build_context(
-                body.query, now=clock(), budget=body.budget, strategy=body.strategy
-            )
+        now = clock()
+        return context_json(
+            svc.build_context(body.query, now=now, budget=body.budget, strategy=body.strategy), now
         )
 
     @app.post("/api/compare")
     def compare(body: CompareIn) -> dict:
-        results = svc.compare(body.query, now=clock(), budget=body.budget)
-        return {"results": {name: _context_json(r) for name, r in results.items()}}
+        now = clock()
+        results = svc.compare(body.query, now=now, budget=body.budget)
+        return {"results": {name: context_json(r, now) for name, r in results.items()}}
 
     @app.post("/api/chat")
     def chat(body: ChatIn) -> dict:
@@ -220,7 +240,7 @@ def create_app(
         result = svc.chat(body.message, now=now, budget=body.budget)
         return {
             "reply": result.reply,
-            "context": _context_json(result.context),
+            "context": context_json(result.context, now),
             "saved": [added_json(item, now) for item in result.saved],
         }
 

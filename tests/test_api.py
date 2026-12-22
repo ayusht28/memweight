@@ -148,7 +148,7 @@ def test_embedder_mismatch():
 # API
 
 MEMORY_KEYS = {"id", "text", "status", "importance", "access_count", "created_at", "last_accessed_at",
-               "shortened", "pii_kinds", "poison_score", "reasons", "tokens", "score", "retention",
+               "shortened", "pii_kinds", "poison_score", "reasons", "tokens", "replaced_by", "score", "retention",
                "action", "features"}
 CTX_KEYS = {"strategy", "context", "tokens", "full_tokens", "tokens_saved", "items"}
 
@@ -162,7 +162,7 @@ def test_health_and_csp(client):
 
 def test_crud_flow(client):
     added = client.post("/api/memories", json={"text": "I like tea, mail a@example.com"}).json()
-    assert set(added) == {"memory", "pii_kinds", "quarantined", "reasons"}
+    assert set(added) == {"memory", "pii_kinds", "quarantined", "reasons", "replaced"}
     assert set(added["memory"]) == MEMORY_KEYS and added["pii_kinds"] == ["email"]
     listed = client.post("/api/memories/score", json={"query": "tea"}).json()
     assert listed["memories"][0]["features"]["relevance"] > 0 and sum(listed["weights"].values()) == pytest.approx(1)

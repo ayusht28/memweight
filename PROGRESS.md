@@ -32,6 +32,9 @@ check, hostile-input bugs. 3. Fair tests (old numbers first, new unseen test set
   corrections 0 of 28 unseen. Don't open the unseen data files.
 - Next: more training data (agent), pair classifier, manual "Correct" button, second
   unseen set, round 2. Then UI.
+- Done since: manual "Correct", reasons in plain words, new dashboard (213 tests pass;
+  never seen in a real browser).
+- Running: trainwriter (experiments/train_extra.py), testwriter (second unseen set).
 
 ---
 # Version 1 record

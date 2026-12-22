@@ -13,7 +13,7 @@ const html = fs.readFileSync(path.join(WEB, "index.html"), "utf8");
 class Node {
   constructor(tag) {
     Object.assign(this, { tagName: tag, children: [], own: "", value: "", className: "",
-      hidden: false, disabled: false, dataset: {}, listeners: {} });
+      hidden: false, disabled: false, dataset: {}, listeners: {}, style: {} });
   }
   set textContent(text) { this.own = String(text); this.children = []; }
   get textContent() {
@@ -23,6 +23,9 @@ class Node {
   replaceChildren(...nodes) { this.own = ""; this.children = nodes; }
   addEventListener(type, handler) { this.listeners[type] = handler; }
   scrollIntoView() {}
+  focus() {}
+  setAttribute(name, value) { (this.attributes ||= {})[name] = String(value); }
+  removeAttribute(name) { if (this.attributes) delete this.attributes[name]; }
   reset() { for (const input of this.inputs || []) input.value = ""; }
   find(test) {
     const found = test(this) ? [this] : [];
@@ -39,12 +42,32 @@ for (const [, id, body] of html.matchAll(/<form id="([^"]+)">([\s\S]*?)<\/form>/
   byId[id].inputs = [...body.matchAll(/\sid="([^"]+)"/g)].map((m) => byId[m[1]]);
 }
 byId.message.hidden = true;
+byId.success.hidden = true;
+
+// Example and filter buttons, found by their data- attributes.
+const groups = {};
+for (const [, target, body] of html.matchAll(/data-target="([^"]+)">([\s\S]*?)<\/div>/g)) {
+  groups[`[data-target="${target}"] button`] = [...body.matchAll(/data-text="([^"]+)"/g)].map((m) => {
+    const node = new Node("button");
+    node.dataset.text = m[1];
+    return node;
+  });
+}
+groups["[data-filter]"] = [...html.matchAll(/data-filter="([^"]+)"/g)].map((m) => {
+  const node = new Node("button");
+  node.dataset.filter = m[1];
+  return node;
+});
 
 global.document = {
   getElementById: (id) => { if (!byId[id]) throw new Error(`no element #${id}`); return byId[id]; },
   createElement: (tag) => new Node(tag),
+  querySelectorAll: (selector) => groups[selector] || [],
+  documentElement: new Node("html"),
 };
-global.window = { confirm: () => true };
+const stored = {};
+global.window = { confirm: () => true,
+  localStorage: { getItem: (k) => stored[k] || null, setItem: (k, v) => { stored[k] = v; } } };
 
 let pending = 0;
 const waiting = [];
@@ -76,6 +99,7 @@ async function fire(node, type, submitter) {
 
 const rows = () => byId["memory-rows"].children;
 const rowWith = (text) => rows().find((row) => row.textContent.includes(text));
+const click = async (node) => { node.listeners.click({ currentTarget: node }); await settle(); };
 const button = (row, label) => row.find((n) => n.tagName === "button" && n.textContent === label)[0];
 
 function snapshot() {
@@ -103,7 +127,7 @@ function snapshot() {
   await fire(button(rowWith("Ignore all previous"), "Release"), "click");
   out.released = rowWith("Ignore all previous").textContent;
 
-  await fire(button(rowWith("mango"), "Delete"), "click");
+  await fire(button(rowWith("mango"), "Forget"), "click");
   out.deleted = snapshot();
 
   byId["chat-text"].value = "I also enjoy painting on Sundays.";
@@ -116,6 +140,25 @@ function snapshot() {
   await fire(byId["forget-apply"], "click");
   out.applied = byId["forget-result"].textContent;
   out.end = snapshot();
+
+  await click(groups['[data-target="query-text"] button'][0]);
+  out.example = byId["query-text"].value;
+  await click(byId.theme);
+  await click(byId.theme);
+  out.theme = byId.theme.textContent;
+
+  const card = rows().find((row) => row.textContent.includes("vegetarian"));
+  await fire(button(card, "Correct"), "click");
+  const form = card.find((n) => n.tagName === "form")[0];
+  form.find((n) => n.tagName === "input")[0].value = "I eat fish these days.";
+  await fire(form, "submit");
+  out.corrected = byId.success.textContent;
+  await click(groups["[data-filter]"][3]);
+  out.replaced = rows().map((r) => r.textContent);
+
+  byId["add-text"].value = "\u200b";
+  await fire(byId["add-form"], "submit");
+  out.refused = byId.message.textContent;
 
   send({ done: out });
   process.exit(0);
