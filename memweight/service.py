@@ -278,10 +278,11 @@ class MemoryService:
             return True
 
     def correct(self, memory_id: int, text: str, *, now: float) -> AddResult | None:
-        """The user says `text` is the new version of a memory. None if there is no such one."""
+        """The user says `text` is the new version of a memory in use. None otherwise."""
         with self._lock:
             old = self.store.get_memory(memory_id)
-            if old is None:
+            # Held-back text must stay held back: replacing and restoring it would free it.
+            if old is None or old.status != "active":
                 return None
             result = self.add_memory(text, now=now)
             # Suspicious text never takes the place of a fact.

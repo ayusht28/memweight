@@ -80,6 +80,7 @@ function busy(button, on) {
 
 // Run one user action: show it is loading, then success or the error.
 async function run(button, action) {
+  const hadFocus = Boolean(button) && document.activeElement === button;
   busy(button, true);
   showError("");
   showSuccess("");
@@ -90,6 +91,8 @@ async function run(button, action) {
     showError(error.message);
   } finally {
     busy(button, false);
+    // A disabled button loses focus; give it back to keyboard users.
+    if (hadFocus && button.isConnected && !document.activeElement?.matches?.("input")) button.focus();
   }
 }
 

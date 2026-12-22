@@ -219,7 +219,7 @@ def create_app(
         now = clock()
         result = svc.correct(memory_id, body.text, now=now)
         if result is None:
-            raise HTTPException(404, "memory not found")
+            raise HTTPException(404, "memory not found or not in use")
         return added_json(result, now)
 
     @app.post("/api/memories/{memory_id}/replaces/{old_id}")
