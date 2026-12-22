@@ -16,11 +16,14 @@
 **Not done**
 - The dashboard has not been viewed in a real browser (computer use and
   browser tools are not allowed; the sandbox blocks opening a port).
-- `./start.sh` has not been run end to end with a listening server, for the
-  same reason. Its parts are tested.
-- A fresh install from requirements.txt was not tried.
+- `./start.sh` was run only up to opening the port (blocked by the sandbox),
+  and with the test embedder, not MiniLM.
+- Live MiniLM speed was not re-measured; the earlier run is reported.
 
-**Next step:** final checks.
+**Checked at the end:** 152 tests pass, also in a fresh venv installed from
+requirements.txt (packages from the local pip cache).
+
+**Next step:** none. Waiting for "continue".
 
 ## How the swarm ran
 - Ruflo's MCP tools were available. The swarm and 8 agent records were made
