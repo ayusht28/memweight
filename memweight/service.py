@@ -7,9 +7,11 @@ from dataclasses import asdict, dataclass
 
 from memweight.config import Config
 from memweight.context import STRATEGIES, Selection, select
+from memweight.corrections import find_replaced
 from memweight.embeddings import Embedder, cosine_scores
 from memweight.forgetting import decide
 from memweight.llm import generate_reply
+from memweight.poison_model import load_model
 from memweight.scoring import Weights, estimate_importance, features, load_weights, score
 from memweight.security import ScanResult, scan
 from memweight.store import Memory, Store
@@ -24,6 +26,7 @@ class AddResult:
     pii_kinds: list[str]
     quarantined: bool
     reasons: list[str]
+    replaced: tuple[str, ...] = ()  # older facts this one took over from
 
 
 @dataclass(frozen=True)
@@ -88,7 +91,24 @@ class MemoryService:
             poison_score=result.poison_score,
             reasons=result.reasons,
         )
-        return AddResult(memory, kinds, result.poisoned, list(result.reasons))
+        replaced = () if result.poisoned else self._replace_older(memory)
+        return AddResult(memory, kinds, result.poisoned, list(result.reasons), replaced)
+
+    def _replace_older(self, new: Memory) -> tuple[str, ...]:
+        """Mark facts that `new` corrects as inactive and take their text out of the log."""
+        others = [m for m in self.store.list_memories() if m.id != new.id
+                  and m.created_at <= new.created_at]
+        old = find_replaced(new.text, new.embedding, others)
+        for memory in old:
+            self.store.set_replaced_by(memory.id, new.id)
+        self._scrub_history(old)
+        return tuple(m.text for m in old)
+
+    def _scan(self, text: str) -> ScanResult:
+        # The classifier only understands the text model it was trained with.
+        model = load_model()
+        usable = model is not None and model["embedder"] == self.embedder.name
+        return scan(text, self.embedder.embed if usable else None)
 
     def add_memory(
         self, text: str, *, now: float, importance: float | None = None, role: str = "user"
@@ -97,7 +117,7 @@ class MemoryService:
             raise ValueError("text must not be empty")
         if importance is not None and not 0.0 <= importance <= 1.0:
             raise ValueError("importance must be in [0, 1]")
-        result = scan(text.strip())
+        result = self._scan(text.strip())
         with self._lock:
             message_id = self.store.add_message(
                 role, result.masked_text, now=now, quarantined=result.poisoned
@@ -151,7 +171,7 @@ class MemoryService:
     def chat(self, message: str, *, now: float, budget: int | None = None) -> ChatResult:
         if not message.strip():
             raise ValueError("message must not be empty")
-        result = scan(message.strip())
+        result = self._scan(message.strip())
         masked = result.masked_text
         with self._lock:
             context = self.build_context(masked, now=now, budget=budget)
@@ -226,9 +246,15 @@ class MemoryService:
             ]
 
     def release(self, memory_id: int) -> bool:
+        """Undo a hold-back or a replacement."""
         with self._lock:
-            if self.store.get_memory(memory_id) is None:
+            memory = self.store.get_memory(memory_id)
+            if memory is None:
                 return False
+            if memory.status == "superseded":
+                self.store.set_replaced_by(memory_id, None)
+                self.store.add_message("user", memory.text, now=memory.created_at)
+                return True
             self.store.set_status(memory_id, "active")
             return True
 
@@ -316,6 +342,7 @@ class MemoryService:
             return {
                 "active": sum(m.status == "active" for m in memories),
                 "quarantined": sum(m.status == "quarantined" for m in memories),
+                "replaced": sum(m.status == "superseded" for m in memories),
                 "history_tokens": self.store.history_tokens(),
                 **totals,
                 "tokens_saved": max(0, totals["full_tokens"] - totals["context_tokens"]),

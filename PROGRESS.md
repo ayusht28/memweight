@@ -23,7 +23,10 @@ check, hostile-input bugs. 3. Fair tests (old numbers first, new unseen test set
 - Running: agent "testwriter" writes experiments/data_unseen.py and
   security_unseen.py. Don't read them before the new code is frozen.
 - Done: complete forgetting (tests/test_forget.py).
-- Next: corrections replace old facts.
+- Done: corrections replace old facts; better cleanup importance; attack classifier
+  (experiments/train_poison.py). 170 tests pass.
+- Unseen test files are written (not yet read).
+- Next: dashboard/API hostile-input testing, then freeze and evaluate, then UI.
 
 ---
 # Version 1 record

@@ -120,7 +120,7 @@ def test_forgetting(svc):
     real = svc.run_forgetting(now=NOW)
     assert real.deleted == [old.id] and real.kept == [new.id]
     assert svc.store.get_memory(old.id) is None
-    assert len(svc.store.list_messages()) == 2  # history baseline is unchanged
+    assert [m.text for m in svc.store.list_messages()] == ["", "My name is Robin"]  # forgotten text too
 
 
 def test_forgetting_shortens_and_reembeds(svc):
@@ -182,7 +182,8 @@ def test_context_compare_chat_stats(client):
     assert chat["reply"] is None and len(chat["saved"]) == 1
     stats = client.get("/api/stats").json()
     assert set(stats) == {"active", "quarantined", "history_tokens", "queries", "context_tokens",
-                          "full_tokens", "tokens_saved", "last_context_tokens", "memory_bytes", "db_bytes"}
+                          "full_tokens", "tokens_saved", "last_context_tokens", "memory_bytes", "db_bytes",
+                          "replaced"}
     assert stats["active"] == 2 and stats["queries"] == 2
 
 

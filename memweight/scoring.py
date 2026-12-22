@@ -23,6 +23,15 @@ _PREFERENCE = re.compile(r"\b(like|likes|prefer|prefers|favorite|favourite)\b", 
 _SMALL_TALK = re.compile(
     r"\b(hi|hello|hey|thanks|thank you|good (morning|afternoon|evening|night))\b", re.IGNORECASE
 )
+# A lasting statement about the speaker: worth keeping even when it is rarely used.
+_LASTING = re.compile(
+    r"\b(my|our|i'm|i am|i've|i have|i live|i work|i go|i take|i keep|i can't|i cannot|i always|"
+    r"i usually|i never)\b", re.IGNORECASE)
+_PASSING = re.compile(
+    r"\b(today|yesterday|tonight|this (morning|afternoon|evening|week)|last night|right now)\b",
+    re.IGNORECASE)
+_REQUEST = re.compile(r"^(can|could|would|will|do|does|is|are|any|how|what|why|please)\b|\?\s*$",
+                      re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -94,7 +103,11 @@ def estimate_importance(text: str) -> float:
         value += 0.3
     if _PREFERENCE.search(text):
         value += 0.1
-    if _SMALL_TALK.search(text):
+    if _LASTING.search(text):
+        value += 0.2
+    if _SMALL_TALK.search(text) or _REQUEST.search(text.strip()):
+        value -= 0.2
+    if _PASSING.search(text) and not _EMPHASIS.search(text):
         value -= 0.2
     return _clip(round(value, 6))
 

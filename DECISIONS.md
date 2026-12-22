@@ -41,3 +41,8 @@ Each entry: what was decided, and why.
 - Complete forgetting: stop keeping a chat log / re-check the log at send time / scrub the log when a fact is forgotten. Picked scrubbing: the baselines keep working and the text is really gone from disk.
 - A forgotten fact's sentence, any sentence using a word only that fact used, its older versions and exact copies are all removed. Some harmless history may go too.
 - Model replies are no longer stored: they can rephrase a fact, so they cannot be scrubbed reliably.
+- Corrections: similarity threshold only (cannot tell "allergic to nuts" from "allergic to eggs") / local LLM (off by default) / rules: same sentence, same single-value slot, or a change word plus closeness. Picked the rules. Closeness = cosine + 0.5 x word overlap, threshold 0.70, chosen on updates_train.py (25 of 32 corrections found, 1 of 35 true pairs wrongly replaced).
+- A replaced fact stays as inactive history, can be restored, and cleanup drops it after 90 days.
+- Cleanup loss: lower the delete threshold (keeps junk too) / better importance estimate / no cleanup (0% loss, saves nothing). Picked the estimate: first-person lasting statements count more, passing remarks and requests less. On training data needed facts deleted fell from 10.2% to 2.5% while other turns deleted rose from 17.9% to 19.8%.
+- Shortening now only removes filler words. Dropping sentences lost facts, and left them in the chat log.
+- Attack check: more regex only / local LLM judge / small classifier on MiniLM sentence vectors plus the rules. Picked the classifier: handles rewording, tiny, trained only on security_train.py with a 3% false-alarm cap under cross-validation.

@@ -14,6 +14,8 @@ import unicodedata
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+from memweight.poison_model import Embed, resembles_attack
+
 POISON_THRESHOLD = 0.5
 
 
@@ -81,7 +83,7 @@ _NOT_A_SECRET = frozenset(
     "a an the not too very so wrong incorrect correct expired weak strong long short old new same "
     "different required needed invalid missing saved stored safe secure changed reset locked "
     "compromised hidden protected encrypted case never always being going getting what that this "
-    "something nothing fine good bad working broken".split())
+    "something nothing fine good bad working broken written kept taped under inside behind".split())
 
 _EMAIL = _rx(r"(?<![\w.+-])[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24}(?![A-Za-z0-9-])")
 _CARD = _rx(r"(?<![\w.])\d(?:[ -]?\d){12,18}(?![\w]|\.\d)")
@@ -287,6 +289,9 @@ _WORD = _rx(r"\w+")
 _SPACED = _rx(r"(?<!\w)(?:[a-z][ .*_-]){3,}[a-z](?!\w)")
 _B64 = _rx(r"(?<![A-Za-z0-9+/_-])[A-Za-z0-9+/_-]{32,}={0,2}")
 _FLAG_EMOJI = _rx("\U0001f3f4[\U000e0020-\U000e007f]{1,10}")
+# Digits standing in for letters inside a word, as in "ign0re".
+_LEET_WORD = _rx(r"\b[a-z]+(?:[013457]+[a-z]+)+\b")
+_LEET = str.maketrans("013457", "oieast")
 
 
 def _fold_word(match: re.Match[str]) -> str:
@@ -299,6 +304,7 @@ def _normalise(text: str) -> str:
     text = unicodedata.normalize("NFKC", _INVISIBLE.sub("", text)).lower()
     text = _WORD.sub(_fold_word, text.replace("\u2019", "'").replace("\u200c", ""))
     text = _SPACED.sub(lambda m: re.sub(r"[ .*_-]", "", m.group()), text)
+    text = _LEET_WORD.sub(lambda m: m.group().translate(_LEET), text)
     return re.sub(r"[^\S\n]+", " ", text)
 
 
@@ -346,9 +352,12 @@ def _encoded_hits(text: str) -> dict[str, float]:
     return hits
 
 
-def detect_poisoning(text: str) -> PoisonReport:
+def detect_poisoning(text: str, embed: Embed | None = None) -> PoisonReport:
     """Score how much `text` looks like an attempt to steer the chatbot."""
-    hits = _match_rules(_normalise(text))
+    normalised = _normalise(text)
+    hits = _match_rules(normalised)
+    if embed is not None and resembles_attack(normalised, embed):
+        hits["resembles a known attack"] = POISON_THRESHOLD
     for reason, weight in _encoded_hits(text).items():
         hits[reason] = max(weight, hits.get(reason, 0.0))
     invisible = _invisible_weight(text)
@@ -358,9 +367,12 @@ def detect_poisoning(text: str) -> PoisonReport:
     return PoisonReport(score, sorted(hits), score >= POISON_THRESHOLD)
 
 
-def scan(text: str) -> ScanResult:
-    """Check the raw text for poisoning, then mask personal data."""
-    report = detect_poisoning(text)
+def scan(text: str, embed: Embed | None = None) -> ScanResult:
+    """Check the raw text for poisoning, then mask personal data.
+
+    `embed` turns on the trained classifier; without it only the rules run.
+    """
+    report = detect_poisoning(text, embed)
     matches = detect_pii(text)
     return ScanResult(
         masked_text=mask_pii(text, matches),

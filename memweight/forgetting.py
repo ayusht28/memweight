@@ -5,19 +5,16 @@ import re
 from dataclasses import dataclass
 
 from memweight.config import count_tokens
-from memweight.scoring import estimate_importance, frequency, recency
+from memweight.scoring import frequency, recency
 from memweight.store import Memory
 
 PROTECT_IMPORTANCE = 0.8
 GRACE_DAYS = 7
+HISTORY_DAYS = 90  # how long a replaced fact is kept as history
 KEEP_AT = 0.40
 DELETE_BELOW = 0.15
-SHORT_TOKENS = 24
 
 _FILLER = re.compile(r"^(?:well\s*,|so\s*,|by the way\s*,|just so you know\s*,)\s*", re.IGNORECASE)
-_SENTENCE_END = re.compile(
-    r"(?<=[.!?])(?<!\bMr\.)(?<!\bMs\.)(?<!\bDr\.)(?<!\bMrs\.)(?<!\be\.g\.)(?<!\bi\.e\.)\s+"
-)
 
 
 @dataclass(frozen=True)
@@ -37,26 +34,19 @@ def retention(memory: Memory, now: float) -> float:
     return min(1.0, max(0.0, value))
 
 
-def shorten_text(text: str, max_tokens: int = SHORT_TOKENS) -> str:
-    """Deterministic shortening. Mask tags hold no spaces, so word cuts never split one."""
+def shorten_text(text: str) -> str:
+    """Drop opening filler and extra spaces. Nothing that carries a fact is removed."""
     short = " ".join(text.split())
     while (match := _FILLER.match(short)) is not None:
         short = short[match.end():]
-    # Keep the most important sentence (ties: the first).
-    short = max(_SENTENCE_END.split(short), key=estimate_importance)
-    while (match := _FILLER.match(short)) is not None:
-        short = short[match.end():]
-    words = short.split(" ")
-    while words and count_tokens(" ".join(words)) > max_tokens:
-        words.pop()
-    short = " ".join(words)
-    if not short or len(short) >= len(text):
-        return text
-    return short
+    return short if short and len(short) < len(text) else text
 
 
 def decide(memory: Memory, now: float) -> Decision:
     kept = retention(memory, now)
+    if memory.status == "superseded":
+        old = now - memory.created_at >= HISTORY_DAYS * 86400
+        return Decision(memory.id, "delete" if old else "keep", kept)
     protected = (
         memory.status == "quarantined"
         or memory.importance >= PROTECT_IMPORTANCE
