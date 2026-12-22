@@ -6,6 +6,14 @@ function takes `now`; only `api.py` (through its `clock`) and `learning.py`'s CL
 
 Imports (no cycles): `config` <- `embeddings`, `store`, `security`, `scoring` <- `forgetting`, `context`, `learning` <- `service`
 <- `api`. `llm` imports only `config`.
+**Version 2 changes** (where they differ, these override the sections below):
+new modules `text.py`, `corrections.py`, `explain.py`, `poison_model.py`, `pair_model.py`;
+column `memories.replaced_by` (status "superseded"); `service.delete` and cleanup erase
+copies, older versions and matching chat-log sentences; model replies are not stored;
+shortening only trims filler; `scan(text, embed)` also runs a trained classifier; new
+routes `POST /api/memories/{id}/correct` and `/api/memories/{id}/replaces/{old_id}`;
+the API rejects unknown fields, converted types and bodies over 64 KB.
+
 ## 1. config.py (database)
 At import time, before anything imports sentence_transformers: `os.environ.setdefault("HF_HOME", str(PROJECT_ROOT / ".cache" /
 "huggingface"))`.

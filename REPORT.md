@@ -3,108 +3,103 @@
 ## The problem
 
 A chatbot does not remember earlier talk by itself. The easy fix is to send the
-whole conversation again with every question. That gets longer and more
-expensive each time, and old personal details or hostile instructions travel
-along with it.
+whole conversation again with every question. That gets longer and costs more
+each time, and old personal details or planted instructions travel with it.
 
-The question for this project: **can we keep a small memory and send only the
-useful facts?** And does a score built from four signals choose better than
-simply picking the most similar facts?
+The question: **can we keep a small memory and send only the useful facts?**
 
-## The method
+## The idea
 
-1. **Save.** Each fact is checked for personal data and attacks, then stored in
-   SQLite with an *embedding*: a list of 384 numbers from the MiniLM model that
-   places similar meanings close together.
-2. **Score.** For a question, every memory gets
-   `score = w1*relevance + w2*recency + w3*importance + w4*frequency`.
-3. **Select.** The best memories are added until a token limit is reached.
-   A "token" here is a word or punctuation mark.
-4. **Forget.** A second score, which ignores the question, decides whether to
-   keep, shorten or delete a memory.
-5. **Learn.** The four weights are fitted from examples with logistic
-   regression: for each question and memory, was this memory needed?
+1. Save each fact with an *embedding*: a list of 384 numbers from a small model
+   (MiniLM) that puts similar meanings close together.
+2. For a question, give every fact a score from four things: how well it
+   matches, how recent it is, how important it looks and how often it was used.
+3. Send the best facts until a size limit is reached. A "token" is roughly a word.
+4. Now and then, forget old facts that do not matter.
 
-### How it was tested
+It was compared with three simpler ways: **similarity only** (just the matching
+part), **last N messages** and **full history**.
 
-All data is made up. Each run builds training conversations and separate test
-conversations with different topics and sentences. Weights are learned on the
-training part only. Everything was repeated with 5 random seeds, and the tables
-show the mean and the standard deviation (how much the runs differ).
+## What was wrong with version 1
 
-MemWeight was compared with three other methods: **similarity only**, **last N
-messages**, and **full history**. The first two get the same token limit as
-MemWeight. Full history has no limit.
+- A deleted fact could still come back from the saved chat.
+- When a fact was corrected, the old one was sent too.
+- Cleanup threw away 1 in 8 facts that were needed.
+- The attack check missed a third of attacks, and much more on new wording.
+- Some bad input was accepted. The word "no" sent to the cleanup address was
+  read as "false" and really deleted things.
 
-## Results
+## How it was tested
 
-With a 60-token limit, before any cleanup:
+All data is made up. There are three separate piles:
+
+- **Training data**, used to choose settings and train the two small classifiers.
+- **First unseen set.** It showed that corrections failed (0 of 28). More
+  training data was then added, so this set stopped being a fair test.
+- **Second unseen set**, written by an agent that never saw the code, and run
+  once after everything was frozen. The numbers below come from it.
+
+Version 1 and version 2 ran on the same data, with 5 random seeds. "+/-" shows
+how much the runs differ.
+
+## Results: old and new
+
+| measure | version 1 | version 2 |
+|---|---|---|
+| attacks caught | 4% | 69% |
+| false alarms | 0 of 216 | 3 of 216 |
+| needed facts lost by cleanup | 11.6% | 6.8% |
+| needed facts sent after cleanup | 75% | 80% |
+| corrections noticed automatically | 0 of 40 | 3 of 40 |
+| personal data found | 92% | 92% (not changed) |
+
+![Old and new](docs/charts/versions.png)
+
+## Results: which way of choosing is best?
+
+With a 60-token limit, before cleanup:
 
 | method | needed fact ranked first | needed facts sent | tokens |
 |---|---|---|---|
-| MemWeight, learned weights | 0.739 ± 0.027 | 0.902 ± 0.017 | 56.9 |
-| MemWeight, default weights | 0.555 ± 0.035 | 0.911 ± 0.042 | 56.9 |
-| MemWeight, equal weights | 0.211 ± 0.041 | 0.723 ± 0.051 | 56.9 |
-| Similarity only | 0.734 ± 0.029 | 0.911 ± 0.020 | 57.0 |
-| Last N messages | 0.016 ± 0.015 | 0.107 ± 0.026 | 54.9 |
-| Full history | 0.016 ± 0.015 | 1.000 | 546.3 |
+| MemWeight, learned weights | 0.539 +/- 0.033 | 0.845 +/- 0.021 | 55 |
+| Similarity only | 0.461 +/- 0.027 | 0.839 +/- 0.015 | 55 |
+| MemWeight, default weights | 0.434 +/- 0.035 | 0.818 +/- 0.027 | 56 |
+| MemWeight, equal weights | 0.241 +/- 0.033 | 0.664 +/- 0.027 | 55 |
+| Last N messages | 0.023 +/- 0.011 | 0.082 +/- 0.019 | 54 |
+| Full history | 0.023 +/- 0.011 | 1.000 | 621 |
 
-![Recall by method](docs/charts/recall.png)
+**The simple method is about as good.** Similarity only sends the needed facts as
+often as MemWeight. Learned weights put the right fact first more often here, but
+not on the first unseen set. I would not claim the four-part score is better.
 
-**What this means**
+What clearly helps is choosing at all: about 55 tokens instead of 621, while
+still sending most needed facts. Taking just the last messages fails.
 
-- **The simpler method is as good.** Similarity only matches MemWeight. The
-  extra three signals did not help on this data.
-- **Learning the weights helps compared with guessing them.** It learned to put
-  0.91 of the weight on relevance, which is nearly the same as similarity only.
-- **Choosing memories saves a lot of text:** about 57 tokens instead of 546,
-  while still sending about 90% of the needed facts.
-- **Old facts are a problem.** When a fact had been corrected, the old version
-  was also sent, every time, by both learned MemWeight and similarity.
-- **Forgetting has a price.** Cleanup removed 16% of memory size (text and
-  vectors) but also 12.5% of the facts the questions needed. The database file
-  did not get smaller.
-- **Shortening never happened** in the tests, because the facts were already
-  short. So it is not measured.
-- **Speed:** choosing memories takes under 1 ms; including turning the question
-  into numbers it was about 4 ms in one earlier run.
+## What I learned
 
-## Security
-
-Two rule-based checks were tested on 117 hand-written examples.
-
-- **Personal data** (email, phone, card, ID number, IP address, passwords) is
-  replaced by a tag before saving. Precision was 0.86 to 1.00 and recall 0.82
-  to 1.00, depending on the type.
-- **Memory poisoning** (text that tries to order the chatbot around) is held
-  back. Precision 0.84, recall **0.64**, 3 false alarms in 92 other texts.
-
-*Precision* means: of the things flagged, how many were right. *Recall* means:
-of the real cases, how many were caught.
-
-![Security results](docs/charts/security.png)
-
-Recall of 0.64 means about one attack in three gets through. Rewording,
-misspelling or using another language is enough. This is a helpful filter, not
-a guarantee. The rules were not changed after seeing these test cases.
+- **Test data you have seen is too kind.** Version 1 reported 64% of attacks
+  caught. On wording written by someone else it caught 4%.
+- **Corrections are hard.** "I moved to Goa" replaces "I live in Pune". "I am
+  also allergic to eggs" does not replace "allergic to nuts". Telling these apart
+  needs real understanding, which word rules and small vectors do not have. So
+  the program lets the person decide: a "Correct" button, and a suggestion when a
+  new fact looks like an update (the old fact was found this way, or replaced
+  automatically, 47% of the time).
+- **Forgetting means everywhere.** Removing a row is not enough if the same words
+  sit in the chat log or in a saved reply.
 
 ## Limits
 
-- **The data is invented** and was written by one AI author who knew how the
-  importance rule works.
-- **Recency and frequency had no chance to help.** In the data, how old or how
-  often used a fact is has nothing to do with whether it is asked about. Real
-  use may differ, so this does not show those signals are useless.
-- Short conversations, English only, few sentence patterns. The 5 seeds share
-  sentence patterns, so the real uncertainty is larger than shown.
-- Token counts are approximate.
-- No reply quality was measured.
-- The dashboard was never looked at in a real browser.
+- Data is invented, short, in English, and written by AI agents.
+- In it, how old or how often used a fact is has no link to what gets asked, so
+  those two signals had no fair chance.
+- 3 in 10 new attacks still get through.
+- No reply quality was measured, and the page was never viewed in a real browser.
 
-## Future work
+## Next steps
 
-1. Test on real, consented chat data where recent facts really matter more.
-2. Detect corrections, so a new fact replaces the old one.
-3. Detect poisoning with a trained model and test it on a larger set.
-4. Protect facts that are rarely used but important, so cleanup loses fewer.
-5. Learn weights from real feedback ("was this memory useful?").
+1. Use a local language model to judge corrections, and measure it.
+2. Get real, consented chat data where recent facts matter more.
+3. Try the page with real people.
+
+This project was built with the help of AI agents.

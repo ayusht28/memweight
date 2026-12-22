@@ -16,6 +16,7 @@ import argparse
 import json
 import os
 import random
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -246,13 +247,19 @@ class Recorder(RecordingEmbedder):
         self.name = SavedEmbedder.name
 
 
+def ui_examples() -> list[str]:
+    """The texts behind the dashboard's example buttons."""
+    page = (ROOT / "memweight" / "web" / "index.html").read_text(encoding="utf-8")
+    return re.findall(r'data-text="([^"]+)"', page)
+
+
 def collect_version() -> set[str]:
     recorder = Recorder()
     if CODE == "v2":
         from experiments.collect_training import texts as training_texts
         from experiments.train_poison import examples
-        from memweight.demo import (DEMO_ATTACK, DEMO_NEW_FACT, DEMO_NEW_QUESTION, DEMO_PII,
-                                    DEMO_QUESTIONS, load_demo)
+        from memweight.demo import (DEMO_ATTACK, DEMO_MEMORIES, DEMO_NEW_FACT, DEMO_NEW_QUESTION,
+                                    DEMO_PII, DEMO_QUESTIONS, load_demo)
         from memweight.poison_model import pieces
 
         recorder.seen |= training_texts() | set(examples()[0])
@@ -266,8 +273,14 @@ def collect_version() -> set[str]:
         banks = [data_train, *BANKS.values()]
         demo = MemoryService(Store(), recorder, Config())
         load_demo(demo, now=NOW)
-        for text in (DEMO_NEW_FACT, DEMO_PII, DEMO_ATTACK):
+        for text in (DEMO_NEW_FACT, DEMO_PII, DEMO_ATTACK, *ui_examples()):
             demo.add_memory(text, now=NOW)
+        for text, _, _ in DEMO_MEMORIES:  # includes facts that get replaced
+            recorder.embed([security.mask_pii(text, security.detect_pii(text))])
+            recorder.seen.update(pieces(security._normalise(text)))
+        for text in ui_examples():
+            recorder.embed([security.mask_pii(text, security.detect_pii(text))])
+            recorder.seen.update(pieces(security._normalise(text)))
         for question in (*DEMO_QUESTIONS, DEMO_NEW_QUESTION):
             demo.build_context(question, now=NOW, record=False)
         for seed in gen.SEEDS:

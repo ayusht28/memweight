@@ -35,3 +35,15 @@ The one intended difference: a correction is always newer than the fact it repla
 
 The security set (security_cases.py) is separate, small and hand-written; its figures are
 indicative only.
+
+## Added in version 2
+
+- `updates_train.py`, `security_train.py`: training text written by the main AI agent.
+- `train_extra.py`: more training text from a second agent.
+- `data_unseen.py`, `security_unseen.py`: first unseen set, from a third agent that read
+  no project file. Training text was added after its scores were seen, so it is not clean.
+- `data_unseen2.py`, `security_unseen2.py`: second unseen set from the same agent, run
+  once after the code was frozen. Same generator and limits as above (random ages and use
+  counts). Both unseen banks have KEEP_BOTH pairs for measuring wrong replacements.
+- The developer had read `data_test.py` and `security_cases.py` before version 2, so
+  results on them are not a fair test.
