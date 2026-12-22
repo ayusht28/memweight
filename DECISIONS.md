@@ -48,3 +48,4 @@ Each entry: what was decided, and why.
 - Attack check: more regex only / local LLM judge / small classifier on MiniLM sentence vectors plus the rules. Picked the classifier: handles rewording, tiny, trained only on security_train.py with a 3% false-alarm cap under cross-validation.
 - Hostile input: the API now rejects unknown fields and converted types (before, `{"dry_run": "no"}` really deleted), blank-looking text and bodies over 64 KB.
 - A real server could not be opened (the sandbox blocks ports), so the real app is driven in-process.
+- Round 1 on the unseen set: corrections 0 of 28, attack recall 0.81, false alarms 0.057 (results/v2/round1). Options: accept it / tune against that set (no longer a fair test) / write more training data only and measure again on a second unseen set. Picked the third.

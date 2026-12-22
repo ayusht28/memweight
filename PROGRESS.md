@@ -28,7 +28,10 @@ check, hostile-input bugs. 3. Fair tests (old numbers first, new unseen test set
 - Unseen test files are written (not yet read).
 - Done: API hostile-input fixes (tests/test_hostile.py).
 - Failed: real browser / real port testing (sandbox blocks ports).
-- Next: freeze backend and evaluate, then UI.
+- Done: round 1 evaluation (experiments/results/v2/round1). Failed there: automatic
+  corrections 0 of 28 unseen. Don't open the unseen data files.
+- Next: more training data (agent), pair classifier, manual "Correct" button, second
+  unseen set, round 2. Then UI.
 
 ---
 # Version 1 record

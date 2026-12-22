@@ -273,6 +273,12 @@ def collect_version() -> set[str]:
                 for scenario in scenarios(seed, bank, split):
                     for turn in scenario["turns"]:
                         recorder.seen.update(pieces(security._normalise(turn["text"])))
+        for bank in BANKS.values():
+            singles = [t for old, new, _, values in bank.UPDATES for a, b in values
+                       for t in (old.format(a=a), new.format(b=b))]
+            singles += [t for pair in getattr(bank, "KEEP_BOTH", ()) for t in pair]
+            for text in singles:
+                recorder.seen.update(pieces(security._normalise(text)))
         for message in demo.store.list_messages(include_quarantined=True):
             recorder.seen.update(pieces(security._normalise(message.text)))
     for name, bank in BANKS.items():
