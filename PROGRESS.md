@@ -1,5 +1,27 @@
 # Progress
 
+## Current state (final round)
+
+**Done**
+- Phases 1 to 7 (below).
+- `./start.sh`: one command, with demo data loaded on first start.
+- MiniLM vectors saved by the one permitted script; experiments run in the
+  sandbox from them. All non-latency numbers match the earlier live run.
+- Charts, README, REPORT.md, DEMO.md, DECISIONS.md.
+- Dashboard JavaScript tested against the real API with a stand-in page.
+- Question text now sent by POST, not in the web address.
+
+**Half done:** nothing.
+
+**Not done**
+- The dashboard has not been viewed in a real browser (computer use and
+  browser tools are not allowed; the sandbox blocks opening a port).
+- `./start.sh` has not been run end to end with a listening server, for the
+  same reason. Its parts are tested.
+- A fresh install from requirements.txt was not tried.
+
+**Next step:** final checks.
+
 ## How the swarm ran
 - Ruflo's MCP tools were available. The swarm and 8 agent records were made
   with Ruflo (hierarchical, id swarm-1797962435893-wzc0ql).
@@ -41,3 +63,9 @@
 - [x] 5. Security
 - [x] 6. Dashboard
 - [x] 7. Experiments and README
+
+## Final round notes
+- No agents were started, to save usage.
+- Outside the sandbox: only experiments/make_embeddings.py (two runs).
+- Earlier rounds left some temporary files in the system temp folder. They are
+  not touched now, because changes outside this folder are not allowed.
