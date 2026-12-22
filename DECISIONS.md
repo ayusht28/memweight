@@ -54,3 +54,7 @@ Each entry: what was decided, and why.
 - Round 2 training: 301 + 300 correction pairs, 251 attacks and 458 harmless lines from a second agent (train_extra.py).
 - Corrections that have no change word: more rules / trained pair classifier on top of the rules. On the new training pairs the rules alone found 12%; picked the classifier. It only looks at the closest fact, and unrelated pairs are in training. Threshold allows 0.5% wrong on training pairs, because hiding a true fact is worse than keeping an old one (training chats: 82% of old values replaced, 1.6% of needed facts wrongly replaced).
 - Attack classifier now capped at 2% false alarms in cross-validation (was 3%), and training-chat lines were added as harmless examples.
+- Third agent (reviewer) ran past its time limit without reporting; stopped it and did the edge-case review directly.
+- Ruflo swarm tools were not used: they only record coordination and write outside the needed files.
+- CLAUDE.md is left untracked and listed in .gitignore. Commits carry no Co-Authored-By trailer (project rule).
+- Git history holds the author's commit email. Rewriting history is destructive, so it is left for the user to decide.

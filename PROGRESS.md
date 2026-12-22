@@ -14,27 +14,23 @@ weak, what wasn't tested and how to run it. Then wait for "continue".
 check, hostile-input bugs. 3. Fair tests (old numbers first, new unseen test set).
 4. Better UI. 5. Ready for GitHub.
 
-## Version 2 status
-- Done: rules saved.
-- Half done: nothing.
-- Failed: nothing.
-- Done: old numbers reproduced (only latency differed) and saved in
-  experiments/results/v1/. 152 tests passed. Old code copied to .cache/v1/.
-- Running: agent "testwriter" writes experiments/data_unseen.py and
-  security_unseen.py. Don't read them before the new code is frozen.
-- Done: complete forgetting (tests/test_forget.py).
-- Done: corrections replace old facts; better cleanup importance; attack classifier
-  (experiments/train_poison.py). 170 tests pass.
-- Unseen test files are written (not yet read).
-- Done: API hostile-input fixes (tests/test_hostile.py).
-- Failed: real browser / real port testing (sandbox blocks ports).
-- Done: round 1 evaluation (experiments/results/v2/round1). Failed there: automatic
-  corrections 0 of 28 unseen. Don't open the unseen data files.
-- Next: more training data (agent), pair classifier, manual "Correct" button, second
-  unseen set, round 2. Then UI.
-- Done since: manual "Correct", reasons in plain words, new dashboard (213 tests pass;
-  never seen in a real browser).
-- Running: trainwriter (experiments/train_extra.py), testwriter (second unseen set).
+## Version 2 status (final)
+**Done**
+- Rules saved. Complete forgetting. Corrections (manual "Correct" and one-click
+  suggestion). Cleanup loss 11.6% -> 6.8%. Attack recall 4% -> 69% (unseen test).
+- Hostile-input fixes with tests. Old vs new and method comparison, 5 seeds.
+- New dashboard. README, REPORT, DEMO, charts, secret/path scan. 216 tests pass.
+
+**Half done:** nothing.
+
+**Not done**
+- Automatic correction detection is weak (3 of 40 unseen). Two methods tried
+  (rules, trained classifier); neither is good enough. Manual path covers it.
+- Dashboard never viewed in a real browser; no listening server (sandbox blocks
+  ports); live MiniLM inside the running app not run (only the embedding script may
+  run outside the sandbox).
+
+**Next step:** none. Waiting for "continue".
 
 ---
 # Version 1 record
