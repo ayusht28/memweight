@@ -208,14 +208,15 @@ application/json` -> 415; header `Content-Security-Policy: default-src 'self'`. 
 
 `memory` = `{"id":1,"text":"..","status":"active","importance":0.3,"access_count":0,"created_at":0.0,"last_accessed_at":null,
 "shortened":false,"pii_kinds":[],"poison_score":0.0,"reasons":[],"tokens":8,"score":0.21,"retention":0.52,"action":"keep",
-"features":{"relevance":0.0,"recency":1.0,"importance":0.3,"frequency":0.0}}` (relevance is 0 without `query`; `action` from
+"features":{"relevance":0.0,"recency":1.0,"importance":0.3,"frequency":0.0}}` (relevance is 0 without a query; `action` from
 `decide`). `ctx` = `{"strategy":"memweight","context":"..","tokens":20,"full_tokens":300,"tokens_saved":280,
 "items":[{"source_id":1,"memory_id":1,"text":"..","score":0.7,"relevance":0.8}]}`
 
 | Route | Request | Response |
 |---|---|---|
 | GET /api/health | | `{"status":"ok","embedder":"..","llm":false}` |
-| GET /api/memories?query= | | `{"memories":[memory],"weights":{"relevance":..,"recency":..,"importance":..,"frequency":..}}` |
+| GET /api/memories | | `{"memories":[memory],"weights":{"relevance":..,"recency":..,"importance":..,"frequency":..}}` |
+| POST /api/memories/score | `{"query":".."}` | same, with relevance for the query |
 | POST /api/memories | `{"text":"..","importance":null}` | `{"memory":memory,"pii_kinds":[],"quarantined":false,"reasons":[]}` |
 | DELETE /api/memories/{id} | | `{"deleted":true}` or 404 |
 | POST /api/memories/{id}/release | `{}` | `{"released":true}` or 404 |

@@ -176,8 +176,9 @@ function memoryRow(memory) {
 
 async function loadMemories() {
   const number = ++loadNumber;
-  const suffix = activeQuery ? `?query=${encodeURIComponent(activeQuery)}` : "";
-  const data = await api(`/api/memories${suffix}`);
+  const data = activeQuery
+    ? await api("/api/memories/score", "POST", { query: activeQuery })
+    : await api("/api/memories");
   if (number !== loadNumber) return; // a newer load has started
   memories = data.memories.slice().sort((a, b) => b.score - a.score);
   $("memory-rows").replaceChildren(...memories.map(memoryRow));

@@ -164,7 +164,7 @@ def test_crud_flow(client):
     added = client.post("/api/memories", json={"text": "I like tea, mail a@example.com"}).json()
     assert set(added) == {"memory", "pii_kinds", "quarantined", "reasons"}
     assert set(added["memory"]) == MEMORY_KEYS and added["pii_kinds"] == ["email"]
-    listed = client.get("/api/memories", params={"query": "tea"}).json()
+    listed = client.post("/api/memories/score", json={"query": "tea"}).json()
     assert listed["memories"][0]["features"]["relevance"] > 0 and sum(listed["weights"].values()) == pytest.approx(1)
     url = f"/api/memories/{added['memory']['id']}"
     assert client.delete(url, headers=JSON).json() == {"deleted": True}
@@ -209,8 +209,8 @@ def test_validation(client, path, body):
     assert client.post(path, json=body).status_code == 422
 
 
-def test_long_query_param(client):
-    assert client.get("/api/memories", params={"query": "a" * 2001}).status_code == 422
+def test_long_score_query(client):
+    assert client.post("/api/memories/score", json={"query": "a" * 2001}).status_code == 422
 
 
 def test_content_type_required(client, svc):

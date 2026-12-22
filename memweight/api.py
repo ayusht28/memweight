@@ -7,7 +7,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated, Literal
 
-from fastapi import FastAPI, HTTPException, Query, Request, Response
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi import Path as PathParam
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
@@ -45,6 +45,10 @@ class _Body(BaseModel):
 class MemoryIn(_Body):
     text: Text = Field(min_length=1, max_length=MAX_TEXT)
     importance: float | None = Field(default=None, ge=0.0, le=1.0)
+
+
+class ScoreIn(_Body):
+    query: Text = Field(min_length=1, max_length=MAX_TEXT)
 
 
 class ContextIn(_Body):
@@ -146,13 +150,21 @@ def create_app(
             "llm": bool(svc.config.ollama_model),
         }
 
-    @app.get("/api/memories")
-    def memories(query: str | None = Query(default=None, max_length=MAX_TEXT)) -> dict:
+    def memory_list(query: str | None) -> dict:
         weights = load_weights(svc.store)
         return {
             "memories": svc.views(now=clock(), query=query),
             "weights": {name: getattr(weights, name) for name in FEATURES},
         }
+
+    @app.get("/api/memories")
+    def memories() -> dict:
+        return memory_list(None)
+
+    # POST, so that a typed question never appears in a web address or history.
+    @app.post("/api/memories/score")
+    def score_memories(body: ScoreIn) -> dict:
+        return memory_list(body.query)
 
     @app.post("/api/memories")
     def add_memory(body: MemoryIn) -> dict:
