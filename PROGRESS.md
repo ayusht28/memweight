@@ -1,4 +1,29 @@
-# Progress
+Read RULES.md first.
+
+# Tonight only (session of 22-23 December)
+- Run `date` after every small step. After 2:45 AM, don't start any new big task.
+- Stop only at 3:00 AM on 23 December, at the usage limit, or when every step is
+  done or marked "not done".
+
+When stopping: stop all agents, run all tests if there is time, save, commit,
+say "Saved and stopped". Report old and new results, what works, what is still
+weak, what wasn't tested and how to run it. Then wait for "continue".
+
+# Version 2 work list
+1. Save the rules. 2. Fix: complete forgetting, corrections, cleanup loss, attack
+check, hostile-input bugs. 3. Fair tests (old numbers first, new unseen test set).
+4. Better UI. 5. Ready for GitHub.
+
+## Version 2 status
+- Done: rules saved.
+- Half done: nothing.
+- Failed: nothing.
+- Next: record old numbers, start the unseen test-set writer.
+
+---
+# Version 1 record
+
+## Progress (version 1)
 
 ## Current state (final round)
 
