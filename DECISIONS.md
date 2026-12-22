@@ -25,3 +25,7 @@ Each entry: what was decided, and why.
 - `./start.sh` is the one command. It loads dummy data into its own database
   (`data/demo.db`) when that is empty.
 - pytest temporary files go to `.cache/` so tests stay inside this folder.
+- Never ask the user anything. Anything that would need permission is done
+  another allowed way or marked "not done".
+- Temporary files and caches go in `.cache/` inside the project. Any agent
+  started from here gets the same two rules.
